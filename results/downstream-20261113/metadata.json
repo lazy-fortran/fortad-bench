@@ -1,0 +1,500 @@
+{
+  "affinity": [
+    65
+  ],
+  "allocation": {
+    "SLURM_CPUS_PER_TASK": "1",
+    "SLURM_JOB_CPUS_PER_NODE": "1",
+    "SLURM_JOB_ID": "3492651",
+    "SLURM_JOB_NODELIST": "<compute-node>",
+    "SLURM_MEM_PER_CPU": null,
+    "SLURM_MEM_PER_NODE": "4096"
+  },
+  "benchmark_commit": "4bbc56402c1ccda433da212033ae12b1213de4b9",
+  "byte_order": "little",
+  "cc": "clang version 23.1.5 (https://github.com/conda-forge/clangdev-feedstock 30fd4e93e83162141ae372db80ef9db7baa31094)\nTarget: x86_64-conda-linux-gnu\nThread model: posix\nInstalledDir: <run-root>/tools/llvm23/bin\nConfiguration file: <run-root>/tools/llvm23/bin/x86_64-conda-linux-gnu-clang.cfg",
+  "clang": "clang version 23.1.5 (https://github.com/conda-forge/clangdev-feedstock 30fd4e93e83162141ae372db80ef9db7baa31094)\nTarget: x86_64-conda-linux-gnu\nThread model: posix\nInstalledDir: <run-root>/tools/llvm23/bin\nConfiguration file: <run-root>/tools/llvm23/bin/x86_64-conda-linux-gnu-clang.cfg",
+  "compiler": "flang version 23.1.5 (https://github.com/conda-forge/clangdev-feedstock 30fd4e93e83162141ae372db80ef9db7baa31094)\nTarget: x86_64-conda-linux-gnu\nThread model: posix\nInstalledDir: <run-root>/tools/llvm23/bin\nConfiguration file: <run-root>/tools/llvm23/bin/x86_64-conda-linux-gnu-flang.cfg",
+  "contracts": {
+    "enzyme": "primal-and-gradient",
+    "fortad-grad": "gradient-only",
+    "fortad-vjp": "primal-and-gradient",
+    "tapenade": "gradient-only"
+  },
+  "cpu_model": "AMD EPYC 9455 48-Core Processor",
+  "created_utc": "2026-11-13T11:29:25Z",
+  "engine_revisions": {
+    "enzyme": "eceb200f21661bb2d202f79530f46549b50bbb79",
+    "fortad": "bfc530710b6bd313b0043fd9fb2ee45403469637",
+    "tapenade": "70338dfab6c9f20b531bebacfe4a4162010b00ae9c01cec474745abc029b9755"
+  },
+  "enzyme_plugin_sha256": "eeb0f4477a2ea1fdbb798bbaac4363cdde65407477a5b3ccb680657d4f99458a",
+  "fortad": "fortad 0.1.0",
+  "full_batch_comparison": "FortNum: component error <=1e-12*max(1,abs(reference component)); FortFEM: vector-scale error <=1e-8, or1e-6 for decic/hendecic edge areas, as in the existing suite",
+  "gap_count": 3,
+  "host": "<compute-node>",
+  "inventory": [
+    {
+      "arity": 4,
+      "operator": "det2",
+      "suite": "fortnum"
+    },
+    {
+      "arity": 9,
+      "operator": "det3",
+      "suite": "fortnum"
+    },
+    {
+      "arity": 5,
+      "operator": "lagrange4",
+      "suite": "fortnum"
+    },
+    {
+      "arity": 1,
+      "operator": "erfsum",
+      "suite": "fortnum"
+    },
+    {
+      "arity": 2,
+      "operator": "multi_input_p2",
+      "suite": "fortnum"
+    },
+    {
+      "arity": 4,
+      "operator": "multi_input_p4",
+      "suite": "fortnum"
+    },
+    {
+      "arity": 8,
+      "operator": "multi_input_p8",
+      "suite": "fortnum"
+    },
+    {
+      "arity": 16,
+      "operator": "multi_input_p16",
+      "suite": "fortnum"
+    },
+    {
+      "arity": 1,
+      "operator": "smoke_square",
+      "suite": "fortnum"
+    },
+    {
+      "arity": 3,
+      "operator": "scalar_root_residual",
+      "suite": "fortnum"
+    },
+    {
+      "arity": 3,
+      "operator": "ode_scalar_rhs",
+      "suite": "fortnum"
+    },
+    {
+      "arity": 5,
+      "operator": "fixed_quadrature_integrand",
+      "suite": "fortnum"
+    },
+    {
+      "arity": 4,
+      "operator": "vector_root_residual_one",
+      "suite": "fortnum"
+    },
+    {
+      "arity": 4,
+      "operator": "vector_root_residual_two",
+      "suite": "fortnum"
+    },
+    {
+      "arity": 2,
+      "operator": "adaptive_trace_integrand",
+      "suite": "fortnum"
+    },
+    {
+      "arity": 2,
+      "operator": "singular_trace_integrand",
+      "suite": "fortnum"
+    },
+    {
+      "arity": 2,
+      "operator": "scalar_analytical_p1_jvp",
+      "suite": "fortnum"
+    },
+    {
+      "arity": 2,
+      "operator": "block_graph_product",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 20,
+      "operator": "cgl_pressure_divergence",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 5,
+      "operator": "cgl_pressure_tensor",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 8,
+      "operator": "fci_cubic_bezier_edge_area",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 5,
+      "operator": "fci_cubic_lagrange_weights",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 16,
+      "operator": "fci_curved_quadrilateral_cell_area",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 22,
+      "operator": "fci_decic_bezier_edge_area",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 24,
+      "operator": "fci_hendecic_bezier_edge_area",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 20,
+      "operator": "fci_nonic_bezier_edge_area",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 18,
+      "operator": "fci_octic_bezier_edge_area",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 8,
+      "operator": "fci_parallel_diffusion",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 3,
+      "operator": "fci_parallel_flux_power",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 5,
+      "operator": "fci_parallel_gradient",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 3,
+      "operator": "fci_perpendicular_power",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 4,
+      "operator": "fci_polygon_edge_area",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 6,
+      "operator": "fci_quadratic_bezier_edge_area",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 4,
+      "operator": "fci_quadratic_lagrange_weights",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 8,
+      "operator": "fci_quadrilateral_cell_area",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 10,
+      "operator": "fci_quartic_bezier_edge_area",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 6,
+      "operator": "fci_quartic_lagrange_weights",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 12,
+      "operator": "fci_quintic_bezier_edge_area",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 7,
+      "operator": "fci_quintic_lagrange_weights",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 16,
+      "operator": "fci_septic_bezier_edge_area",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 14,
+      "operator": "fci_sextic_bezier_edge_area",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 8,
+      "operator": "fci_sextic_lagrange_weights",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 4,
+      "operator": "fci_staggered_flux_box_volume",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 8,
+      "operator": "field_aligned_flux",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 4,
+      "operator": "field_aligned_hall",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 3,
+      "operator": "force_balance_product",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 10,
+      "operator": "helmholtz_single_layer_integrand",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 10,
+      "operator": "helmholtz_single_layer_smooth_integrand",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 9,
+      "operator": "laplace_single_layer_integrand",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 9,
+      "operator": "laplace_singular_edge_potential",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 4,
+      "operator": "regularized_surface_current",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 12,
+      "operator": "sphere_curved_panel",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 2,
+      "operator": "surface_integral_contribution",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 3,
+      "operator": "surface_shape_objective_contribution",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 11,
+      "operator": "surface_triangle_geometry_3d",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 12,
+      "operator": "tensor_power_split",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 8,
+      "operator": "toroidal_poisson_products",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 6,
+      "operator": "toroidal_vector_to_cartesian",
+      "suite": "fortfem"
+    },
+    {
+      "arity": 10,
+      "operator": "torus_curved_panel",
+      "suite": "fortfem"
+    }
+  ],
+  "libc": [
+    "glibc",
+    "2.36"
+  ],
+  "llvm_link": "LLVM (http://llvm.org/):\n  LLVM version 23.1.5\n  Optimized build.",
+  "mode": "measurement",
+  "opt": "LLVM (http://llvm.org/):\n  LLVM version 23.1.5\n  Optimized build.\n  Default target: x86_64-conda-linux-gnu\n  Host CPU: znver5",
+  "oracle": "All coordinates in two three-element batches; central differences at three steps, best error <=1e-5 times gradient scale",
+  "platform": "Linux-6.1.0-52-amd64-x86_64-with-glibc2.36",
+  "protocol": {
+    "batch": 20000,
+    "cc": "<run-root>/tools/llvm23/bin/clang",
+    "cflags": "-O3",
+    "clang": "<run-root>/tools/llvm23/bin/clang",
+    "compiler": "<run-root>/tools/llvm23/bin/x86_64-conda-linux-gnu-flang -fintrinsic-modules-path=<run-root>/tools/llvm23/lib/clang/23/finclude/flang/x86_64-unknown-linux-gnu -L<run-root>/tools/llvm23/lib",
+    "engine": null,
+    "enzyme_plugin": "<run-root>/tools/enzyme-build/Enzyme/LLVMEnzyme-23.so",
+    "enzyme_revision": "eceb200f21661bb2d202f79530f46549b50bbb79",
+    "flags": "-O3",
+    "fortad_bin": "<run-root>/tools/fortad-bfc5307",
+    "fortad_revision": "bfc530710b6bd313b0043fd9fb2ee45403469637",
+    "llvm_link": "<run-root>/tools/llvm23/bin/llvm-link",
+    "min_seconds": 0.05,
+    "opt": "<run-root>/tools/llvm23/bin/opt",
+    "output": "<run-root>/production-3492651",
+    "root": "<run-root>/source/benchmark-production/fortad-bench",
+    "runtime_dir": "<run-root>/tools/tapenade_3.16/ADFirstAidKit",
+    "samples": 7,
+    "seed": 20261113,
+    "smoke": false,
+    "suite": null,
+    "tapenade_bin": "<run-root>/tools/tapenade_3.16/bin/tapenade",
+    "tapenade_revision": "70338dfab6c9f20b531bebacfe4a4162010b00ae9c01cec474745abc029b9755",
+    "timeout": 180,
+    "workload": null
+  },
+  "runtime_sha256": {
+    "/lib/x86_64-linux-gnu/libc.so.6": "6b4a45352fd0c540a9c7c718f35ce8c8e46a4e482f9d3885a910c32d1a0e1421",
+    "/lib64/ld-linux-x86-64.so.2": "02bcda52c1a5dfc236f94d9e5255b4a0e26347d8a372a5223b650e31f291ce3c"
+  },
+  "schema": 1,
+  "slurm_job": "3492651",
+  "source_c_sha256": {
+    "fortfem/block_graph_product": "b30a64c10a1d4c6b16b1fd51a7c8334270d873cd87f666fa33e328cccec5d8a3",
+    "fortfem/cgl_pressure_divergence": "7f6cf3f8dd8b29493bb0537a2f196a3f859e8b46685232c8bddc15fb1e6b5d36",
+    "fortfem/cgl_pressure_tensor": "f4563120fb5d15caad00724322ad101cf7f038dc689e0cb9023da2e5c439dfb3",
+    "fortfem/fci_cubic_bezier_edge_area": "6679543d856166ddd1bbeaf1c6bf2c86c44ca5a72d287baea2f95f89925f53de",
+    "fortfem/fci_cubic_lagrange_weights": "49242db46e689119b763a7a241106367103accbafdb1be8fbd61229745e52b04",
+    "fortfem/fci_curved_quadrilateral_cell_area": "fda723f3e90874d0cac57296d94d29a22f29bfcd8605a5293c1edb5ac2a12a04",
+    "fortfem/fci_decic_bezier_edge_area": "dd5476d765c226afefea94d25f1cd7b7101f371907832ad8b3a8f0367d74a5d0",
+    "fortfem/fci_hendecic_bezier_edge_area": "7190c165b150027c54b453d0cac855d914191ccb8e0d26e430325030635ab999",
+    "fortfem/fci_nonic_bezier_edge_area": "e0e87376547c8b40a32eea2ccf07443686d9a515ec848b06b51351f11e84f923",
+    "fortfem/fci_octic_bezier_edge_area": "b4be70e10965a6ff9608a01b2ace57604d0124f59dc528cf029000ceba63477b",
+    "fortfem/fci_parallel_diffusion": "59c14b326c9bac54edb06126455a54f5d347aa72309dc286aab00fd718645869",
+    "fortfem/fci_parallel_flux_power": "aafe95c781e1b1419269c79b98faff8dc216ce2374c04fc01422788375a8356b",
+    "fortfem/fci_parallel_gradient": "d8a9a3a5de3c476a834581b8583284bfdba2a83187fb83fb28ca54290f7a1423",
+    "fortfem/fci_perpendicular_power": "fea39165d4ee74e36e7f635ec98ea160a355a93ba6e1bdaf2c64577043e6536d",
+    "fortfem/fci_polygon_edge_area": "d32b9e86f9952afa0e13f9a0551c55477ba521fceb1fbd8d4ae98271d1d75826",
+    "fortfem/fci_quadratic_bezier_edge_area": "96d8fdfc74943d84a7b095669adfd6ee43afb618b548e72fdf5251327bdcdbb1",
+    "fortfem/fci_quadratic_lagrange_weights": "8546372b973e8f1be5c8732e5ebcf8d51dd160c13bf35c63ea0d69d973b25404",
+    "fortfem/fci_quadrilateral_cell_area": "feb5c98787c42cf67b3e93ae6f930b5d4956ec1aa3859dc325dfb249cab1792a",
+    "fortfem/fci_quartic_bezier_edge_area": "7b29098e978cf2184dade373abcedaec8b247390b9804a0dc1338b6a41392ba6",
+    "fortfem/fci_quartic_lagrange_weights": "01b5d2d8d4b9344a5be24f767d5c6cf6bf994084c584c6b375b122663a5ff814",
+    "fortfem/fci_quintic_bezier_edge_area": "58bb90c8d85814fe55078f2739bcbd24217292ec4901d7cdf08b31130f38e6a2",
+    "fortfem/fci_quintic_lagrange_weights": "77b885ce9cd84eb03d8b657acf6e3c3d42fcf20076d04fc5c19530e7446c9c5c",
+    "fortfem/fci_septic_bezier_edge_area": "292fe7ee9859f41a97b407f1e94db305aad68d4b53fcf3b1360d846a5b75be42",
+    "fortfem/fci_sextic_bezier_edge_area": "7a759dd37bbedad967877a2943d689c0bc202d55ed8ff6859653b6e82da06d98",
+    "fortfem/fci_sextic_lagrange_weights": "d3c4f4c954c5710971e44e2e33981a958ca50bb9efea8aa07a515a5225a7c869",
+    "fortfem/fci_staggered_flux_box_volume": "f3dcfb1ff280e359159223cb53474dcd96371fc84576f6b58dea6694e6516260",
+    "fortfem/field_aligned_flux": "d660fc2aeb1457151e8cf3c83e21f6a54856841e0c38bd6a001ee3a557dc74e7",
+    "fortfem/field_aligned_hall": "a2b412e7c44694aecaddb8adf4f4121ecb356695f2ae222b5621fb93f4fb0463",
+    "fortfem/force_balance_product": "2b70cf8ada249af32c3b0af3c9b1c49334f98a616bc439e9a4b3e4db5e9a103a",
+    "fortfem/helmholtz_single_layer_integrand": "f0cb8f4e0c1e598a86acdeb1f922e74dc0839a1c13f68e532eccb2ca60e1ac99",
+    "fortfem/helmholtz_single_layer_smooth_integrand": "a3b230d4a52dd348f72aacd509650887eb7d4549deaaa254b274f9ad5223fe21",
+    "fortfem/laplace_single_layer_integrand": "0dcd933f7264ff3fa6ca4e63e0a62cdb87addd8e81e67106b7ae35635c019de4",
+    "fortfem/laplace_singular_edge_potential": "a8945afa61470e974181a8c7c6b4a91c9709ac5f3226d81ba0b0937d203a0d2b",
+    "fortfem/regularized_surface_current": "5ac5eb40ab8db1d723888ed417eb021487d8fded9acd30eaa85e45a4fefe9a46",
+    "fortfem/sphere_curved_panel": "ae78d05f13176527cd5591d45035a218cbaa39c9a80bacfe9429beab64738e37",
+    "fortfem/surface_integral_contribution": "af873be0a4b2e0d9d25246656a27d5d6c587db8c6d19c14334c19f840b6dac4c",
+    "fortfem/surface_shape_objective_contribution": "9ef067bcb097a59a0b9f947ab2ca2a526550b82a57e8489fd405219e1e282a17",
+    "fortfem/surface_triangle_geometry_3d": "4d216a6d823c567098d583da9ea60a63541b01e2a5c6e7fdff23a325b0eace55",
+    "fortfem/tensor_power_split": "98dc77e30036ab56e5711164d71b71a692a03d0dadcb9363934e50ea03a6fe7f",
+    "fortfem/toroidal_poisson_products": "e1137639e62065bc1f7b2a63c64e00e39b06f78629997df9c6847a5cc8fdca44",
+    "fortfem/toroidal_vector_to_cartesian": "e5195ea9a70f47e3427fb48eaf6983ece18b58714f5aba7860db822e8f57ff65",
+    "fortfem/torus_curved_panel": "f2f15941c00d98576fe056189af0efba92909324ebd3e9d20f14610c9c3a21ff",
+    "fortnum/adaptive_trace_integrand": "e918a12d353aa1a30614bb0f44013156da5bab13ddfcb703da9e8460f411533a",
+    "fortnum/det2": "94fad49659db775adcbef4cad3dd13e12747fa48d1d580d9e97c660d192b974c",
+    "fortnum/det3": "70f6643c62e14b55952f43bb44f5e3247fc8a90624354cf48c4db48aacf6d7f1",
+    "fortnum/erfsum": "3dfd75904cc089b56a361981ada5e060542ebab38f24ce719d8482b7b43d9ace",
+    "fortnum/fixed_quadrature_integrand": "a82461993e07d5f5e0f679d794cf4a4212fb0a5e5266347e650a1a88faf5960a",
+    "fortnum/lagrange4": "24b3407a8cea56ea9cddea8b4cc5419e52e08d111ba0f9e65556782b68d98ee2",
+    "fortnum/multi_input_p16": "14cba9a3e2993fb6e0b0b68745a8a0053089acd67d3cc13c576ebf86831c6dbf",
+    "fortnum/multi_input_p2": "6719ba8bba808f8bd7a0240ad617bee5f23a07614de9996e17a609d4efd0c6ee",
+    "fortnum/multi_input_p4": "0f8194647e4655f911b5dde00164d1c989e3ed56618bb5321567e35ad42df8e5",
+    "fortnum/multi_input_p8": "94c4dcfd975a2e1faff3ff2a3a519afe4920bcb70f752617300720b7ff541c0a",
+    "fortnum/ode_scalar_rhs": "4fc1d56c0c9c0b734c5104c2a1efd14cfc3c39af36e8b8d69f4d4388a19d2148",
+    "fortnum/scalar_analytical_p1_jvp": "a324c5bb726f59971222163a23e894dd70b989b633fb70a52a3adb2b4f52ea92",
+    "fortnum/scalar_root_residual": "6458a4c2d5290c0ee28fb232993734bc484e0251d7a064f4c2d8f0879e29f90d",
+    "fortnum/singular_trace_integrand": "3122485c077e834844321760ba10859384e39fa7a5861f9ca35ea255a97ba04a",
+    "fortnum/smoke_square": "193cc1c1698d78dff61828306de29268779cd76db4a41e897eb855291c200ef4",
+    "fortnum/vector_root_residual_one": "45d5a1bd63bdc0c51e821f93b9c9622262e0a5a5ffeab9c805f5364bbfba57fe",
+    "fortnum/vector_root_residual_two": "6cbbfef5f8e47003ba911a1207492ad76edf172cd610e6f04f45d3b2f17e94f2"
+  },
+  "source_sha256": {
+    "fortfem/block_graph_product": "eb629ecf1348bff1186dc04556c05454f895ba0f54af8dea9ab0b4e52bf504d6",
+    "fortfem/cgl_pressure_divergence": "f2e97ad647f303adf9896e901650e0bed02f8e4e1c7e66d607ea464375eaad12",
+    "fortfem/cgl_pressure_tensor": "1a41ebad491a207539294f049eb3e9855d53b788172b3fe25d1879458590d15f",
+    "fortfem/fci_cubic_bezier_edge_area": "d3c2718c3e5902eb232104aa1ffb774fc87d9960526fe82b1ac07f96e12a432e",
+    "fortfem/fci_cubic_lagrange_weights": "c0e86bba6ffb79c3b91fd4727ef62701d9d95ca9c0901614f0ca41f29afe0767",
+    "fortfem/fci_curved_quadrilateral_cell_area": "e26e80f76095ffdd468651589ec4d66a72fdab226cd56cbede2d42d7c03e1b62",
+    "fortfem/fci_decic_bezier_edge_area": "54fac6cdb1cd98178aec3e4870f882022ced33f853932769276f3bf6eb350387",
+    "fortfem/fci_hendecic_bezier_edge_area": "f37bba90102082202f80cf27aadb1e4c4a7d6dc5a97f99c6c0ad4990713e6525",
+    "fortfem/fci_nonic_bezier_edge_area": "3bfa4ae557005ed32d505e4d179c52e3b5dc3895499e5a4a62b939796025763e",
+    "fortfem/fci_octic_bezier_edge_area": "f476cb9c5251e21abfaf562c60c64d49335dbda858fc31f5600067c524065de3",
+    "fortfem/fci_parallel_diffusion": "39af69f662be6826ab2c1b63e9c3248016cf99a1c044e018b6ad451260137964",
+    "fortfem/fci_parallel_flux_power": "775227a456ea9a278be672860777359e409fc8704dc67d5374212658de76feae",
+    "fortfem/fci_parallel_gradient": "75460e5be354e46fab16352934559f520ecadc96e4b4fa5fc328ba3afd8b0563",
+    "fortfem/fci_perpendicular_power": "59442c485ccdccbf24786a6a3a5049f9dea57486678b55617adecf608e2a5db3",
+    "fortfem/fci_polygon_edge_area": "22c54d3ca155d1e92e0d1601466e36b099ab5f7555693c6213306ddf2f5a8833",
+    "fortfem/fci_quadratic_bezier_edge_area": "1fb4ba1378ccddbabbc34997b1a1fae0a09b873bde9b3fb526365c7ad567bfa9",
+    "fortfem/fci_quadratic_lagrange_weights": "7cefda7dcc8814fab49e468db2ef9297b1eb23b0813af814f5d8907ca49a01c9",
+    "fortfem/fci_quadrilateral_cell_area": "98393363eb84c87cebdd0e44518bb713f0e800bc847dd5de6659300a9561e93f",
+    "fortfem/fci_quartic_bezier_edge_area": "47806f46e5821c6817d38accecaa743b033bc8984afa1a03d9691cfca85352be",
+    "fortfem/fci_quartic_lagrange_weights": "bde41a59ba5e4bcb8a5f8093f3fb0287e62d6f442dd74f33ac06e75f3b43a316",
+    "fortfem/fci_quintic_bezier_edge_area": "4518221a9f86601332ffd8512d518251a29a5be63eceebc21c2212afe21eae37",
+    "fortfem/fci_quintic_lagrange_weights": "dc2a5447a489da4f54b7f2cafeadec9e564d2bb3f1adfe53ef0a32d92e835287",
+    "fortfem/fci_septic_bezier_edge_area": "0b5bf8915a3eca25bd871fb12e9bc304f7118a5d6485d9b4aa469d49c9e27f78",
+    "fortfem/fci_sextic_bezier_edge_area": "326e00bbfc12deb2a88e51b77b465ba208891f74432367edad404d7a4bcf8ea1",
+    "fortfem/fci_sextic_lagrange_weights": "7ba44f1da384599cdd5a5cc95606cf01bd8a4dcca97705fcf4db516b6a35bf3f",
+    "fortfem/fci_staggered_flux_box_volume": "7ae614308c56c9c1b2094cf7a65fe57bb9fd6a391cdc78c66202f62ff0f71479",
+    "fortfem/field_aligned_flux": "a68062b4fdc2a1a2035d49f1be89c6534b3b0eba04c1f705863aafe4a3f9e5ab",
+    "fortfem/field_aligned_hall": "b10328af9b2aa362eb4d70cfb2ede67654bd242ed6a754734db7cd4e5e62919f",
+    "fortfem/force_balance_product": "3d932abbc89ab437a49ed38fdb50a1731330602436ff59ecf03ea6974f8edc0b",
+    "fortfem/helmholtz_single_layer_integrand": "c1af57fd682d7465a2421124fb77600edfea60b5b8990e44969dbf49e19a39a4",
+    "fortfem/helmholtz_single_layer_smooth_integrand": "f1a8c3c865c1576091d36bebe9fe7ef39f92fe3152171b933475be1a65cf1427",
+    "fortfem/laplace_single_layer_integrand": "e41992cf0cde9740f821e55dad6d9a4b3c8187f80ca63726cdb49e2b68eda06d",
+    "fortfem/laplace_singular_edge_potential": "9f4d4ac245e285f939841da0806eb60786a2d891fea92ca3f6dbfcab96dabd9a",
+    "fortfem/regularized_surface_current": "14f7c04019920bbd2ad280703217f6ed90c52067021de4cd9d4677c93b0903c5",
+    "fortfem/sphere_curved_panel": "1fd51173f96ea0d721b6ed362a0e1cd0547f24df46ae571dcb711dfb84da86ce",
+    "fortfem/surface_integral_contribution": "af90823e93a5f1d943b7def1fe72abba1ed5510aae7cee949853f3c1b88fd9df",
+    "fortfem/surface_shape_objective_contribution": "9f344320011a88beb666af888c6bbcb8c9130336d4174c5e293dbc1466564229",
+    "fortfem/surface_triangle_geometry_3d": "46d720ef922588852d337671ec473c0aaba599766b31a6b3ff2f713d6fc7bbaf",
+    "fortfem/tensor_power_split": "4760111d2ce5911ebe29a3d109f1b47536575cda2b58dcf5d0a723ff1c6eb035",
+    "fortfem/toroidal_poisson_products": "d44ddc449cfb411872b555b05b513dacf8af0de59b20dbda365bb179cb35c01b",
+    "fortfem/toroidal_vector_to_cartesian": "2eb5968387f01cec9cf749790e4676187bc68c8f282922a5afb01850fbcce41b",
+    "fortfem/torus_curved_panel": "6463bd972f5b6878211c059e7f6f5894e219ed15d521a6986d58debc6aa19498",
+    "fortnum/adaptive_trace_integrand": "e940d3b25bc2d969366d71cf08d7e73860885d6a0b0d4d7be409d1ad6cd49ad4",
+    "fortnum/det2": "a3bae7461143d68ee78fc77ec562f65bd3df77b11abfdef786c081d1616546dd",
+    "fortnum/det3": "379465c325b63434dd09797886d0cec876a6942d828c3d9359263a2c513bfffe",
+    "fortnum/erfsum": "a059b3eb512f4b18638ed5c95fa367129bfe6127da1bf24c659fec422f251425",
+    "fortnum/fixed_quadrature_integrand": "6ddecdd6567d222ceb893a1ff5f40d13c101e06238c558d15c49c470f35d655e",
+    "fortnum/lagrange4": "f8fa0ce6a25c9eef0b1d53f1b6bc3d8709663bcf0597df8f3f4c7cec6511cbf7",
+    "fortnum/multi_input_p16": "05a3b368570841245fe123df666be3acc2a92692aad446cc517cb6d3977781da",
+    "fortnum/multi_input_p2": "668082b7af48e50bb89bb123e43677b1426c7135dca4aea0ddc856aefc34e218",
+    "fortnum/multi_input_p4": "59699a455af154ee8b589495dcf7b5059aa69b9aa72e6511a141014c57a1edf4",
+    "fortnum/multi_input_p8": "12e3281ee71805a7604f4c18c12785ab4e7f02851193c937d9b9281f40400251",
+    "fortnum/ode_scalar_rhs": "3414f7149eeeffc4ccf01bf0b09766a227564ec7e059766795219d0c060775ef",
+    "fortnum/scalar_analytical_p1_jvp": "fb7f52cc94ed89201a1eac032c80bee52f2685d5af9a8e4ba467b6b96e5c5d7c",
+    "fortnum/scalar_root_residual": "181ab3144476cf7aad40948d03c0f350b22e1746607d60afe2fd191a5b9ea24a",
+    "fortnum/singular_trace_integrand": "a7af36c707af2198263e703d199d8c4de0fb3e49e4bb2e728727431156429cad",
+    "fortnum/smoke_square": "c89ec9eb34bc1cf420fb327da0174605180cf459f2e776624fabb42c96a70b36",
+    "fortnum/vector_root_residual_one": "d4b1d9e7b7e3cf47ceaadf86d1a74d7aaae854a6645627944c1490e904856bf7",
+    "fortnum/vector_root_residual_two": "43ab31ba521e52c17ed83ca500dde08d7981261c0725323e22b423270bef3d37"
+  },
+  "status": "complete-with-gaps",
+  "tapenade": "Tapenade 3.16 (develop) - 15 Oct 2026 18:25 - Java 17.0.20.1 Linux\n@@ TAPENADE_HOME=<run-root>/tools/tapenade_3.16/bin/..\n@@ JAVA_HOME=<user-local>/jdk-temurin-17\nRevision: 1147ad20e80293117f36782b00a926baa1c19cfe\nTag:      3.16-v2-1413-g1147ad20e",
+  "timing": "Independent processes; two warm-ups then doubling repetitions until minimum wall-clock duration; all final trials retained; each call includes zeroing the output gradient and resetting the scalar seed"
+}

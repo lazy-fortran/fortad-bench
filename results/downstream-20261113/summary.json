@@ -1,0 +1,279 @@
+{
+  "contracts": {
+    "enzyme": {
+      "median_ratio_above_one": 16,
+      "observed_range_above_one": 13,
+      "operators": 57,
+      "slower_operators": [
+        {
+          "operator": "cgl_pressure_divergence",
+          "ratio": 1.0938077591368234,
+          "ratio_max": 1.1061407288774363,
+          "ratio_min": 1.0838747249690013,
+          "suite": "fortfem"
+        },
+        {
+          "operator": "fci_cubic_bezier_edge_area",
+          "ratio": 1.2243440498688503,
+          "ratio_max": 1.2452652708893006,
+          "ratio_min": 1.220071928385262,
+          "suite": "fortfem"
+        },
+        {
+          "operator": "fci_curved_quadrilateral_cell_area",
+          "ratio": 1.258133676384941,
+          "ratio_max": 1.2869615958479128,
+          "ratio_min": 1.238844181880956,
+          "suite": "fortfem"
+        },
+        {
+          "operator": "fci_hendecic_bezier_edge_area",
+          "ratio": 1.1760456928086347,
+          "ratio_max": 1.186953875836883,
+          "ratio_min": 1.1474152174717323,
+          "suite": "fortfem"
+        },
+        {
+          "operator": "fci_nonic_bezier_edge_area",
+          "ratio": 1.2450439646598117,
+          "ratio_max": 1.2669184364551265,
+          "ratio_min": 1.2295265243714049,
+          "suite": "fortfem"
+        },
+        {
+          "operator": "fci_octic_bezier_edge_area",
+          "ratio": 1.0612403092910507,
+          "ratio_max": 1.0915225630688778,
+          "ratio_min": 1.0432039061457188,
+          "suite": "fortfem"
+        },
+        {
+          "operator": "fci_parallel_gradient",
+          "ratio": 1.1199234457863283,
+          "ratio_max": 1.127848403982341,
+          "ratio_min": 1.1127049256151471,
+          "suite": "fortfem"
+        },
+        {
+          "operator": "fci_quadrilateral_cell_area",
+          "ratio": 1.0563506509459641,
+          "ratio_max": 1.0692980066232547,
+          "ratio_min": 1.0359459844794745,
+          "suite": "fortfem"
+        },
+        {
+          "operator": "fci_quartic_bezier_edge_area",
+          "ratio": 1.0034885885526976,
+          "ratio_max": 1.0189708392704806,
+          "ratio_min": 0.9878873289157843,
+          "suite": "fortfem"
+        },
+        {
+          "operator": "fci_quintic_bezier_edge_area",
+          "ratio": 1.1094470396393892,
+          "ratio_max": 1.1174314534225966,
+          "ratio_min": 1.1018328308200986,
+          "suite": "fortfem"
+        },
+        {
+          "operator": "fci_septic_bezier_edge_area",
+          "ratio": 1.0587495342208033,
+          "ratio_max": 1.0678521899204225,
+          "ratio_min": 1.049770058595196,
+          "suite": "fortfem"
+        },
+        {
+          "operator": "field_aligned_flux",
+          "ratio": 1.0701173164837063,
+          "ratio_max": 1.0764848777937863,
+          "ratio_min": 1.0465445819831478,
+          "suite": "fortfem"
+        },
+        {
+          "operator": "laplace_single_layer_integrand",
+          "ratio": 1.1240940311921,
+          "ratio_max": 1.1375410572789764,
+          "ratio_min": 1.1124535772704256,
+          "suite": "fortfem"
+        },
+        {
+          "operator": "sphere_curved_panel",
+          "ratio": 1.074445283505736,
+          "ratio_max": 1.0773629880781261,
+          "ratio_min": 1.0722932459160468,
+          "suite": "fortfem"
+        },
+        {
+          "operator": "det3",
+          "ratio": 1.0080746598033583,
+          "ratio_max": 1.0357403775500675,
+          "ratio_min": 0.9490702023037442,
+          "suite": "fortnum"
+        },
+        {
+          "operator": "lagrange4",
+          "ratio": 1.0059132114392209,
+          "ratio_max": 1.060319728253315,
+          "ratio_min": 0.9994330255840873,
+          "suite": "fortnum"
+        }
+      ]
+    },
+    "tapenade": {
+      "median_ratio_above_one": 21,
+      "observed_range_above_one": 19,
+      "operators": 58,
+      "slower_operators": [
+        {
+          "operator": "cgl_pressure_divergence",
+          "ratio": 1.0146453782799978,
+          "ratio_max": 1.0230206680699456,
+          "ratio_min": 1.002294740164274,
+          "suite": "fortfem"
+        },
+        {
+          "operator": "cgl_pressure_tensor",
+          "ratio": 1.0958169893932053,
+          "ratio_max": 1.1500196555276732,
+          "ratio_min": 1.050938861058108,
+          "suite": "fortfem"
+        },
+        {
+          "operator": "fci_parallel_flux_power",
+          "ratio": 1.2797448377224665,
+          "ratio_max": 1.2899513014806865,
+          "ratio_min": 1.270952518808154,
+          "suite": "fortfem"
+        },
+        {
+          "operator": "fci_parallel_gradient",
+          "ratio": 1.1975709034775341,
+          "ratio_max": 1.2174358278085728,
+          "ratio_min": 1.1904219881091558,
+          "suite": "fortfem"
+        },
+        {
+          "operator": "fci_perpendicular_power",
+          "ratio": 1.3882645059883385,
+          "ratio_max": 1.4166194125619347,
+          "ratio_min": 1.3708055710616383,
+          "suite": "fortfem"
+        },
+        {
+          "operator": "fci_polygon_edge_area",
+          "ratio": 1.0427073550196668,
+          "ratio_max": 1.045054597921643,
+          "ratio_min": 1.0293953048361821,
+          "suite": "fortfem"
+        },
+        {
+          "operator": "fci_quadratic_bezier_edge_area",
+          "ratio": 1.0241493129636352,
+          "ratio_max": 1.034865922391964,
+          "ratio_min": 1.0105776600001828,
+          "suite": "fortfem"
+        },
+        {
+          "operator": "force_balance_product",
+          "ratio": 1.391019087178834,
+          "ratio_max": 1.4157918411095967,
+          "ratio_min": 1.3836092369995932,
+          "suite": "fortfem"
+        },
+        {
+          "operator": "laplace_single_layer_integrand",
+          "ratio": 1.1984072504495222,
+          "ratio_max": 1.2068386868975294,
+          "ratio_min": 1.1897161427555798,
+          "suite": "fortfem"
+        },
+        {
+          "operator": "surface_shape_objective_contribution",
+          "ratio": 1.1170619001784603,
+          "ratio_max": 1.1231390102376841,
+          "ratio_min": 1.1099184801558957,
+          "suite": "fortfem"
+        },
+        {
+          "operator": "adaptive_trace_integrand",
+          "ratio": 1.1244795383079744,
+          "ratio_max": 1.1653958621004032,
+          "ratio_min": 1.107236685858605,
+          "suite": "fortnum"
+        },
+        {
+          "operator": "det3",
+          "ratio": 1.6590759658806242,
+          "ratio_max": 1.6939680061260065,
+          "ratio_min": 1.6413953974509354,
+          "suite": "fortnum"
+        },
+        {
+          "operator": "fixed_quadrature_integrand",
+          "ratio": 1.044739176616981,
+          "ratio_max": 1.0512610877015076,
+          "ratio_min": 1.0427432106370826,
+          "suite": "fortnum"
+        },
+        {
+          "operator": "multi_input_p2",
+          "ratio": 1.0062464650802767,
+          "ratio_max": 1.0130209954582063,
+          "ratio_min": 1.0000431028168622,
+          "suite": "fortnum"
+        },
+        {
+          "operator": "multi_input_p4",
+          "ratio": 1.0151779125683844,
+          "ratio_max": 1.0190725570406987,
+          "ratio_min": 1.0051966285791776,
+          "suite": "fortnum"
+        },
+        {
+          "operator": "scalar_analytical_p1_jvp",
+          "ratio": 1.0050415050724177,
+          "ratio_max": 1.0203449614074518,
+          "ratio_min": 0.9886718198066037,
+          "suite": "fortnum"
+        },
+        {
+          "operator": "scalar_root_residual",
+          "ratio": 1.4742653143692221,
+          "ratio_max": 1.4954173104746797,
+          "ratio_min": 1.458558380817381,
+          "suite": "fortnum"
+        },
+        {
+          "operator": "singular_trace_integrand",
+          "ratio": 1.078896366943888,
+          "ratio_max": 1.083360377295636,
+          "ratio_min": 1.0263439943110666,
+          "suite": "fortnum"
+        },
+        {
+          "operator": "smoke_square",
+          "ratio": 1.097579234123412,
+          "ratio_max": 1.1358406360022695,
+          "ratio_min": 1.0815673804727397,
+          "suite": "fortnum"
+        },
+        {
+          "operator": "vector_root_residual_one",
+          "ratio": 1.0038223820127883,
+          "ratio_max": 1.0202126951359263,
+          "ratio_min": 0.9989705819494462,
+          "suite": "fortnum"
+        },
+        {
+          "operator": "vector_root_residual_two",
+          "ratio": 1.328337173916726,
+          "ratio_max": 1.35509036840062,
+          "ratio_min": 1.3177254227246569,
+          "suite": "fortnum"
+        }
+      ]
+    }
+  },
+  "metadata_status": "complete-with-gaps",
+  "recorded_gap_count": 3
+}
