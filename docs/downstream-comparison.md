@@ -111,4 +111,29 @@ python3 scripts/plot_downstream.py /path/to/new-run-directory
 The plotter uses paired process samples for the two matching contracts,
 reports medians and observed ranges, and lists missing comparisons explicitly.
 It does not combine a gradient-only cost with a primal-and-gradient cost.
-This document defines the experiment and makes no new performance claim.
+
+## Measurement of 13 November 2026
+
+[`results/downstream-20261113/`](../results/downstream-20261113/) holds one
+complete run: FortAD `bfc5307`, Enzyme `eceb200`, Tapenade 3.16 and LLVM/Flang
+23.1.5 at `-O3`, on one core of an AMD EPYC 9455 under Slurm, seven process
+samples per operator and engine. It contains `metadata.json`, `trials.csv`,
+`gaps.csv`, the per-operator `comparison.csv`, `summary.json` and the plots.
+The ratio is FortAD time over reference time per input, the median of the
+paired process samples. A ratio below one means FortAD is faster.
+
+| Contract | Suite | Operators | Median ratio | Range | FortAD faster |
+|---|---|---|---|---|---|
+| `fortad-vjp` / `enzyme` | FortNum | 17 | 0.76 | 0.58-1.01 | 15 |
+| `fortad-vjp` / `enzyme` | FortFEM | 40 | 0.94 | 0.58-1.26 | 26 |
+| `fortad-grad` / `tapenade` | FortNum | 16 | 1.01 | 0.16-1.66 | 5 |
+| `fortad-grad` / `tapenade` | FortFEM | 42 | 0.83 | 0.31-1.39 | 32 |
+
+Three cases have no comparison and are listed in `gaps.csv`: Tapenade fails to
+build `erfsum`, Enzyme's route fails the correctness check for
+`fci_decic_bezier_edge_area`, and FortAD's primal-and-gradient route fails it
+for `laplace_singular_edge_potential`.
+
+![FortNum ratios](../results/downstream-20261113/comparison-fortnum.png)
+
+![FortFEM ratios](../results/downstream-20261113/comparison-fortfem.png)

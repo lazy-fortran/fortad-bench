@@ -1,0 +1,4 @@
+suite,operator,engine,sample,stage,reason,log
+fortnum,erfsum,tapenade,,build,command exited 1,build/fortnum/erfsum/tapenade/build.log
+fortfem,fci_decic_bezier_edge_area,enzyme,,validation,command exited 1,build/fortfem/fci_decic_bezier_edge_area/enzyme/validation.log
+fortfem,laplace_singular_edge_potential,fortad-vjp,,validation,command exited 1,build/fortfem/laplace_singular_edge_potential/fortad-vjp/validation.log
