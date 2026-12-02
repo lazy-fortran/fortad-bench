@@ -13,7 +13,9 @@ program bench_milca_cemv
     !! Hessian-vector product per unit direction, and because the points are
     !! independent one product over the batch gives that column for every
     !! point. Before timing, the three answers are compared with each other
-    !! and with central differences; the errors go to a CSV.
+    !! and with central differences; the errors go to a CSV. The inputs and
+    !! FortSym's answers also go to build/milca_cemv/fortsym_reference.bin,
+    !! against which scripts/bench_milca_cemv_jax.py checks JAX.
     use, intrinsic :: iso_fortran_env, only: dp => real64, int64
     use, intrinsic :: iso_c_binding, only: c_int, c_double
     use cemv_fortsym, only: cemv_energy_3d_grad_fortsym, cemv_energy_3d_hess_fortsym, &
@@ -86,6 +88,7 @@ program bench_milca_cemv
     call sample(r, z8, z16)
     allocate (wg8(N, 8), wb8(N, 8), wd8(N, 8), wh36(N, 36), wh8(N, 8, 8))
     allocate (wg16(N, 16), wb16(N, 16), wd16(N, 16), wh136(N, 136), wh16(N, 16, 16))
+    call write_reference("build/milca_cemv/fortsym_reference.bin")
     open (newunit=out, file="results/milca_cemv.csv", status="replace", action="write")
     write (out, '(a)') "kernel,engine,n_points,trials,reps,ns_per_point_median,ns_per_point_min"
     open (newunit=chk, file="results/milca_cemv_check.csv", status="replace", action="write")
@@ -129,6 +132,25 @@ contains
             z16(i, 16) = 0.08_dp*sin(0.37_dp*i)
         end do
     end subroutine sample
+
+    subroutine write_reference(path)
+        !! Stream file of int32 N, then r, z8, z16 and, per product, FortSym's
+        !! batch value and per-point outputs, all binary64 in column order.
+        character(*), intent(in) :: path
+        integer :: u
+        real(dp) :: y
+
+        open (newunit=u, file=path, access="stream", form="unformatted", &
+            status="replace", action="write")
+        write (u) int(N, kind=4), r, z8, z16
+        call cemv_energy_3d_grad_fortsym(N, r, z8, y, 1.0_dp, wg8)
+        write (u) y, wg8
+        call cemv_energy_3d_hess_fortsym(N, r, z8, y, wg8, wh36)
+        write (u) y, wg8, wh36
+        call cemv_energy_chart_hess_fortsym(N, z16, y, wg16, wh136)
+        write (u) y, wg16, wh136
+        close (u)
+    end subroutine write_reference
 
     real(dp) function rel(a, b)
         !! Normwise relative difference max|a - b|/max|b|.

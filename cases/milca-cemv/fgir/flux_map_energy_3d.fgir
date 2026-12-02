@@ -1,0 +1,453 @@
+fortgen.kernel_ir.v1
+kernel flux_map_energy_3d
+precision real64
+target default
+arg r
+arg x
+arg y
+arg x_r
+arg x_p
+arg x_z
+arg y_r
+arg y_p
+arg y_z
+arg tau
+arg taup
+arg taupp
+arg gp
+arg gpp
+arg gppp
+arg pres
+arg pp
+arg ppp
+out w 46
+out w_x 74
+out w_y 80
+out w_x_r 87
+out w_x_p 91
+out w_x_z 98
+out w_y_r 105
+out w_y_p 109
+out w_y_z 116
+out h_x_x 164
+out h_x_y 182
+out h_x_x_r 198
+out h_x_x_p 215
+out h_x_x_z 231
+out h_x_y_r 244
+out h_x_y_p 261
+out h_x_y_z 274
+out h_y_y 293
+out h_y_x_r 296
+out h_y_x_p 302
+out h_y_x_z 305
+out h_y_y_r 310
+out h_y_y_p 316
+out h_y_y_z 321
+out h_x_r_x_r 325
+out h_x_r_x_p 326
+out h_x_r_x_z 327
+out h_x_r_y_r 331
+out h_x_r_y_p 335
+out h_x_r_y_z 339
+out h_x_p_x_p 343
+out h_x_p_x_z 344
+out h_x_p_y_r 348
+out h_x_p_y_p 351
+out h_x_p_y_z 355
+out h_x_z_x_z 359
+out h_x_z_y_r 363
+out h_x_z_y_p 367
+out h_x_z_y_z 370
+out h_y_r_y_r 374
+out h_y_r_y_p 375
+out h_y_r_y_z 376
+out h_y_p_y_p 380
+out h_y_p_y_z 381
+out h_y_z_y_z 385
+node 1 symbol r
+node 2 symbol pres
+node 3 literal  -1.0000000000000000E+000
+node 4 mul 2 2 3
+node 5 literal   2.0000000000000000E+000
+node 6 pow 2 5 3
+node 7 symbol tau
+node 8 symbol x_r
+node 9 symbol y_z
+node 10 mul 3 8 9 3
+node 11 symbol x_z
+node 12 symbol y_r
+node 13 mul 2 11 12
+node 14 add 2 10 13
+node 15 mul 2 7 14
+node 16 pow 2 15 5
+node 17 symbol gp
+node 18 pow 2 1 3
+node 19 symbol x
+node 20 mul 2 19 8
+node 21 symbol y
+node 22 mul 2 21 12
+node 23 add 2 20 22
+node 24 mul 5 17 18 23 3 5
+node 25 symbol x_p
+node 26 mul 3 25 12 3
+node 27 symbol y_p
+node 28 mul 2 8 27
+node 29 add 2 26 28
+node 30 mul 2 7 29
+node 31 add 2 24 30
+node 32 pow 2 31 5
+node 33 mul 2 19 11
+node 34 mul 2 21 9
+node 35 add 2 33 34
+node 36 mul 4 17 18 35 5
+node 37 mul 2 25 9
+node 38 mul 3 11 27 3
+node 39 add 2 37 38
+node 40 mul 2 7 39
+node 41 add 2 36 40
+node 42 pow 2 41 5
+node 43 add 3 16 32 42
+node 44 mul 2 6 43
+node 45 add 2 4 44
+node 46 mul 2 1 45
+node 47 literal   1.0000000000000000E+000
+node 48 mul 8 17 8 18 31 3 47 5 5
+node 49 mul 7 17 11 18 41 47 5 5
+node 50 add 2 48 49
+node 51 mul 3 1 6 50
+node 52 symbol gpp
+node 53 mul 7 18 31 23 3 47 5 5
+node 54 mul 6 18 41 35 47 5 5
+node 55 add 2 53 54
+node 56 mul 4 52 1 6 55
+node 57 symbol gppp
+node 58 literal   0.0000000000000000E+000
+node 59 mul 2 57 58
+node 60 symbol pp
+node 61 mul 4 60 1 3 47
+node 62 symbol ppp
+node 63 mul 2 62 58
+node 64 symbol taup
+node 65 mul 5 7 14 14 47 5
+node 66 mul 4 31 29 47 5
+node 67 mul 4 41 39 47 5
+node 68 add 3 65 66 67
+node 69 mul 4 1 64 6 68
+node 70 symbol taupp
+node 71 mul 2 70 58
+node 72 add 6 56 59 61 63 69 71
+node 73 mul 3 19 72 5
+node 74 add 2 51 73
+node 75 mul 8 17 12 18 31 3 47 5 5
+node 76 mul 7 17 9 18 41 47 5 5
+node 77 add 2 75 76
+node 78 mul 3 1 6 77
+node 79 mul 3 21 72 5
+node 80 add 2 78 79
+node 81 mul 7 7 7 9 14 3 47 5
+node 82 mul 6 17 19 18 3 47 5
+node 83 mul 3 7 27 47
+node 84 add 2 82 83
+node 85 mul 3 84 31 5
+node 86 add 2 81 85
+node 87 mul 3 1 6 86
+node 88 mul 6 7 12 31 3 47 5
+node 89 mul 5 7 9 41 47 5
+node 90 add 2 88 89
+node 91 mul 3 1 6 90
+node 92 mul 6 7 7 12 14 47 5
+node 93 mul 5 17 19 18 47 5
+node 94 mul 4 7 27 3 47
+node 95 add 2 93 94
+node 96 mul 3 95 41 5
+node 97 add 2 92 96
+node 98 mul 3 1 6 97
+node 99 mul 6 7 7 11 14 47 5
+node 100 mul 6 17 21 18 3 47 5
+node 101 mul 4 7 25 3 47
+node 102 add 2 100 101
+node 103 mul 3 102 31 5
+node 104 add 2 99 103
+node 105 mul 3 1 6 104
+node 106 mul 5 7 8 31 47 5
+node 107 mul 6 7 11 41 3 47 5
+node 108 add 2 106 107
+node 109 mul 3 1 6 108
+node 110 mul 7 7 7 8 14 3 47 5
+node 111 mul 5 17 21 18 47 5
+node 112 mul 3 7 25 47
+node 113 add 2 111 112
+node 114 mul 3 113 41 5
+node 115 add 2 110 114
+node 116 mul 3 1 6 115
+node 117 mul 13 17 17 8 8 18 18 3 3 47 47 5 5 5
+node 118 mul 11 17 17 11 11 18 18 47 47 5 5 5
+node 119 add 2 117 118
+node 120 mul 3 1 6 119
+node 121 mul 12 17 8 18 18 23 3 3 47 47 5 5 5
+node 122 mul 10 17 11 18 18 35 47 47 5 5 5
+node 123 mul 8 8 18 31 3 47 47 5 5
+node 124 mul 7 11 18 41 47 47 5 5
+node 125 add 4 121 122 123 124
+node 126 mul 4 52 1 6 125
+node 127 mul 9 17 8 18 29 3 47 47 5 5
+node 128 mul 8 17 11 18 39 47 47 5 5
+node 129 add 2 127 128
+node 130 mul 4 1 64 6 129
+node 131 add 2 126 130
+node 132 mul 3 19 131 5
+node 133 mul 3 1 6 125
+node 134 mul 11 18 18 23 23 3 3 47 47 5 5 5
+node 135 mul 9 18 18 35 35 47 47 5 5 5
+node 136 add 2 134 135
+node 137 mul 4 52 1 6 136
+node 138 mul 8 18 23 29 3 47 47 5 5
+node 139 mul 7 18 35 39 47 47 5 5
+node 140 add 2 138 139
+node 141 mul 4 1 64 6 140
+node 142 add 2 137 141
+node 143 mul 3 19 142 5
+node 144 add 2 133 143
+node 145 mul 2 52 144
+node 146 mul 7 57 1 19 6 55 47 5
+node 147 mul 2 60 58
+node 148 mul 7 62 1 19 3 47 47 5
+node 149 mul 7 1 70 19 6 68 47 5
+node 150 mul 3 1 6 129
+node 151 mul 4 52 1 6 140
+node 152 mul 5 29 29 47 47 5
+node 153 mul 5 39 39 47 47 5
+node 154 mul 5 14 14 47 47 5
+node 155 add 3 152 153 154
+node 156 mul 4 1 64 6 155
+node 157 add 2 151 156
+node 158 mul 3 19 157 5
+node 159 add 2 150 158
+node 160 mul 2 64 159
+node 161 add 6 145 146 147 148 149 160
+node 162 mul 3 19 161 5
+node 163 mul 3 72 47 5
+node 164 add 4 120 132 162 163
+node 165 mul 13 17 17 8 12 18 18 3 3 47 47 5 5 5
+node 166 mul 11 17 17 11 9 18 18 47 47 5 5 5
+node 167 add 2 165 166
+node 168 mul 3 1 6 167
+node 169 mul 12 17 12 18 18 23 3 3 47 47 5 5 5
+node 170 mul 10 17 9 18 18 35 47 47 5 5 5
+node 171 mul 8 12 18 31 3 47 47 5 5
+node 172 mul 7 9 18 41 47 47 5 5
+node 173 add 4 169 170 171 172
+node 174 mul 4 52 1 6 173
+node 175 mul 9 17 12 18 29 3 47 47 5 5
+node 176 mul 8 17 9 18 39 47 47 5 5
+node 177 add 2 175 176
+node 178 mul 4 1 64 6 177
+node 179 add 2 174 178
+node 180 mul 3 19 179 5
+node 181 mul 3 21 161 5
+node 182 add 3 168 180 181
+node 183 mul 8 17 8 18 84 3 47 5 5
+node 184 mul 8 17 18 31 3 47 47 5 5
+node 185 add 2 183 184
+node 186 mul 3 1 6 185
+node 187 mul 8 19 18 31 3 47 47 5 5
+node 188 mul 7 18 84 23 3 47 5 5
+node 189 add 2 187 188
+node 190 mul 4 52 1 6 189
+node 191 mul 7 7 9 14 3 47 47 5
+node 192 mul 5 27 31 47 47 5
+node 193 mul 4 84 29 47 5
+node 194 add 4 191 191 192 193
+node 195 mul 4 1 64 6 194
+node 196 add 2 190 195
+node 197 mul 3 19 196 5
+node 198 add 2 186 197
+node 199 mul 11 17 7 8 12 18 3 3 47 47 5 5
+node 200 mul 9 17 7 11 9 18 47 47 5 5
+node 201 add 2 199 200
+node 202 mul 3 1 6 201
+node 203 mul 10 7 12 18 23 3 3 47 47 5 5
+node 204 mul 8 7 9 18 35 47 47 5 5
+node 205 add 2 203 204
+node 206 mul 4 52 1 6 205
+node 207 mul 7 7 12 29 3 47 47 5
+node 208 mul 6 7 9 39 47 47 5
+node 209 mul 6 12 31 3 47 47 5
+node 210 mul 5 9 41 47 47 5
+node 211 add 4 207 208 209 210
+node 212 mul 4 1 64 6 211
+node 213 add 2 206 212
+node 214 mul 3 19 213 5
+node 215 add 2 202 214
+node 216 mul 7 17 11 18 95 47 5 5
+node 217 mul 7 17 18 41 47 47 5 5
+node 218 add 2 216 217
+node 219 mul 3 1 6 218
+node 220 mul 7 19 18 41 47 47 5 5
+node 221 mul 6 18 95 35 47 5 5
+node 222 add 2 220 221
+node 223 mul 4 52 1 6 222
+node 224 mul 6 7 12 14 47 47 5
+node 225 mul 6 27 41 3 47 47 5
+node 226 mul 4 95 39 47 5
+node 227 add 4 224 224 225 226
+node 228 mul 4 1 64 6 227
+node 229 add 2 223 228
+node 230 mul 3 19 229 5
+node 231 add 2 219 230
+node 232 mul 10 17 1 8 18 6 102 3 47 5 5
+node 233 mul 8 21 18 31 3 47 47 5 5
+node 234 mul 7 18 102 23 3 47 5 5
+node 235 add 2 233 234
+node 236 mul 4 52 1 6 235
+node 237 mul 6 7 11 14 47 47 5
+node 238 mul 6 25 31 3 47 47 5
+node 239 mul 4 102 29 47 5
+node 240 add 4 237 237 238 239
+node 241 mul 4 1 64 6 240
+node 242 add 2 236 241
+node 243 mul 3 19 242 5
+node 244 add 2 232 243
+node 245 mul 10 17 7 8 8 18 3 47 47 5 5
+node 246 mul 10 17 7 11 11 18 3 47 47 5 5
+node 247 add 2 245 246
+node 248 mul 3 1 6 247
+node 249 mul 9 7 8 18 23 3 47 47 5 5
+node 250 mul 9 7 11 18 35 3 47 47 5 5
+node 251 add 2 249 250
+node 252 mul 4 52 1 6 251
+node 253 mul 6 7 8 29 47 47 5
+node 254 mul 7 7 11 39 3 47 47 5
+node 255 mul 5 8 31 47 47 5
+node 256 mul 6 11 41 3 47 47 5
+node 257 add 4 253 254 255 256
+node 258 mul 4 1 64 6 257
+node 259 add 2 252 258
+node 260 mul 3 19 259 5
+node 261 add 2 248 260
+node 262 mul 9 17 1 11 18 6 113 47 5 5
+node 263 mul 7 21 18 41 47 47 5 5
+node 264 mul 6 18 113 35 47 5 5
+node 265 add 2 263 264
+node 266 mul 4 52 1 6 265
+node 267 mul 7 7 8 14 3 47 47 5
+node 268 mul 5 25 41 47 47 5
+node 269 mul 4 113 39 47 5
+node 270 add 4 267 267 268 269
+node 271 mul 4 1 64 6 270
+node 272 add 2 266 271
+node 273 mul 3 19 272 5
+node 274 add 2 262 273
+node 275 mul 13 17 17 12 12 18 18 3 3 47 47 5 5 5
+node 276 mul 11 17 17 9 9 18 18 47 47 5 5 5
+node 277 add 2 275 276
+node 278 mul 3 1 6 277
+node 279 mul 3 21 179 5
+node 280 mul 3 1 6 173
+node 281 mul 3 21 142 5
+node 282 add 2 280 281
+node 283 mul 2 52 282
+node 284 mul 7 57 1 21 6 55 47 5
+node 285 mul 7 62 1 21 3 47 47 5
+node 286 mul 7 1 70 21 6 68 47 5
+node 287 mul 3 1 6 177
+node 288 mul 3 21 157 5
+node 289 add 2 287 288
+node 290 mul 2 64 289
+node 291 add 6 283 284 147 285 286 290
+node 292 mul 3 21 291 5
+node 293 add 4 278 279 292 163
+node 294 mul 10 17 1 12 18 6 84 3 47 5 5
+node 295 mul 3 21 196 5
+node 296 add 2 294 295
+node 297 mul 11 17 7 12 12 18 3 3 47 47 5 5
+node 298 mul 9 17 7 9 9 18 47 47 5 5
+node 299 add 2 297 298
+node 300 mul 3 1 6 299
+node 301 mul 3 21 213 5
+node 302 add 2 300 301
+node 303 mul 9 17 1 9 18 6 95 47 5 5
+node 304 mul 3 21 229 5
+node 305 add 2 303 304
+node 306 mul 8 17 12 18 102 3 47 5 5
+node 307 add 2 306 184
+node 308 mul 3 1 6 307
+node 309 mul 3 21 242 5
+node 310 add 2 308 309
+node 311 mul 10 17 7 8 12 18 3 47 47 5 5
+node 312 mul 10 17 7 11 9 18 3 47 47 5 5
+node 313 add 2 311 312
+node 314 mul 3 1 6 313
+node 315 mul 3 21 259 5
+node 316 add 2 314 315
+node 317 mul 7 17 9 18 113 47 5 5
+node 318 add 2 317 217
+node 319 mul 3 1 6 318
+node 320 mul 3 21 272 5
+node 321 add 2 319 320
+node 322 mul 9 7 7 9 9 3 3 47 47 5
+node 323 mul 3 84 84 5
+node 324 add 2 322 323
+node 325 mul 3 1 6 324
+node 326 mul 8 1 7 12 6 84 3 47 5
+node 327 mul 10 1 7 7 12 9 6 3 47 47 5
+node 328 mul 8 7 7 11 9 3 47 47 5
+node 329 mul 3 84 102 5
+node 330 add 2 328 329
+node 331 mul 3 1 6 330
+node 332 mul 5 7 8 84 47 5
+node 333 mul 5 7 31 47 47 5
+node 334 add 2 332 333
+node 335 mul 3 1 6 334
+node 336 mul 9 7 7 8 9 3 3 47 47 5
+node 337 mul 7 7 7 14 3 47 47 5
+node 338 add 2 336 337
+node 339 mul 3 1 6 338
+node 340 mul 9 7 7 12 12 3 3 47 47 5
+node 341 mul 7 7 7 9 9 47 47 5
+node 342 add 2 340 341
+node 343 mul 3 1 6 342
+node 344 mul 7 1 7 9 6 95 47 5
+node 345 mul 6 7 12 102 3 47 5
+node 346 mul 6 7 31 3 47 47 5
+node 347 add 2 345 346
+node 348 mul 3 1 6 347
+node 349 mul 8 7 7 8 12 3 47 47 5
+node 350 add 2 349 328
+node 351 mul 3 1 6 350
+node 352 mul 5 7 9 113 47 5
+node 353 mul 5 7 41 47 47 5
+node 354 add 2 352 353
+node 355 mul 3 1 6 354
+node 356 mul 7 7 7 12 12 47 47 5
+node 357 mul 3 95 95 5
+node 358 add 2 356 357
+node 359 mul 3 1 6 358
+node 360 mul 7 7 7 11 12 47 47 5
+node 361 mul 6 7 7 14 47 47 5
+node 362 add 2 360 361
+node 363 mul 3 1 6 362
+node 364 mul 6 7 11 95 3 47 5
+node 365 mul 6 7 41 3 47 47 5
+node 366 add 2 364 365
+node 367 mul 3 1 6 366
+node 368 mul 3 95 113 5
+node 369 add 2 349 368
+node 370 mul 3 1 6 369
+node 371 mul 7 7 7 11 11 47 47 5
+node 372 mul 3 102 102 5
+node 373 add 2 371 372
+node 374 mul 3 1 6 373
+node 375 mul 7 1 7 8 6 102 47 5
+node 376 mul 10 1 7 7 8 11 6 3 47 47 5
+node 377 mul 7 7 7 8 8 47 47 5
+node 378 mul 9 7 7 11 11 3 3 47 47 5
+node 379 add 2 377 378
+node 380 mul 3 1 6 379
+node 381 mul 8 1 7 11 6 113 3 47 5
+node 382 mul 9 7 7 8 8 3 3 47 47 5
+node 383 mul 3 113 113 5
+node 384 add 2 382 383
+node 385 mul 3 1 6 384
+end
