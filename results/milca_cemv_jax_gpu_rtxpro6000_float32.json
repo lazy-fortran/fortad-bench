@@ -1,0 +1,77 @@
+{
+  "backend": "gpu",
+  "bench_commit": "",
+  "created_utc": "2026-12-02T06:03:59Z",
+  "device_kind": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "devices": [
+    "cuda:0"
+  ],
+  "dtype": "float32",
+  "host": {
+    "after": {
+      "affinity": [
+        48,
+        49
+      ],
+      "loadavg": [
+        0.822265625,
+        0.63427734375,
+        0.31396484375
+      ],
+      "scaling_cur_freq": "4400000",
+      "scaling_governor": "schedutil",
+      "scaling_max_freq": "4400000"
+    },
+    "before": {
+      "affinity": [
+        48,
+        49
+      ],
+      "loadavg": [
+        0.4833984375,
+        0.375,
+        0.16943359375
+      ],
+      "scaling_cur_freq": "4400000",
+      "scaling_governor": "schedutil",
+      "scaling_max_freq": "4400000"
+    },
+    "cpu_model": "AMD EPYC 9455 48-Core Processor",
+    "logical_cpus": 96,
+    "system": "Linux-6.1.0-52-amd64-x86_64-with-glibc2.36"
+  },
+  "jax": "0.12.1",
+  "jaxlib": "0.12.1",
+  "leaves": "cases/milca-cemv/jax",
+  "numpy": "2.5.5",
+  "protocol": {
+    "best": "per engine and size, the chunk with the smallest minimum",
+    "chunks": [
+      0
+    ],
+    "clock": "time.perf_counter",
+    "compile": "jax.jit(f).lower(args).compile(), timed separately",
+    "max_call_seconds": 2.0,
+    "reference_points": 4096,
+    "sizes": [
+      10000,
+      30000,
+      100000,
+      300000,
+      1000000,
+      3000000,
+      10000000
+    ],
+    "sync": "jax.block_until_ready on the last call of a trial",
+    "target_seconds": 0.03,
+    "trials": 11,
+    "warmup_calls": "2 plus up to 3"
+  },
+  "python": "3.13.15",
+  "reference": "build/milca_cemv/fortsym_reference.bin",
+  "schema_version": "milca-cemv-jax-v2",
+  "stopped": [],
+  "threads": 1,
+  "x64": true,
+  "xla_flags": "--xla_cpu_multi_thread_eigen=false"
+}
