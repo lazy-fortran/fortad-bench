@@ -40,6 +40,68 @@ that require review. See [the exact oracle scope](../PROVENANCE.md#fortnum-and-f
 The committed records establish agreement only for the kernels and sizes they
 actually run.
 
+### FortSym kernels inlined into the batch loop
+
+`scripts/build_fortnum_suite.sh` now compiles each FortSym kernel in one
+source file with its batch loop, at `-O3 -mllvm -inline-threshold=100000`,
+and stops if a kernel call is left in the object. fortad and Enzyme emit the
+whole loop as one procedure, so before this change the FortSym rows timed a
+call per element as well as the kernel. The FortSym rows of
+[`results/fortnum_suite.csv`](../results/fortnum_suite.csv) predate the
+change. Both builds on one machine (Apple M3 Ultra, flang 22.1.8),
+reverse product in ns per input, best of the trials (three runs of seven
+for the inlined build), from
+[`results/fortnum_fortsym_inlining.csv`](../results/fortnum_fortsym_inlining.csv):
+
+| Operator | primal | FortSym called | FortSym inlined |
+|---|---|---|---|
+| det2 | 0.20 | 0.63 | 0.18 |
+| det3 | 0.14 | 0.84 | 0.34 |
+| lagrange4 | 0.20 | 1.10 | 0.40 |
+| multi_input_p2 | 2.02 | 5.86 | 1.89 |
+| multi_input_p4 | 1.90 | 3.87 | 2.14 |
+| multi_input_p8 | 1.58 | 3.93 | 1.82 |
+| multi_input_p16 | 1.72 | 4.42 | 1.87 |
+
+### MILCA CEMV energy kernels
+
+[MILCA](https://github.com/itpplasma/milca) solves for the inverse map
+`u = (x, y)` of a stellarator equilibrium by minimising
+`W = int R [|B|^2/2 - p(s)]`, `s = x^2 + y^2`, with pointwise kernels that
+FortSym generates. [`cases/milca-cemv`](../cases/milca-cemv) copies four of
+them and times three products over 4096 quadrature points with
+independent unknowns:
+
+- gradient of the energy density in its 8 unknowns `(x, y)` and their
+  `(R, phi, Z)` derivatives,
+- the same with the 8x8 Hessian,
+- the 16x16 Hessian on an unknown chart `(R, Z)(rho, theta, phi)`, the
+  free-boundary form.
+
+fortad and Enzyme differentiate the primal; their Hessian is one
+forward-over-reverse product per unknown. `scripts/build_milca_cemv.sh`
+builds all engines with flang 22.1.8 `-O3` (Enzyme 0.0.277 on LLVM 22.1.8),
+and the FortSym leaves inlined as above. Before timing, all three
+derivatives agree to 4e-15 and FortSym's agrees with central differences
+to 3e-9 ([`results/milca_cemv_check.csv`](../results/milca_cemv_check.csv)).
+ns per point, best and median of 31 trials on a shared Apple M3 Ultra
+([`results/milca_cemv.csv`](../results/milca_cemv.csv)):
+
+| Product | primal | FortSym | FortSym called | fortad | Enzyme |
+|---|---|---|---|---|---|
+| gradient, 8 unknowns | 1.8 / 4.8 | 8.5 / 16 | 61 / 76 | 18 / 22 | 11 / 22 |
+| Hessian, 8 unknowns | 2.0 / 3.0 | 132 / 161 | 318 / 398 | 713 / 784 | 369 / 603 |
+| Hessian, 16 unknowns | 4.3 / 8.5 | 540 / 1016 | 1269 / 2136 | 5648 / 6312 | 2855 / 3313 |
+
+The medians move by up to 30% between runs on the loaded host, the minima by
+a few percent. The leaves take up to 178 arguments by reference and flang
+does not inline them at its default threshold, also not from the same source
+file; behind a call they cost 2 to 7 times more ("FortSym called"). The case
+needs fortad ab458ca or later, which corrects a silently wrong
+gradient and Hessian on this kernel. `fortad --mode hessian` stops at the
+offload directives of its own adjoint, so the build composes the forward pass
+over the adjoint without them.
+
 ### Enzyme suite size sweep
 
 The reproducible three-engine sweep uses the same built executable for FortAD,

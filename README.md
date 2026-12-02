@@ -11,7 +11,8 @@ performance claims.
 
 The suite includes small analytical kernels, numerical kernels from
 [fortnum](https://github.com/lazy-fortran/fortnum) and
-[fortfem](https://github.com/lazy-fortran/fortfem), a VMEC++ geometry port,
+[fortfem](https://github.com/lazy-fortran/fortfem), FortSym-generated energy
+kernels from [MILCA](https://github.com/itpplasma/milca), a VMEC++ geometry port,
 controlled Enzyme-inspired workloads, and Tapenade corpus cases. Unsupported
 language constructs and failed builds are recorded explicitly.
 
