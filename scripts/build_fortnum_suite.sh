@@ -60,28 +60,32 @@ done
 echo "== fortsym"
 # fortsym's own kernels, compiled from fortnum, with a batch loop around each.
 # The loop is the same one the other two engines have, so what is timed is the
-# kernel rather than three different callers.
+# kernel rather than three different callers. Kernels and loop are compiled as
+# one source file with a raised inlining threshold: fortad and Enzyme emit the
+# whole loop as one procedure, and a call per element would time the call.
 fortnum_repo=${FORTNUM_REPO:-"$root/../fortnum"}
+objdump=${OBJDUMP:-objdump}
 python3 scripts/make_fortsym_wrappers.py > /dev/null
 FORTSYM_OPS="det2 det3 lagrange4 multi_input_p2 multi_input_p4 multi_input_p8 multi_input_p16"
 for k in $FORTSYM_OPS; do
-    for product in jvp vjp; do
-        "$flang" -O3 -c "$fortnum_repo/src/generated/fortnum_${k}_${product}_kernel.f90" \
-            -o "$out/fortsym_${k}_${product}.o" -module-dir "$out"
-    done
-done
-for k in $FORTSYM_OPS; do
-    "$flang" -O3 -c "cases/fortnum/fortsym/${k}_fortsym.f90" \
+    cat "$fortnum_repo/src/generated/fortnum_${k}_jvp_kernel.f90" \
+        "$fortnum_repo/src/generated/fortnum_${k}_vjp_kernel.f90" \
+        "cases/fortnum/fortsym/${k}_fortsym.f90" > "$out/${k}_fortsym_unit.f90"
+    "$flang" -O3 -mllvm -inline-threshold=100000 -c "$out/${k}_fortsym_unit.f90" \
         -o "$out/${k}_fortsym.o" -module-dir "$out"
+    calls=$("$objdump" -dr "$out/${k}_fortsym.o" \
+        | grep -c -E '(BRANCH26|CALL26|PLT32).*fortnum_generated' || true)
+    if [ "$calls" != 0 ]; then
+        echo "$k: $calls FortSym kernel calls were not inlined" >&2
+        exit 1
+    fi
 done
 
 echo "== driver"
 "$flang" -O3 -o "$out/bench" harness/bench_fortnum_suite.f90 \
     $(for k in $WORKLOADS; do echo "$out/${k}_vjp.o" "$out/${k}_grad.o" \
         "$out/${k}_jvp.o" "$out/${k}_primal.o"; done) \
-    $(for k in det2 det3 lagrange4 multi_input_p2 multi_input_p4 multi_input_p8 \
-        multi_input_p16; do echo "$out/fortsym_${k}_jvp.o" \
-        "$out/fortsym_${k}_vjp.o" "$out/${k}_fortsym.o"; done) \
+    $(for k in $FORTSYM_OPS; do echo "$out/${k}_fortsym.o"; done) \
     "$out/enzyme.o" -module-dir "$out"
 
 echo "built $out/bench"
