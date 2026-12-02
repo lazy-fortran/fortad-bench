@@ -1,0 +1,16 @@
+kernel,comparison,max_rel_error
+energy_3d_grad,value fortsym vs primal, 0.000E+00
+energy_3d_grad,fortad vs fortsym, 3.175E-16
+energy_3d_grad,enzyme vs fortsym, 3.175E-16
+energy_3d_grad,fortsym-call vs fortsym, 0.000E+00
+energy_3d_grad,fortsym vs central differences, 3.142E-11
+energy_3d_hess,fortad vs fortsym, 4.274E-16
+energy_3d_hess,enzyme vs fortsym, 4.274E-16
+energy_3d_hess,fortsym vs central differences, 1.835E-10
+chart_hess,value fortsym vs primal, 3.369E-16
+chart_hess,gradient fortad vs fortsym, 1.505E-15
+chart_hess,gradient enzyme vs fortsym, 1.935E-15
+chart_hess,fortad vs fortsym, 2.863E-15
+chart_hess,enzyme vs fortsym, 2.482E-15
+chart_hess,gradient fortsym vs central differences, 1.278E-09
+chart_hess,fortsym vs central differences, 2.746E-09
