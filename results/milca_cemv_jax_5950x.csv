@@ -1,0 +1,12 @@
+kernel,engine,dtype,n_points,chunk,trials,reps,ns_per_point_median,ns_per_point_min,compile_seconds,cpu_per_wall,vs_primal
+energy_3d_grad,primal,float64,4096,2048,31,500,4.24915e+00,4.14226e+00,0.068,0.99,1.00
+energy_3d_grad,jax-ad,float64,4096,0,31,149,3.91100e+01,3.89813e+01,0.203,0.99,9.41
+energy_3d_grad,fortsym-jax,float64,4096,0,31,229,2.24820e+01,2.23496e+01,0.230,0.99,5.40
+energy_3d_hess,primal,float64,4096,128,31,578,4.75300e+00,4.45006e+00,0.056,0.96,1.00
+energy_3d_hess,jax-ad,float64,4096,64,31,5,1.24280e+03,1.23482e+03,0.528,1.00,277.48
+energy_3d_hess,jax-ad-fwd,float64,4096,0,31,14,4.94658e+02,4.91233e+02,0.416,0.99,110.39
+energy_3d_hess,fortsym-jax,float64,4096,64,31,60,1.15607e+02,1.14759e+02,0.954,0.99,25.79
+chart_hess,primal,float64,4096,256,31,455,7.17391e+00,7.09540e+00,0.077,0.99,1.00
+chart_hess,jax-ad,float64,4096,64,31,1,5.73556e+03,5.69416e+03,1.335,1.00,802.51
+chart_hess,jax-ad-fwd,float64,4096,64,31,1,4.13644e+03,4.07634e+03,1.145,0.99,574.51
+chart_hess,fortsym-jax,float64,4096,64,31,7,8.89484e+02,8.80083e+02,7.015,0.99,124.04

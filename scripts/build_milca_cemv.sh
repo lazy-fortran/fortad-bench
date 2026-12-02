@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Build MILCA's CEMV kernels for FortSym, fortad and Enzyme, and the driver.
 #
-# All three engines and the primal are compiled by the same flang at -O3.
+# All three engines and the primal are compiled by the same flang with
+# CEMV_FLAGS, -O3 by default. x86-64 needs -march=native for AVX2, which
+# arm64 targets enable by default.
 # fortad and Enzyme emit one loop per product with no calls left in it. The
 # FortSym leaves are separate procedures with up to 178 by-reference
 # arguments, which flang does not inline at its default threshold even in the
@@ -18,6 +20,7 @@ clang=${CLANG:-clang}
 opt=${OPT:-opt}
 llvm_link=${LLVM_LINK:-llvm-link}
 objdump=${OBJDUMP:-objdump}
+read -r -a flags <<< "${CEMV_FLAGS:--O3}"
 plugin=${ENZYME_PLUGIN:-$HOME/code/enzyme/install-llvm22/lib/LLVMEnzyme-22.so}
 fortad_repo=${FORTAD_REPO:-"$root/../fortad"}
 fortad_bin=$(find "$fortad_repo/build" -name fortad -type f -perm -u+x | head -1)
@@ -32,9 +35,9 @@ KERNELS="cemv_energy_3d cemv_energy_chart"
 
 echo "== Enzyme"
 for k in $KERNELS; do
-    "$flang" -O3 -fPIC -S -emit-llvm "$case_dir/kernels/$k.f90" -o "$out/$k.ll"
+    "$flang" "${flags[@]}" -fPIC -S -emit-llvm "$case_dir/kernels/$k.f90" -o "$out/$k.ll"
 done
-"$clang" -O3 -fPIC -S -emit-llvm engines/milca_cemv.c -o "$out/wrapper.ll"
+"$clang" "${flags[@]}" -fPIC -S -emit-llvm engines/milca_cemv.c -o "$out/wrapper.ll"
 "$llvm_link" -S "$out/cemv_energy_3d.ll" "$out/cemv_energy_chart.ll" \
     "$out/wrapper.ll" -o "$out/linked.ll"
 "$opt" -load-pass-plugin="$plugin" -passes=enzyme "$out/linked.ll" -S \
@@ -44,7 +47,7 @@ public=cemv_energy_3d_vjp_enzyme,cemv_energy_chart_vjp_enzyme
 public=$public,cemv_energy_3d_hvp_enzyme,cemv_energy_chart_hvp_enzyme
 "$opt" -passes='internalize,default<O3>' -internalize-public-api-list="$public" \
     "$out/enzyme.ll" -S -o "$out/enzyme_opt.ll"
-"$clang" -O3 -fPIC -c "$out/enzyme_opt.ll" -o "$out/enzyme.o"
+"$clang" "${flags[@]}" -fPIC -c "$out/enzyme_opt.ll" -o "$out/enzyme.o"
 
 echo "== fortad"
 for k in $KERNELS; do
@@ -56,15 +59,15 @@ for k in $KERNELS; do
     grep -v '^ *!\$\(omp\|acc\)' "$out/${k}_vjp.f90" > "$out/${k}_vjp_serial.f90"
     "$fortad_bin" --indep z --name "${k}_hvp" \
         --output "$out/${k}_hvp.f90" "$out/${k}_vjp_serial.f90"
-    "$flang" -O3 -c "$out/${k}_vjp.f90" -o "$out/${k}_vjp.o"
-    "$flang" -O3 -c "$out/${k}_hvp.f90" -o "$out/${k}_hvp.o"
-    "$flang" -O3 -c "$case_dir/kernels/$k.f90" -o "$out/${k}_primal.o"
+    "$flang" "${flags[@]}" -c "$out/${k}_vjp.f90" -o "$out/${k}_vjp.o"
+    "$flang" "${flags[@]}" -c "$out/${k}_hvp.f90" -o "$out/${k}_hvp.o"
+    "$flang" "${flags[@]}" -c "$case_dir/kernels/$k.f90" -o "$out/${k}_primal.o"
 done
 
 echo "== FortSym"
 cat "$case_dir/fortsym/milca_flux_map_kernels.f90" "$case_dir/fortsym/cemv_fortsym.f90" \
     > "$out/cemv_fortsym_unit.f90"
-"$flang" -O3 -mllvm -inline-threshold=100000 -c "$out/cemv_fortsym_unit.f90" \
+"$flang" "${flags[@]}" -mllvm -inline-threshold=100000 -c "$out/cemv_fortsym_unit.f90" \
     -o "$out/cemv_fortsym_unit.o" -module-dir "$out"
 calls=$("$objdump" -dr "$out/cemv_fortsym_unit.o" \
     | grep -c -E '(BRANCH26|CALL26|PLT32).*milca_flux_map_kernelsP' || true)
@@ -76,12 +79,12 @@ sed 's/milca_flux_map_kernels/milca_flux_map_kernels_separate/' \
     "$case_dir/fortsym/milca_flux_map_kernels.f90" > "$out/kernels_separate.f90"
 sed 's/milca_flux_map_kernels/milca_flux_map_kernels_separate/; s/cemv_fortsym$/cemv_fortsym_separate/' \
     "$case_dir/fortsym/cemv_fortsym.f90" > "$out/cemv_fortsym_separate.f90"
-"$flang" -O3 -c "$out/kernels_separate.f90" -o "$out/kernels_separate.o" -module-dir "$out"
-"$flang" -O3 -c "$out/cemv_fortsym_separate.f90" -o "$out/cemv_fortsym_separate.o" \
+"$flang" "${flags[@]}" -c "$out/kernels_separate.f90" -o "$out/kernels_separate.o" -module-dir "$out"
+"$flang" "${flags[@]}" -c "$out/cemv_fortsym_separate.f90" -o "$out/cemv_fortsym_separate.o" \
     -module-dir "$out"
 
 echo "== driver"
-"$flang" -O3 -o "$out/bench" harness/bench_milca_cemv.f90 \
+"$flang" "${flags[@]}" -o "$out/bench" harness/bench_milca_cemv.f90 \
     "$out/cemv_fortsym_unit.o" "$out/kernels_separate.o" "$out/cemv_fortsym_separate.o" \
     $(for k in $KERNELS; do echo "$out/${k}_vjp.o" "$out/${k}_hvp.o" "$out/${k}_primal.o"; done) \
     "$out/enzyme.o" -module-dir "$out"

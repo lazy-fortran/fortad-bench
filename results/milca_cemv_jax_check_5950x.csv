@@ -1,0 +1,176 @@
+kernel,comparison,chunk,max_rel_error
+energy_3d_grad,value primal vs fortsym,0,2.821e-15
+energy_3d_grad,value jax-ad vs fortsym,0,2.821e-15
+energy_3d_grad,jax-ad vs fortsym,0,4.233e-16
+energy_3d_grad,value fortsym-jax vs fortsym,0,2.821e-15
+energy_3d_grad,fortsym-jax vs fortsym,0,4.233e-16
+energy_3d_hess,value primal vs fortsym,0,2.821e-15
+energy_3d_hess,value jax-ad vs fortsym,0,2.821e-15
+energy_3d_hess,gradient jax-ad vs fortsym,0,4.233e-16
+energy_3d_hess,jax-ad vs fortsym,0,4.274e-16
+energy_3d_hess,value jax-ad-fwd vs fortsym,0,2.821e-15
+energy_3d_hess,gradient jax-ad-fwd vs fortsym,0,4.233e-16
+energy_3d_hess,jax-ad-fwd vs fortsym,0,4.274e-16
+energy_3d_hess,value fortsym-jax vs fortsym,0,2.821e-15
+energy_3d_hess,gradient fortsym-jax vs fortsym,0,4.233e-16
+energy_3d_hess,fortsym-jax vs fortsym,0,5.698e-16
+chart_hess,value primal vs fortsym,0,1.685e-16
+chart_hess,value jax-ad vs fortsym,0,1.685e-16
+chart_hess,gradient jax-ad vs fortsym,0,2.580e-15
+chart_hess,jax-ad vs fortsym,0,2.959e-15
+chart_hess,value jax-ad-fwd vs fortsym,0,1.685e-16
+chart_hess,gradient jax-ad-fwd vs fortsym,0,2.580e-15
+chart_hess,jax-ad-fwd vs fortsym,0,2.863e-15
+chart_hess,value fortsym-jax vs fortsym,0,1.685e-16
+chart_hess,gradient fortsym-jax vs fortsym,0,2.096e-15
+chart_hess,fortsym-jax vs fortsym,0,3.627e-15
+energy_3d_grad,value primal vs fortsym,64,2.821e-15
+energy_3d_grad,value jax-ad vs fortsym,64,2.821e-15
+energy_3d_grad,jax-ad vs fortsym,64,4.233e-16
+energy_3d_grad,value fortsym-jax vs fortsym,64,2.821e-15
+energy_3d_grad,fortsym-jax vs fortsym,64,4.233e-16
+energy_3d_hess,value primal vs fortsym,64,2.821e-15
+energy_3d_hess,value jax-ad vs fortsym,64,2.821e-15
+energy_3d_hess,gradient jax-ad vs fortsym,64,4.233e-16
+energy_3d_hess,jax-ad vs fortsym,64,4.274e-16
+energy_3d_hess,value jax-ad-fwd vs fortsym,64,2.821e-15
+energy_3d_hess,gradient jax-ad-fwd vs fortsym,64,4.233e-16
+energy_3d_hess,jax-ad-fwd vs fortsym,64,4.274e-16
+energy_3d_hess,value fortsym-jax vs fortsym,64,2.821e-15
+energy_3d_hess,gradient fortsym-jax vs fortsym,64,4.233e-16
+energy_3d_hess,fortsym-jax vs fortsym,64,5.698e-16
+chart_hess,value primal vs fortsym,64,1.685e-16
+chart_hess,value jax-ad vs fortsym,64,1.685e-16
+chart_hess,gradient jax-ad vs fortsym,64,2.580e-15
+chart_hess,jax-ad vs fortsym,64,3.054e-15
+chart_hess,value jax-ad-fwd vs fortsym,64,1.685e-16
+chart_hess,gradient jax-ad-fwd vs fortsym,64,2.580e-15
+chart_hess,jax-ad-fwd vs fortsym,64,2.863e-15
+chart_hess,value fortsym-jax vs fortsym,64,1.685e-16
+chart_hess,gradient fortsym-jax vs fortsym,64,2.096e-15
+chart_hess,fortsym-jax vs fortsym,64,3.627e-15
+energy_3d_grad,value primal vs fortsym,128,2.821e-15
+energy_3d_grad,value jax-ad vs fortsym,128,2.821e-15
+energy_3d_grad,jax-ad vs fortsym,128,4.233e-16
+energy_3d_grad,value fortsym-jax vs fortsym,128,2.821e-15
+energy_3d_grad,fortsym-jax vs fortsym,128,4.233e-16
+energy_3d_hess,value primal vs fortsym,128,2.821e-15
+energy_3d_hess,value jax-ad vs fortsym,128,2.821e-15
+energy_3d_hess,gradient jax-ad vs fortsym,128,4.233e-16
+energy_3d_hess,jax-ad vs fortsym,128,4.274e-16
+energy_3d_hess,value jax-ad-fwd vs fortsym,128,2.821e-15
+energy_3d_hess,gradient jax-ad-fwd vs fortsym,128,4.233e-16
+energy_3d_hess,jax-ad-fwd vs fortsym,128,4.274e-16
+energy_3d_hess,value fortsym-jax vs fortsym,128,2.821e-15
+energy_3d_hess,gradient fortsym-jax vs fortsym,128,4.233e-16
+energy_3d_hess,fortsym-jax vs fortsym,128,5.698e-16
+chart_hess,value primal vs fortsym,128,1.685e-16
+chart_hess,value jax-ad vs fortsym,128,1.685e-16
+chart_hess,gradient jax-ad vs fortsym,128,2.580e-15
+chart_hess,jax-ad vs fortsym,128,3.054e-15
+chart_hess,value jax-ad-fwd vs fortsym,128,1.685e-16
+chart_hess,gradient jax-ad-fwd vs fortsym,128,2.580e-15
+chart_hess,jax-ad-fwd vs fortsym,128,2.863e-15
+chart_hess,value fortsym-jax vs fortsym,128,1.685e-16
+chart_hess,gradient fortsym-jax vs fortsym,128,2.096e-15
+chart_hess,fortsym-jax vs fortsym,128,3.627e-15
+energy_3d_grad,value primal vs fortsym,256,2.821e-15
+energy_3d_grad,value jax-ad vs fortsym,256,2.821e-15
+energy_3d_grad,jax-ad vs fortsym,256,4.233e-16
+energy_3d_grad,value fortsym-jax vs fortsym,256,2.821e-15
+energy_3d_grad,fortsym-jax vs fortsym,256,4.233e-16
+energy_3d_hess,value primal vs fortsym,256,2.821e-15
+energy_3d_hess,value jax-ad vs fortsym,256,2.821e-15
+energy_3d_hess,gradient jax-ad vs fortsym,256,4.233e-16
+energy_3d_hess,jax-ad vs fortsym,256,4.274e-16
+energy_3d_hess,value jax-ad-fwd vs fortsym,256,2.821e-15
+energy_3d_hess,gradient jax-ad-fwd vs fortsym,256,4.233e-16
+energy_3d_hess,jax-ad-fwd vs fortsym,256,4.274e-16
+energy_3d_hess,value fortsym-jax vs fortsym,256,2.821e-15
+energy_3d_hess,gradient fortsym-jax vs fortsym,256,4.233e-16
+energy_3d_hess,fortsym-jax vs fortsym,256,5.698e-16
+chart_hess,value primal vs fortsym,256,1.685e-16
+chart_hess,value jax-ad vs fortsym,256,1.685e-16
+chart_hess,gradient jax-ad vs fortsym,256,2.580e-15
+chart_hess,jax-ad vs fortsym,256,3.054e-15
+chart_hess,value jax-ad-fwd vs fortsym,256,1.685e-16
+chart_hess,gradient jax-ad-fwd vs fortsym,256,2.580e-15
+chart_hess,jax-ad-fwd vs fortsym,256,2.863e-15
+chart_hess,value fortsym-jax vs fortsym,256,1.685e-16
+chart_hess,gradient fortsym-jax vs fortsym,256,2.096e-15
+chart_hess,fortsym-jax vs fortsym,256,3.627e-15
+energy_3d_grad,value primal vs fortsym,512,2.821e-15
+energy_3d_grad,value jax-ad vs fortsym,512,2.821e-15
+energy_3d_grad,jax-ad vs fortsym,512,4.233e-16
+energy_3d_grad,value fortsym-jax vs fortsym,512,2.821e-15
+energy_3d_grad,fortsym-jax vs fortsym,512,4.233e-16
+energy_3d_hess,value primal vs fortsym,512,2.821e-15
+energy_3d_hess,value jax-ad vs fortsym,512,2.821e-15
+energy_3d_hess,gradient jax-ad vs fortsym,512,4.233e-16
+energy_3d_hess,jax-ad vs fortsym,512,4.274e-16
+energy_3d_hess,value jax-ad-fwd vs fortsym,512,2.821e-15
+energy_3d_hess,gradient jax-ad-fwd vs fortsym,512,4.233e-16
+energy_3d_hess,jax-ad-fwd vs fortsym,512,4.274e-16
+energy_3d_hess,value fortsym-jax vs fortsym,512,2.821e-15
+energy_3d_hess,gradient fortsym-jax vs fortsym,512,4.233e-16
+energy_3d_hess,fortsym-jax vs fortsym,512,5.698e-16
+chart_hess,value primal vs fortsym,512,1.685e-16
+chart_hess,value jax-ad vs fortsym,512,1.685e-16
+chart_hess,gradient jax-ad vs fortsym,512,2.580e-15
+chart_hess,jax-ad vs fortsym,512,3.054e-15
+chart_hess,value jax-ad-fwd vs fortsym,512,1.685e-16
+chart_hess,gradient jax-ad-fwd vs fortsym,512,2.580e-15
+chart_hess,jax-ad-fwd vs fortsym,512,2.863e-15
+chart_hess,value fortsym-jax vs fortsym,512,1.685e-16
+chart_hess,gradient fortsym-jax vs fortsym,512,2.096e-15
+chart_hess,fortsym-jax vs fortsym,512,3.627e-15
+energy_3d_grad,value primal vs fortsym,1024,2.821e-15
+energy_3d_grad,value jax-ad vs fortsym,1024,2.821e-15
+energy_3d_grad,jax-ad vs fortsym,1024,4.233e-16
+energy_3d_grad,value fortsym-jax vs fortsym,1024,2.821e-15
+energy_3d_grad,fortsym-jax vs fortsym,1024,4.233e-16
+energy_3d_hess,value primal vs fortsym,1024,2.821e-15
+energy_3d_hess,value jax-ad vs fortsym,1024,2.821e-15
+energy_3d_hess,gradient jax-ad vs fortsym,1024,4.233e-16
+energy_3d_hess,jax-ad vs fortsym,1024,4.274e-16
+energy_3d_hess,value jax-ad-fwd vs fortsym,1024,2.821e-15
+energy_3d_hess,gradient jax-ad-fwd vs fortsym,1024,4.233e-16
+energy_3d_hess,jax-ad-fwd vs fortsym,1024,4.274e-16
+energy_3d_hess,value fortsym-jax vs fortsym,1024,2.821e-15
+energy_3d_hess,gradient fortsym-jax vs fortsym,1024,4.233e-16
+energy_3d_hess,fortsym-jax vs fortsym,1024,5.698e-16
+chart_hess,value primal vs fortsym,1024,1.685e-16
+chart_hess,value jax-ad vs fortsym,1024,1.685e-16
+chart_hess,gradient jax-ad vs fortsym,1024,2.580e-15
+chart_hess,jax-ad vs fortsym,1024,3.054e-15
+chart_hess,value jax-ad-fwd vs fortsym,1024,1.685e-16
+chart_hess,gradient jax-ad-fwd vs fortsym,1024,2.580e-15
+chart_hess,jax-ad-fwd vs fortsym,1024,2.863e-15
+chart_hess,value fortsym-jax vs fortsym,1024,1.685e-16
+chart_hess,gradient fortsym-jax vs fortsym,1024,2.096e-15
+chart_hess,fortsym-jax vs fortsym,1024,3.627e-15
+energy_3d_grad,value primal vs fortsym,2048,2.821e-15
+energy_3d_grad,value jax-ad vs fortsym,2048,2.821e-15
+energy_3d_grad,jax-ad vs fortsym,2048,4.233e-16
+energy_3d_grad,value fortsym-jax vs fortsym,2048,2.821e-15
+energy_3d_grad,fortsym-jax vs fortsym,2048,4.233e-16
+energy_3d_hess,value primal vs fortsym,2048,2.821e-15
+energy_3d_hess,value jax-ad vs fortsym,2048,2.821e-15
+energy_3d_hess,gradient jax-ad vs fortsym,2048,4.233e-16
+energy_3d_hess,jax-ad vs fortsym,2048,4.274e-16
+energy_3d_hess,value jax-ad-fwd vs fortsym,2048,2.821e-15
+energy_3d_hess,gradient jax-ad-fwd vs fortsym,2048,4.233e-16
+energy_3d_hess,jax-ad-fwd vs fortsym,2048,4.274e-16
+energy_3d_hess,value fortsym-jax vs fortsym,2048,2.821e-15
+energy_3d_hess,gradient fortsym-jax vs fortsym,2048,4.233e-16
+energy_3d_hess,fortsym-jax vs fortsym,2048,5.698e-16
+chart_hess,value primal vs fortsym,2048,1.685e-16
+chart_hess,value jax-ad vs fortsym,2048,1.685e-16
+chart_hess,gradient jax-ad vs fortsym,2048,2.580e-15
+chart_hess,jax-ad vs fortsym,2048,3.054e-15
+chart_hess,value jax-ad-fwd vs fortsym,2048,1.685e-16
+chart_hess,gradient jax-ad-fwd vs fortsym,2048,2.580e-15
+chart_hess,jax-ad-fwd vs fortsym,2048,2.863e-15
+chart_hess,value fortsym-jax vs fortsym,2048,1.685e-16
+chart_hess,gradient fortsym-jax vs fortsym,2048,2.096e-15
+chart_hess,fortsym-jax vs fortsym,2048,3.627e-15

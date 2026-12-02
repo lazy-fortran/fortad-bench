@@ -1,0 +1,12 @@
+# MILCA CEMV Fortran suite on mailuefterl, taskset -c 15, run order o3, native (pass 1, in milca_cemv_5950x*.csv), then o3, native (pass 2, agrees to 2%)
+cpu: AMD Ryzen 9 5950X 16-Core Processor, Linux 7.3.6-arch1-1
+flang: flang version 23.1.5, Enzyme bd2b8d1 on LLVM 23.1.5, fortad 14a422e
+flags: milca_cemv_5950x.csv CEMV_FLAGS='-O3 -march=native'; milca_cemv_5950x_o3.csv CEMV_FLAGS='-O3'
+start o3 pass1 2026-12-02T07:09:44+01:00 load=3.93 4.05 3.94 gov=powersave driver=amd-pstate-epp epp=balance_performance boost=1 cpu15_khz=3433254 max_khz=5086181
+end o3 pass1 2026-12-02T07:10:00+01:00 load=3.50 3.95 3.90 gov=powersave driver=amd-pstate-epp epp=balance_performance boost=1 cpu15_khz=3428828 max_khz=5086181
+start native pass1 2026-12-02T07:10:00+01:00 load=3.50 3.95 3.90 gov=powersave driver=amd-pstate-epp epp=balance_performance boost=1 cpu15_khz=3421583 max_khz=5086181
+end native pass1 2026-12-02T07:10:15+01:00 load=3.46 3.91 3.90 gov=powersave driver=amd-pstate-epp epp=balance_performance boost=1 cpu15_khz=3430761 max_khz=5086181
+start o3 pass2 2026-12-02T07:10:15+01:00 load=3.46 3.91 3.90 gov=powersave driver=amd-pstate-epp epp=balance_performance boost=1 cpu15_khz=4279223 max_khz=5086181
+end o3 pass2 2026-12-02T07:10:30+01:00 load=3.20 3.84 3.87 gov=powersave driver=amd-pstate-epp epp=balance_performance boost=1 cpu15_khz=3498436 max_khz=5086181
+start native pass2 2026-12-02T07:10:30+01:00 load=3.20 3.84 3.87 gov=powersave driver=amd-pstate-epp epp=balance_performance boost=1 cpu15_khz=4291436 max_khz=5086181
+end native pass2 2026-12-02T07:10:45+01:00 load=2.93 3.75 3.84 gov=powersave driver=amd-pstate-epp epp=balance_performance boost=1 cpu15_khz=3433387 max_khz=5086181
