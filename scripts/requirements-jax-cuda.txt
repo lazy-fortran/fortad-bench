@@ -1,0 +1,5 @@
+# JAX on NVIDIA GPUs for scripts/bench_milca_cemv_jax.py, at the version of
+# the CPU runs; the cuda13 extra pulls the CUDA 13 plugin and its libraries.
+jax[cuda13]==0.12.1
+jaxlib==0.12.1
+numpy==2.5.5

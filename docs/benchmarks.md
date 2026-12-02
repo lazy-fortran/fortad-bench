@@ -84,23 +84,41 @@ builds all engines with flang 22.1.8 `-O3` (Enzyme 0.0.277 on LLVM 22.1.8),
 and the FortSym leaves inlined as above. Before timing, all three
 derivatives agree to 4e-15 and FortSym's agrees with central differences
 to 3e-9 ([`results/milca_cemv_check.csv`](../results/milca_cemv_check.csv)).
-ns per point, best and median of 31 trials on a shared Apple M3 Ultra
+ns per point, best and median of 31 trials, and best relative to the primal,
+on an Apple M3 Ultra shared at load 6 on 28 cores
 ([`results/milca_cemv.csv`](../results/milca_cemv.csv)):
 
 | Product | primal | FortSym | FortSym called | fortad | Enzyme |
 |---|---|---|---|---|---|
-| gradient, 8 unknowns | 2.2 / 4.5 | 9.2 / 18 | 49 / 58 | 15 / 16 | 13 / 22 |
-| Hessian, 8 unknowns | 2.1 / 4.8 | 144 / 158 | 332 / 389 | 581 / 712 | 425 / 576 |
-| Hessian, 16 unknowns | 5.2 / 14 | 543 / 1160 | 1815 / 2303 | 5461 / 6178 | 2976 / 3257 |
+| gradient, 8 unknowns | 1.8 / 3.1 | 7.8 / 9.7 (4x) | 47 / 56 (26x) | 14 / 15 (8x) | 10 / 20 (6x) |
+| Hessian, 8 unknowns | 2.2 / 3.6 | 113 / 154 (52x) | 252 / 383 (115x) | 648 / 749 (296x) | 433 / 567 (197x) |
+| Hessian, 16 unknowns | 4.3 / 6.6 | 548 / 886 (127x) | 1290 / 2111 (298x) | 4706 / 6074 (1087x) | 2371 / 3092 (548x) |
 
 The medians move by up to 30% between runs on the loaded host, the minima by
-a few percent. The leaves take up to 178 arguments by reference and flang
+up to 40%. The leaves take up to 178 arguments by reference and flang
 does not inline them at its default threshold, also not from the same source
-file; behind a call they cost 2 to 7 times more ("FortSym called"). The case
-needs fortad ab458ca or later, which corrects a silently wrong
-gradient and Hessian on this kernel. `fortad --mode hessian` stops at the
-offload directives of its own adjoint, so the build composes the forward pass
-over the adjoint without them.
+file; behind a call they cost 2 to 6 times more on this host ("FortSym
+called"). The case needs fortad ab458ca or later, which corrects a silently
+wrong gradient and Hessian on this kernel. `fortad --mode hessian` stops at
+the offload directives of its own adjoint, so the build composes the forward
+pass over the adjoint without them.
+
+The same build with flang 23.1.5 `-O3` (fortad 14a422e, Enzyme bd2b8d1 on
+LLVM 23.1.5) on an AMD Ryzen 9 5950X, pinned to one core of an otherwise idle
+host, `amd-pstate-epp` with the powersave governor and boost on
+([`results/milca_cemv_5950x.csv`](../results/milca_cemv_5950x.csv), errors
+below 3e-15 between engines in
+[`results/milca_cemv_5950x_check.csv`](../results/milca_cemv_5950x_check.csv)):
+
+| Product | primal | FortSym | FortSym called | fortad | Enzyme |
+|---|---|---|---|---|---|
+| gradient, 8 unknowns | 5.7 / 5.8 | 27 / 27 (5x) | 32 / 32 (6x) | 17 / 17 (3x) | 22 / 22 (4x) |
+| Hessian, 8 unknowns | 5.7 / 5.7 | 214 / 215 (38x) | 206 / 207 (36x) | 868 / 871 (153x) | 786 / 789 (139x) |
+| Hessian, 16 unknowns | 20 / 21 | 2754 / 2782 (134x) | 2535 / 2550 (124x) | 4450 / 4526 (217x) | 3616 / 3661 (176x) |
+
+Here the call costs at most 18%, the called Hessian leaves are slightly
+faster, and the FortSym gradient is slower than both AD engines. The flags are the M3's, so the x86-64 code uses the baseline
+instruction set without AVX2.
 
 JAX 0.12.1 runs the same products on the same points in binary64, compiled
 with `jax.jit`, vmapped over the points and on one CPU thread
@@ -112,27 +130,66 @@ kernel IR (`cases/milca-cemv/fgir`) and emitted by `fortgen-codegen jax`
 (`cases/milca-cemv/jax`, `scripts/build_milca_cemv_jax.sh`). Both agree with
 FortSym's Fortran leaves to 3e-15
 ([`results/milca_cemv_jax_check.csv`](../results/milca_cemv_jax_check.csv)).
-ns per point, best and median of 31 trials, run right after the Fortran
-table above. Compilation, in seconds, is excluded from the trials
-([`results/milca_cemv_jax.csv`](../results/milca_cemv_jax.csv), versions and
-flags in [`results/milca_cemv_jax.json`](../results/milca_cemv_jax.json)):
+`--chunks 0 64 128 256 512 1024 2048` times every engine also with
+`jax.lax.map` over chunks of vmapped points and keeps the fastest chunk
+([`results/milca_cemv_jax_sweep.csv`](../results/milca_cemv_jax_sweep.csv)).
+ns per point on the M3, run right after the Fortran table above: one vmap
+over all 4096 points, then best and median at the best chunk with its size,
+and the best relative to the JAX primal
+([`results/milca_cemv_jax.csv`](../results/milca_cemv_jax.csv), versions,
+flags and host load in [`results/milca_cemv_jax.json`](../results/milca_cemv_jax.json)):
 
-| Product | JAX primal | JAX AD, fwd over rev | JAX AD, fwd over fwd | FortSym in JAX | compile, AD / FortSym |
+| Product | engine | one vmap | best chunk | best / median | vs primal |
 |---|---|---|---|---|---|
-| gradient, 8 unknowns | 15 / 34 | 61 / 83 | - | 27 / 61 | 0.16 / 0.14 |
-| Hessian, 8 unknowns | 17 / 33 | 2073 / 2234 | 603 / 1283 | 161 / 285 | 0.39 / 0.42 |
-| Hessian, 16 unknowns | 37 / 55 | 12179 / 13402 | 11114 / 12764 | 1764 / 2766 | 0.84 / 5.1 |
+| gradient, 8 unknowns | JAX primal | 14 | 256 | 2.6 / 5.0 | 1x |
+| | JAX AD | 43 | 256 | 34 / 62 | 13x |
+| | FortSym in JAX | 24 | 256 | 20 / 35 | 8x |
+| Hessian, 8 unknowns | JAX primal | 14 | 1024 | 2.6 / 7.7 | 1x |
+| | JAX AD, fwd over rev | 1250 | 1024 | 709 / 2201 | 270x |
+| | JAX AD, fwd over fwd | 485 | 2048 | 466 / 829 | 177x |
+| | FortSym in JAX | 107 | 128 | 107 / 288 | 41x |
+| Hessian, 16 unknowns | JAX primal | 28 | 1024 | 6.6 / 13 | 1x |
+| | JAX AD, fwd over rev | 10590 | 64 | 3397 / 6741 | 511x |
+| | JAX AD, fwd over fwd | 6307 | 128 | 5689 / 9122 | 856x |
+| | FortSym in JAX | 1132 | 64 | 1036 / 1834 | 156x |
 
-Within JAX, FortSym's expressions are 2.3 times faster than JAX AD for the
-gradient, and 3.7 and 6.3 times faster than the faster AD variant for the
-Hessians. FortSym in JAX is about as fast as FortSym in Fortran for the
-8x8 Hessian (161 against 144 ns) and 3.2 times slower for the 16x16 Hessian.
-The JAX primal is 7 times slower than the Fortran primal. A jitted call
-that does no work takes 3.4 microseconds, 0.8 ns per point, so the gap is in
-XLA's compiled loop, not in the dispatch. Points
-lie along the leading axis with each point's unknowns contiguous, which is
-faster here than the transposed layout of the Fortran harness for every
-JAX engine except the primal.
+Chunking brings the JAX primal from 14 to 2.6 ns, within 50% of the Fortran
+primal, and the forward-over-reverse Hessians by 1.8 and 3.1 times. With the
+best chunk for every engine, FortSym's expressions in JAX are 1.7 times
+faster than JAX AD for the gradient and 4.4 and 3.3 times faster than the
+faster AD composition for the Hessians. In JAX the 8x8 Hessian costs as
+much as inlined FortSym in Fortran (107 against 113 ns); the 16x16 one costs
+1.9 times more.
+
+### MILCA CEMV kernels on the GPU
+
+`harness/bench_milca_cemv_cuda.cu` runs the three products on an NVIDIA GPU
+with one thread per point, in float64 and float32. FortSym's leaves are
+emitted from the same kernel IR by `fortgen-codegen cuda` as `__device__`
+functions (`cases/milca-cemv/cuda`); a `__global__` wrapper per product
+evaluates the profiles and calls the leaf, and the primal is written by hand.
+Inputs and outputs are stored unknown-major as in the Fortran harness. A
+batch of `n` points repeats the 4096 reference points, so every output is
+checked against FortSym's Fortran answer: float64 agrees to 3.3e-15, float32
+to 1.1e-6 ([`results/milca_cemv_cuda_rtxpro6000_check.csv`](../results/milca_cemv_cuda_rtxpro6000_check.csv)).
+`scripts/run_milca_cemv_gpu.sh` builds with `nvcc -O3 -arch=native` and
+sweeps `n` from 1e4 to 1e7; JAX on the GPU runs in the same script once
+`jax[cuda13]` is installed (`scripts/requirements-jax-cuda.txt`). Kernel time
+from CUDA events, best of 11 trials, ns per point at `n = 1e7`, where it has
+saturated:
+
+| GPU | precision | primal, 8 / 16 unknowns | gradient | Hessian 8 | Hessian 16 |
+|---|---|---|---|---|---|
+| RTX PRO 6000 Blackwell Max-Q, driver 610.57, nvcc 13.1 | float64 | 0.066 / 0.17 | 0.20 | 0.86 | 6.8 |
+| GeForce RTX 5060 Ti, driver 620.73, nvcc 13.5 | float64 | 0.28 / 0.73 | 0.85 | 3.7 | 28 |
+
+([`results/milca_cemv_cuda_rtxpro6000.csv`](../results/milca_cemv_cuda_rtxpro6000.csv),
+[`results/milca_cemv_cuda_rtx5060ti.csv`](../results/milca_cemv_cuda_rtx5060ti.csv),
+with the float32 rows and the whole sweep.) The 16-unknown leaf needs 254
+registers per thread and 3.9 kB of local memory. One RTX PRO 6000 evaluates
+the 16x16 Hessian 80 times faster than inlined FortSym on one M3 core, and
+the GeForce card, whose float64 rate is a small fraction of its float32 rate,
+20 times faster.
 
 ### Enzyme suite size sweep
 

@@ -1,0 +1,7 @@
+name=NVIDIA GeForce RTX 5060 Ti
+compute_capability=12.0
+sm_count=36
+clock_mhz=2647
+global_mem_gib=15.5
+cuda_driver=13050
+cuda_runtime=13050

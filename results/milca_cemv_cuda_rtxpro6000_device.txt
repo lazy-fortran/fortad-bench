@@ -1,0 +1,7 @@
+name=NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition
+compute_capability=12.0
+sm_count=188
+clock_mhz=2280
+global_mem_gib=95.0
+cuda_driver=13030
+cuda_runtime=13010

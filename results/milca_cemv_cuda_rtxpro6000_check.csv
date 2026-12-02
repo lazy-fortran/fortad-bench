@@ -1,0 +1,127 @@
+kernel,comparison,precision,n_points,max_rel_error
+energy_3d,value primal vs fortsym,float64,10000,0.000e+00
+energy_3d_grad,value fortsym-cuda vs fortsym,float64,10000,0.000e+00
+energy_3d_grad,fortsym-cuda vs fortsym,float64,10000,4.233e-16
+energy_3d_hess,gradient fortsym-cuda vs fortsym,float64,10000,4.233e-16
+energy_3d_hess,fortsym-cuda vs fortsym,float64,10000,5.698e-16
+chart,value primal vs fortsym,float64,10000,1.685e-16
+chart_hess,value fortsym-cuda vs fortsym,float64,10000,1.685e-16
+chart_hess,gradient fortsym-cuda vs fortsym,float64,10000,1.935e-15
+chart_hess,fortsym-cuda vs fortsym,float64,10000,3.293e-15
+energy_3d,value primal vs fortsym,float64,30000,0.000e+00
+energy_3d_grad,value fortsym-cuda vs fortsym,float64,30000,0.000e+00
+energy_3d_grad,fortsym-cuda vs fortsym,float64,30000,4.233e-16
+energy_3d_hess,gradient fortsym-cuda vs fortsym,float64,30000,4.233e-16
+energy_3d_hess,fortsym-cuda vs fortsym,float64,30000,5.698e-16
+chart,value primal vs fortsym,float64,30000,1.685e-16
+chart_hess,value fortsym-cuda vs fortsym,float64,30000,1.685e-16
+chart_hess,gradient fortsym-cuda vs fortsym,float64,30000,1.935e-15
+chart_hess,fortsym-cuda vs fortsym,float64,30000,3.293e-15
+energy_3d,value primal vs fortsym,float64,100000,0.000e+00
+energy_3d_grad,value fortsym-cuda vs fortsym,float64,100000,0.000e+00
+energy_3d_grad,fortsym-cuda vs fortsym,float64,100000,4.233e-16
+energy_3d_hess,gradient fortsym-cuda vs fortsym,float64,100000,4.233e-16
+energy_3d_hess,fortsym-cuda vs fortsym,float64,100000,5.698e-16
+chart,value primal vs fortsym,float64,100000,1.685e-16
+chart_hess,value fortsym-cuda vs fortsym,float64,100000,1.685e-16
+chart_hess,gradient fortsym-cuda vs fortsym,float64,100000,1.935e-15
+chart_hess,fortsym-cuda vs fortsym,float64,100000,3.293e-15
+energy_3d,value primal vs fortsym,float64,300000,0.000e+00
+energy_3d_grad,value fortsym-cuda vs fortsym,float64,300000,0.000e+00
+energy_3d_grad,fortsym-cuda vs fortsym,float64,300000,4.233e-16
+energy_3d_hess,gradient fortsym-cuda vs fortsym,float64,300000,4.233e-16
+energy_3d_hess,fortsym-cuda vs fortsym,float64,300000,5.698e-16
+chart,value primal vs fortsym,float64,300000,1.685e-16
+chart_hess,value fortsym-cuda vs fortsym,float64,300000,1.685e-16
+chart_hess,gradient fortsym-cuda vs fortsym,float64,300000,1.935e-15
+chart_hess,fortsym-cuda vs fortsym,float64,300000,3.293e-15
+energy_3d,value primal vs fortsym,float64,1000000,0.000e+00
+energy_3d_grad,value fortsym-cuda vs fortsym,float64,1000000,0.000e+00
+energy_3d_grad,fortsym-cuda vs fortsym,float64,1000000,4.233e-16
+energy_3d_hess,gradient fortsym-cuda vs fortsym,float64,1000000,4.233e-16
+energy_3d_hess,fortsym-cuda vs fortsym,float64,1000000,5.698e-16
+chart,value primal vs fortsym,float64,1000000,1.685e-16
+chart_hess,value fortsym-cuda vs fortsym,float64,1000000,1.685e-16
+chart_hess,gradient fortsym-cuda vs fortsym,float64,1000000,1.935e-15
+chart_hess,fortsym-cuda vs fortsym,float64,1000000,3.293e-15
+energy_3d,value primal vs fortsym,float64,3000000,0.000e+00
+energy_3d_grad,value fortsym-cuda vs fortsym,float64,3000000,0.000e+00
+energy_3d_grad,fortsym-cuda vs fortsym,float64,3000000,4.233e-16
+energy_3d_hess,gradient fortsym-cuda vs fortsym,float64,3000000,4.233e-16
+energy_3d_hess,fortsym-cuda vs fortsym,float64,3000000,5.698e-16
+chart,value primal vs fortsym,float64,3000000,1.685e-16
+chart_hess,value fortsym-cuda vs fortsym,float64,3000000,1.685e-16
+chart_hess,gradient fortsym-cuda vs fortsym,float64,3000000,1.935e-15
+chart_hess,fortsym-cuda vs fortsym,float64,3000000,3.293e-15
+energy_3d,value primal vs fortsym,float64,10000000,0.000e+00
+energy_3d_grad,value fortsym-cuda vs fortsym,float64,10000000,0.000e+00
+energy_3d_grad,fortsym-cuda vs fortsym,float64,10000000,4.233e-16
+energy_3d_hess,gradient fortsym-cuda vs fortsym,float64,10000000,4.233e-16
+energy_3d_hess,fortsym-cuda vs fortsym,float64,10000000,5.698e-16
+chart,value primal vs fortsym,float64,10000000,1.685e-16
+chart_hess,value fortsym-cuda vs fortsym,float64,10000000,1.685e-16
+chart_hess,gradient fortsym-cuda vs fortsym,float64,10000000,1.935e-15
+chart_hess,fortsym-cuda vs fortsym,float64,10000000,3.293e-15
+energy_3d,value primal vs fortsym,float32,10000,1.569e-08
+energy_3d_grad,value fortsym-cuda vs fortsym,float32,10000,1.771e-08
+energy_3d_grad,fortsym-cuda vs fortsym,float32,10000,2.418e-07
+energy_3d_hess,gradient fortsym-cuda vs fortsym,float32,10000,2.418e-07
+energy_3d_hess,fortsym-cuda vs fortsym,float32,10000,2.434e-07
+chart,value primal vs fortsym,float32,10000,2.178e-08
+chart_hess,value fortsym-cuda vs fortsym,float32,10000,2.138e-08
+chart_hess,gradient fortsym-cuda vs fortsym,float32,10000,8.489e-07
+chart_hess,fortsym-cuda vs fortsym,float32,10000,1.050e-06
+energy_3d,value primal vs fortsym,float32,30000,1.569e-08
+energy_3d_grad,value fortsym-cuda vs fortsym,float32,30000,1.771e-08
+energy_3d_grad,fortsym-cuda vs fortsym,float32,30000,2.418e-07
+energy_3d_hess,gradient fortsym-cuda vs fortsym,float32,30000,2.418e-07
+energy_3d_hess,fortsym-cuda vs fortsym,float32,30000,2.434e-07
+chart,value primal vs fortsym,float32,30000,2.178e-08
+chart_hess,value fortsym-cuda vs fortsym,float32,30000,2.138e-08
+chart_hess,gradient fortsym-cuda vs fortsym,float32,30000,8.489e-07
+chart_hess,fortsym-cuda vs fortsym,float32,30000,1.050e-06
+energy_3d,value primal vs fortsym,float32,100000,1.569e-08
+energy_3d_grad,value fortsym-cuda vs fortsym,float32,100000,1.771e-08
+energy_3d_grad,fortsym-cuda vs fortsym,float32,100000,2.418e-07
+energy_3d_hess,gradient fortsym-cuda vs fortsym,float32,100000,2.418e-07
+energy_3d_hess,fortsym-cuda vs fortsym,float32,100000,2.434e-07
+chart,value primal vs fortsym,float32,100000,2.178e-08
+chart_hess,value fortsym-cuda vs fortsym,float32,100000,2.138e-08
+chart_hess,gradient fortsym-cuda vs fortsym,float32,100000,8.489e-07
+chart_hess,fortsym-cuda vs fortsym,float32,100000,1.050e-06
+energy_3d,value primal vs fortsym,float32,300000,1.569e-08
+energy_3d_grad,value fortsym-cuda vs fortsym,float32,300000,1.771e-08
+energy_3d_grad,fortsym-cuda vs fortsym,float32,300000,2.418e-07
+energy_3d_hess,gradient fortsym-cuda vs fortsym,float32,300000,2.418e-07
+energy_3d_hess,fortsym-cuda vs fortsym,float32,300000,2.434e-07
+chart,value primal vs fortsym,float32,300000,2.178e-08
+chart_hess,value fortsym-cuda vs fortsym,float32,300000,2.138e-08
+chart_hess,gradient fortsym-cuda vs fortsym,float32,300000,8.489e-07
+chart_hess,fortsym-cuda vs fortsym,float32,300000,1.050e-06
+energy_3d,value primal vs fortsym,float32,1000000,1.569e-08
+energy_3d_grad,value fortsym-cuda vs fortsym,float32,1000000,1.771e-08
+energy_3d_grad,fortsym-cuda vs fortsym,float32,1000000,2.418e-07
+energy_3d_hess,gradient fortsym-cuda vs fortsym,float32,1000000,2.418e-07
+energy_3d_hess,fortsym-cuda vs fortsym,float32,1000000,2.434e-07
+chart,value primal vs fortsym,float32,1000000,2.178e-08
+chart_hess,value fortsym-cuda vs fortsym,float32,1000000,2.138e-08
+chart_hess,gradient fortsym-cuda vs fortsym,float32,1000000,8.489e-07
+chart_hess,fortsym-cuda vs fortsym,float32,1000000,1.050e-06
+energy_3d,value primal vs fortsym,float32,3000000,1.569e-08
+energy_3d_grad,value fortsym-cuda vs fortsym,float32,3000000,1.771e-08
+energy_3d_grad,fortsym-cuda vs fortsym,float32,3000000,2.418e-07
+energy_3d_hess,gradient fortsym-cuda vs fortsym,float32,3000000,2.418e-07
+energy_3d_hess,fortsym-cuda vs fortsym,float32,3000000,2.434e-07
+chart,value primal vs fortsym,float32,3000000,2.178e-08
+chart_hess,value fortsym-cuda vs fortsym,float32,3000000,2.138e-08
+chart_hess,gradient fortsym-cuda vs fortsym,float32,3000000,8.489e-07
+chart_hess,fortsym-cuda vs fortsym,float32,3000000,1.050e-06
+energy_3d,value primal vs fortsym,float32,10000000,1.569e-08
+energy_3d_grad,value fortsym-cuda vs fortsym,float32,10000000,1.771e-08
+energy_3d_grad,fortsym-cuda vs fortsym,float32,10000000,2.418e-07
+energy_3d_hess,gradient fortsym-cuda vs fortsym,float32,10000000,2.418e-07
+energy_3d_hess,fortsym-cuda vs fortsym,float32,10000000,2.434e-07
+chart,value primal vs fortsym,float32,10000000,2.178e-08
+chart_hess,value fortsym-cuda vs fortsym,float32,10000000,2.138e-08
+chart_hess,gradient fortsym-cuda vs fortsym,float32,10000000,8.489e-07
+chart_hess,fortsym-cuda vs fortsym,float32,10000000,1.050e-06
