@@ -7,7 +7,9 @@ program bench_milca_cemv
     !!   energy_3d_hess   value, gradient and 8x8 Hessian,
     !!   chart_hess       value, gradient and 16x16 Hessian on an unknown chart.
     !! FortSym evaluates its generated leaf once per point, inlined into the
-    !! loop; fortsym-call is the same leaf behind a call, as MILCA builds it.
+    !! loop; fortsym-call is the same leaf behind a call, and fortsym-batch
+    !! the leaf's batch kernel, which holds the loop itself and is compiled
+    !! at plain -O3.
     !! fortad and Enzyme
     !! differentiate the primal; their Hessian is one forward-over-reverse
     !! Hessian-vector product per unit direction, and because the points are
@@ -22,6 +24,8 @@ program bench_milca_cemv
         cemv_energy_chart_hess_fortsym
     use cemv_fortsym_separate, only: sep_grad => cemv_energy_3d_grad_fortsym, &
         sep_hess => cemv_energy_3d_hess_fortsym, sep_chart => cemv_energy_chart_hess_fortsym
+    use cemv_fortsym_batch, only: cemv_energy_3d_grad_batch, cemv_energy_3d_hess_batch, &
+        cemv_energy_chart_hess_batch
     implicit none
 
     interface
@@ -77,8 +81,8 @@ program bench_milca_cemv
 
     integer, parameter :: N = 4096, N_TRIALS = 31, N_FD = 64
     real(dp), parameter :: TARGET_SECONDS = 0.03_dp
-    character(len=16), parameter :: ENGINES(5) = [character(len=16) :: "primal", &
-        "fortsym", "fortsym-call", "fortad", "enzyme"]
+    character(len=16), parameter :: ENGINES(6) = [character(len=16) :: "primal", &
+        "fortsym", "fortsym-call", "fortad", "enzyme", "fortsym-batch"]
     integer :: out, chk
     real(dp) :: r(N), z8(N, 8), z16(N, 16)
     ! Outputs of the timed calls.
@@ -224,6 +228,9 @@ contains
         call check(K, "enzyme vs fortsym", rel(pack(ge, .true.), pack(gs, .true.)), 1.0e-12_dp)
         call check(K, "fortsym-call vs fortsym", rel(pack(gx, .true.), pack(gs, .true.)), &
             1.0e-14_dp)
+        call cemv_energy_3d_grad_batch(N, r, z8, y, 1.0_dp, gx)
+        call check(K, "fortsym-batch vs fortsym", rel(pack(gx, .true.), pack(gs, .true.)), &
+            1.0e-14_dp)
         m = 0
         do i = 1, N, N/N_FD
             do j = 1, 8
@@ -269,6 +276,13 @@ contains
         integer :: i, j, m
 
         call cemv_energy_3d_hess_fortsym(N, r, z8, y, gs, hs)
+        block
+            real(dp), allocatable :: gb8(:, :), hb(:, :)
+            allocate (gb8(N, NV), hb(N, 36))
+            call cemv_energy_3d_hess_batch(N, r, z8, yd, gb8, hb)
+            call check(K, "fortsym-batch vs fortsym", rel(pack(hb, .true.), pack(hs, .true.)), &
+                1.0e-14_dp)
+        end block
         call unpack_upper(NV, hs, hf)
         do j = 1, NV
             dz = 0.0_dp
@@ -311,6 +325,13 @@ contains
         call cemv_energy_chart(N, z16, yp)
         call cemv_energy_chart_hess_fortsym(N, z16, ys, gs, hs)
         call check(K, "value fortsym vs primal", abs(ys - yp)/abs(yp), 1.0e-12_dp)
+        block
+            real(dp), allocatable :: gb16(:, :), hb(:, :)
+            allocate (gb16(N, NV), hb(N, 136))
+            call cemv_energy_chart_hess_batch(N, z16, y, gb16, hb)
+            call check(K, "fortsym-batch vs fortsym", rel(pack(hb, .true.), pack(hs, .true.)), &
+                1.0e-14_dp)
+        end block
         call unpack_upper(NV, hs, hf)
         do j = 1, NV
             dz = 0.0_dp
@@ -413,6 +434,8 @@ contains
                 wg8 = 0.0_dp
                 yb = 1.0_dp
                 call cemv_energy_3d_vjp_enzyme(N, r, z8, wg8, y, yb)
+            case (6)
+                call cemv_energy_3d_grad_batch(N, r, z8, y, 1.0_dp, wg8)
             end select
         case ("energy_3d_hess")
             select case (e)
@@ -434,6 +457,8 @@ contains
                     wd8(:, j) = 1.0_dp
                     call cemv_energy_3d_hvp_enzyme(N, r, z8, wd8, wb8, wh8(:, :, j))
                 end do
+            case (6)
+                call cemv_energy_3d_hess_batch(N, r, z8, y, wg8, wh36)
             end select
         case ("chart_hess")
             select case (e)
@@ -455,6 +480,8 @@ contains
                     wd16(:, j) = 1.0_dp
                     call cemv_energy_chart_hvp_enzyme(N, z16, wd16, wb16, wh16(:, :, j))
                 end do
+            case (6)
+                call cemv_energy_chart_hess_batch(N, z16, y, wg16, wh136)
             end select
         end select
     end subroutine apply

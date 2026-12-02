@@ -1,0 +1,19 @@
+kernel,engine,n_points,trials,reps,ns_per_point_median,ns_per_point_min
+energy_3d_grad,primal,4096,31,1547, 4.79651E+00, 4.76242E+00
+energy_3d_grad,fortsym,4096,31,364, 1.99254E+01, 1.51884E+01
+energy_3d_grad,fortsym-call,4096,31,129, 5.67674E+01, 5.58915E+01
+energy_3d_grad,fortad,4096,31,488, 1.45679E+01, 1.42583E+01
+energy_3d_grad,enzyme,4096,31,352, 2.09516E+01, 2.08172E+01
+energy_3d_grad,fortsym-batch,4096,31,18, 3.85981E+01, 3.75957E+01
+energy_3d_hess,primal,4096,31,1516, 6.44634E+00, 3.80112E+00
+energy_3d_hess,fortsym,4096,31,43, 2.67187E+02, 1.57381E+02
+energy_3d_hess,fortsym-call,4096,31,18, 4.69157E+02, 3.84995E+02
+energy_3d_hess,fortad,4096,31,11, 1.05262E+03, 6.49232E+02
+energy_3d_hess,enzyme,4096,31,12, 8.80371E+02, 5.31659E+02
+energy_3d_hess,fortsym-batch,4096,31,36, 3.11253E+02, 1.90530E+02
+chart_hess,primal,4096,31,499, 1.50756E+01, 1.42297E+01
+chart_hess,fortsym,4096,31,6, 1.20859E+03, 1.10592E+03
+chart_hess,fortsym-call,4096,31,3, 3.59636E+03, 2.20696E+03
+chart_hess,fortad,4096,31,3, 7.76244E+03, 5.56851E+03
+chart_hess,enzyme,4096,31,3, 3.23340E+03, 2.94767E+03
+chart_hess,fortsym-batch,4096,31,6, 1.13025E+03, 1.07593E+03

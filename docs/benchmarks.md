@@ -94,6 +94,30 @@ on an Apple M3 Ultra shared at load 6 on 28 cores
 | Hessian, 8 unknowns | 2.2 / 3.6 | 113 / 154 (52x) | 252 / 383 (115x) | 648 / 749 (296x) | 433 / 567 (197x) |
 | Hessian, 16 unknowns | 4.3 / 6.6 | 548 / 886 (127x) | 1290 / 2111 (298x) | 4706 / 6074 (1087x) | 2371 / 3092 (548x) |
 
+FortSym's batch kernels hold the loop over the points themselves, so they
+need no inlining. MILCA's generator emits them with FortSym 88fdf608;
+[`cases/milca-cemv/fortsym/milca_flux_map_batch.f90`](../cases/milca-cemv/fortsym/milca_flux_map_batch.f90)
+copies them, and `scripts/build_milca_cemv.sh` compiles them at plain `-O3`.
+It records flang's remarks: the three loops vectorise, and the only call that
+is not inlined is the one per batch into the loop procedure. The build stops
+if a loop calls a leaf. A rerun on 2 December 2026, with another user's jobs
+on 20 of the 28 cores, gives these times in ns per point, best and median of
+31 trials
+([`results/milca_cemv_batch_rerun.csv`](../results/milca_cemv_batch_rerun.csv)):
+
+| Product | FortSym inlined | FortSym called | FortSym batch |
+|---|---|---|---|
+| gradient, 8 unknowns | 15 / 20 | 56 / 57 | 38 / 39 |
+| Hessian, 8 unknowns | 157 / 267 | 385 / 469 | 191 / 311 |
+| Hessian, 16 unknowns | 1106 / 1209 | 2207 / 3596 | 1076 / 1130 |
+
+The batch kernels agree with the inlined leaves to 3e-16. They are 1.5, 2.0
+and 2.1 times faster than the leaves behind a call, which is how MILCA calls
+them without the batch kernels. On the 16x16 Hessian they match the inlined
+leaf. On the gradient the harness's two extra passes over the points cost
+more than the kernel itself: one copies the inputs into the kernel's
+groups, the other computes the profile values.
+
 The medians move by up to 30% between runs on the loaded host, the minima by
 up to 40%. The leaves take up to 178 arguments by reference and flang
 does not inline them at its default threshold, also not from the same source
