@@ -9,7 +9,10 @@
 # arguments, which flang does not inline at its default threshold even in the
 # same source file, so the FortSym loops are compiled with the leaves in one
 # file and a raised inlining threshold. A second copy, compiled as separate
-# objects as MILCA builds them, measures what the call boundary costs.
+# objects as MILCA builds them, measures what the call boundary costs. The
+# batch kernels FortSym now emits hold the loop over points themselves, so
+# they are compiled at plain -O3; the build records flang's inlining and
+# vectorisation remarks for them and stops if a loop calls a leaf.
 set -euo pipefail
 
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
@@ -83,9 +86,26 @@ sed 's/milca_flux_map_kernels/milca_flux_map_kernels_separate/; s/cemv_fortsym$/
 "$flang" "${flags[@]}" -c "$out/cemv_fortsym_separate.f90" -o "$out/cemv_fortsym_separate.o" \
     -module-dir "$out"
 
+echo "== FortSym batch"
+"$flang" -O3 -c "$case_dir/fortsym/milca_flux_map_batch.f90" -o "$out/flux_map_batch.o" \
+    -module-dir "$out" -Rpass=loop-vectorize -Rpass-missed=inline \
+    2> "$out/fortsym_batch_remarks.txt"
+"$flang" -O3 -c "$case_dir/fortsym/cemv_fortsym_batch.f90" -o "$out/cemv_fortsym_batch.o" \
+    -module-dir "$out"
+grep -o 'remark: .*' "$out/fortsym_batch_remarks.txt" | sort | uniq -c
+# Calls left inside the column procedures, which hold the loops; memset and
+# memcpy of whole columns are not leaf calls.
+calls=$("$objdump" -dr "$out/flux_map_batch.o" | awk '/^[0-9a-f]+ <.*columns.*>:/{f=1; next}
+    /^[0-9a-f]+ </{f=0} f && /(BRANCH26|CALL26|PLT32)/' | grep -v -c -E '_?(bzero|memset|memcpy)' || true)
+if [ "$calls" != 0 ]; then
+    echo "$calls calls left in the FortSym batch loops" >&2
+    exit 1
+fi
+
 echo "== driver"
 "$flang" "${flags[@]}" -o "$out/bench" harness/bench_milca_cemv.f90 \
     "$out/cemv_fortsym_unit.o" "$out/kernels_separate.o" "$out/cemv_fortsym_separate.o" \
+    "$out/flux_map_batch.o" "$out/cemv_fortsym_batch.o" \
     $(for k in $KERNELS; do echo "$out/${k}_vjp.o" "$out/${k}_hvp.o" "$out/${k}_primal.o"; done) \
     "$out/enzyme.o" -module-dir "$out"
 
