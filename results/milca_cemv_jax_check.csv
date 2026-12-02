@@ -1,0 +1,23 @@
+kernel,comparison,max_rel_error
+energy_3d_grad,value jax-ad vs fortsym,3.022e-15
+energy_3d_grad,jax-ad vs fortsym,4.233e-16
+energy_3d_grad,value fortsym-jax vs fortsym,2.821e-15
+energy_3d_grad,fortsym-jax vs fortsym,4.233e-16
+energy_3d_hess,gradient jax-ad vs fortsym,4.233e-16
+energy_3d_hess,jax-ad vs fortsym,4.274e-16
+energy_3d_hess,gradient jax-ad-fwd vs fortsym,4.233e-16
+energy_3d_hess,jax-ad-fwd vs fortsym,5.698e-16
+energy_3d_hess,gradient fortsym-jax vs fortsym,4.233e-16
+energy_3d_hess,fortsym-jax vs fortsym,7.123e-16
+chart_hess,value jax-ad vs fortsym,1.685e-16
+chart_hess,gradient jax-ad vs fortsym,2.688e-15
+chart_hess,jax-ad vs fortsym,2.672e-15
+chart_hess,value jax-ad-fwd vs fortsym,1.685e-16
+chart_hess,gradient jax-ad-fwd vs fortsym,2.688e-15
+chart_hess,jax-ad-fwd vs fortsym,2.672e-15
+chart_hess,value fortsym-jax vs fortsym,0.000e+00
+chart_hess,gradient fortsym-jax vs fortsym,1.559e-15
+chart_hess,fortsym-jax vs fortsym,3.245e-15
+energy_3d_grad,value primal vs fortsym,3.022e-15
+energy_3d_hess,value primal vs fortsym,3.022e-15
+chart_hess,value primal vs fortsym,1.685e-16

@@ -1,0 +1,32 @@
+{
+  "backend": "cpu",
+  "bench_commit": "de94320b5af87b045e4984540e4509ca4c462345",
+  "created_utc": "2026-12-02T05:10:44Z",
+  "devices": [
+    "cpu:0"
+  ],
+  "host": {
+    "cpu_model": "Apple M3 Ultra",
+    "logical_cpus": 28,
+    "system": "macOS-26.6.2-arm64-arm-64bit"
+  },
+  "jax": "0.12.1",
+  "jaxlib": "0.12.1",
+  "leaves": "cases/milca-cemv/jax",
+  "numpy": "2.5.5",
+  "protocol": {
+    "clock": "time.perf_counter",
+    "compile": "jax.jit(f).lower(args).compile(), timed separately",
+    "n_points": 4096,
+    "sync": "jax.block_until_ready on the last call of a trial",
+    "target_seconds": 0.03,
+    "trials": 31,
+    "warmup_calls": 6
+  },
+  "python": "3.12.13",
+  "reference": "build/milca_cemv/fortsym_reference.bin",
+  "schema_version": "milca-cemv-jax-v1",
+  "threads": 1,
+  "x64": true,
+  "xla_flags": "--xla_cpu_multi_thread_eigen=false"
+}

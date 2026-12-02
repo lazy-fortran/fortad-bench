@@ -89,9 +89,9 @@ ns per point, best and median of 31 trials on a shared Apple M3 Ultra
 
 | Product | primal | FortSym | FortSym called | fortad | Enzyme |
 |---|---|---|---|---|---|
-| gradient, 8 unknowns | 1.8 / 4.8 | 8.5 / 16 | 61 / 76 | 18 / 22 | 11 / 22 |
-| Hessian, 8 unknowns | 2.0 / 3.0 | 132 / 161 | 318 / 398 | 713 / 784 | 369 / 603 |
-| Hessian, 16 unknowns | 4.3 / 8.5 | 540 / 1016 | 1269 / 2136 | 5648 / 6312 | 2855 / 3313 |
+| gradient, 8 unknowns | 2.2 / 4.5 | 9.2 / 18 | 49 / 58 | 15 / 16 | 13 / 22 |
+| Hessian, 8 unknowns | 2.1 / 4.8 | 144 / 158 | 332 / 389 | 581 / 712 | 425 / 576 |
+| Hessian, 16 unknowns | 5.2 / 14 | 543 / 1160 | 1815 / 2303 | 5461 / 6178 | 2976 / 3257 |
 
 The medians move by up to 30% between runs on the loaded host, the minima by
 a few percent. The leaves take up to 178 arguments by reference and flang
@@ -101,6 +101,38 @@ needs fortad ab458ca or later, which corrects a silently wrong
 gradient and Hessian on this kernel. `fortad --mode hessian` stops at the
 offload directives of its own adjoint, so the build composes the forward pass
 over the adjoint without them.
+
+JAX 0.12.1 runs the same products on the same points in binary64, compiled
+with `jax.jit`, vmapped over the points and on one CPU thread
+(`scripts/bench_milca_cemv_jax.py`). JAX AD differentiates the primal with
+`jax.value_and_grad`, and for the Hessians with `jax.jacfwd` over it (forward
+over reverse, as `jax.hessian`) or with `jax.jacfwd` over `jax.jacfwd`.
+FortSym in JAX evaluates the same FortSym expressions, written as FortGen
+kernel IR (`cases/milca-cemv/fgir`) and emitted by `fortgen-codegen jax`
+(`cases/milca-cemv/jax`, `scripts/build_milca_cemv_jax.sh`). Both agree with
+FortSym's Fortran leaves to 3e-15
+([`results/milca_cemv_jax_check.csv`](../results/milca_cemv_jax_check.csv)).
+ns per point, best and median of 31 trials, run right after the Fortran
+table above. Compilation, in seconds, is excluded from the trials
+([`results/milca_cemv_jax.csv`](../results/milca_cemv_jax.csv), versions and
+flags in [`results/milca_cemv_jax.json`](../results/milca_cemv_jax.json)):
+
+| Product | JAX primal | JAX AD, fwd over rev | JAX AD, fwd over fwd | FortSym in JAX | compile, AD / FortSym |
+|---|---|---|---|---|---|
+| gradient, 8 unknowns | 15 / 34 | 61 / 83 | - | 27 / 61 | 0.16 / 0.14 |
+| Hessian, 8 unknowns | 17 / 33 | 2073 / 2234 | 603 / 1283 | 161 / 285 | 0.39 / 0.42 |
+| Hessian, 16 unknowns | 37 / 55 | 12179 / 13402 | 11114 / 12764 | 1764 / 2766 | 0.84 / 5.1 |
+
+Within JAX, FortSym's expressions are 2.3 times faster than JAX AD for the
+gradient, and 3.7 and 6.3 times faster than the faster AD variant for the
+Hessians. FortSym in JAX is about as fast as FortSym in Fortran for the
+8x8 Hessian (161 against 144 ns) and 3.2 times slower for the 16x16 Hessian.
+The JAX primal is 7 times slower than the Fortran primal. A jitted call
+that does no work takes 3.4 microseconds, 0.8 ns per point, so the gap is in
+XLA's compiled loop, not in the dispatch. Points
+lie along the leading axis with each point's unknowns contiguous, which is
+faster here than the transposed layout of the Fortran harness for every
+JAX engine except the primal.
 
 ### Enzyme suite size sweep
 
