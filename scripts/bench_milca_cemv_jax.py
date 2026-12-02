@@ -2,22 +2,31 @@
 """JAX on MILCA's CEMV kernels: JAX's own AD and FortSym's leaves in JAX.
 
 usage: bench_milca_cemv_jax.py [--threads 1] [--reference PATH] [--leaves DIR]
+                               [--chunks C ...] [--sizes N ...] [--dtype float64]
 
-Times the three products of harness/bench_milca_cemv.f90 over the same 4096
-points, read with FortSym's Fortran answers from the stream file the Fortran
-harness writes (run scripts/build_milca_cemv.sh and build/milca_cemv/bench
-first). Engines, all jit-compiled and vmapped over the points in binary64:
+Times the three products of harness/bench_milca_cemv.f90 on the points of
+the stream file the Fortran harness writes, with FortSym's Fortran answers
+(run scripts/build_milca_cemv.sh and build/milca_cemv/bench first). A batch
+of N points repeats the 4096 reference points cyclically. Engines, all
+jit-compiled and vmapped over the points:
 
   primal       the batch energy, as the Fortran primal kernels,
   jax-ad       jax.value_and_grad, and for the Hessians jax.jacfwd over
                jax.value_and_grad (forward over reverse, as jax.hessian),
   jax-ad-fwd   Hessians only: jax.jacfwd over jax.jacfwd (forward over
-               forward), which XLA runs faster here,
+               forward),
   fortsym-jax  FortSym's leaves emitted by `fortgen-codegen jax`.
 
-Compilation is timed separately and excluded from the trials, as are three
-warm-up calls. Writes results/milca_cemv_jax.csv, results/milca_cemv_jax_check.csv
-and results/milca_cemv_jax.json.
+--chunks maps the vmapped point function over chunks of C points with
+jax.lax.map (0 is one vmap over the whole batch); every engine is timed at
+every chunk size and its best is kept, with the ratio to the best primal.
+--sizes sweeps the batch size, for the GPU; outputs are checked against the
+reference at 4096 points only. An engine stops growing the batch once one
+call takes longer than --max-call-seconds or runs out of device memory.
+
+Compilation is timed separately and excluded from the trials, as are the
+warm-up calls. Writes results/milca_cemv_jax{tag}.csv (best chunk per
+engine and size), _sweep{tag}.csv (every chunk), _check{tag}.csv and .json.
 """
 import argparse
 import importlib.util
@@ -28,7 +37,7 @@ import subprocess
 import sys
 import time
 
-N_TRIALS = 31
+N_REF = 4096
 TARGET_SECONDS = 0.03
 
 
@@ -39,6 +48,13 @@ def parse():
     p.add_argument("--reference", default="build/milca_cemv/fortsym_reference.bin")
     p.add_argument("--leaves", default="cases/milca-cemv/jax")
     p.add_argument("--tag", default="", help="suffix of the result file names")
+    p.add_argument("--chunks", type=int, nargs="*", default=[0],
+                   help="points per lax.map chunk, 0 for one vmap over the batch")
+    p.add_argument("--sizes", type=float, nargs="*", default=[N_REF],
+                   help="batch sizes in points")
+    p.add_argument("--trials", type=int, default=31)
+    p.add_argument("--dtype", choices=("float64", "float32"), default="float64")
+    p.add_argument("--max-call-seconds", type=float, default=2.0)
     return p.parse_args()
 
 
@@ -55,6 +71,8 @@ import jaxlib  # noqa: E402
 import numpy as np  # noqa: E402
 
 jax.config.update("jax_enable_x64", True)
+DTYPE = np.dtype(ARGS.dtype)
+TOL = {"float64": (1e-13, 1e-13), "float32": (1e-4, 1e-4)}[ARGS.dtype]
 
 
 def read_reference(path):
@@ -70,6 +88,7 @@ def read_reference(path):
         ref["hess"] = (take(1)[0], take(n, 8), take(n, 36))
         ref["chart"] = (take(1)[0], take(n, 16), take(n, 136))
         assert f.read() == b"", "reference file has trailing data"
+    assert n == N_REF
     return ref
 
 
@@ -117,11 +136,21 @@ def profiles_jet(s):
             0.08*(1.0 - s)*(1.0 - s), -0.16*(1.0 - s), 0.16)
 
 
-def engines(leaves):
+def over_points(point, chunk):
+    """point vmapped over the batch, or lax.map over chunks of vmapped points."""
+    def run(*args):
+        n = args[0].shape[0]
+        if not chunk or chunk >= n:
+            return jax.vmap(point)(*args)
+        split = tuple(a.reshape((n//chunk, chunk) + a.shape[1:]) for a in args)
+        out = jax.lax.map(lambda xs: jax.vmap(point)(*xs), split)
+        return jax.tree_util.tree_map(lambda o: o.reshape((n,) + o.shape[2:]), out)
+    return run
+
+
+def engines(leaves, chunk):
     """Per product, engine -> batch function of the product's inputs."""
-    grad_leaf = load_leaf(leaves, "flux_map_energy_3d_gradient")
-    hess_leaf = load_leaf(leaves, "flux_map_energy_3d")
-    chart_leaf = load_leaf(leaves, "flux_map_energy_chart")
+    grad_leaf, hess_leaf, chart_leaf = leaves
 
     def value_grad_hess(f):
         def wg(z):
@@ -139,9 +168,14 @@ def engines(leaves):
             return w, g, jax.jacfwd(jax.jacfwd(f))(z)
         return point
 
-    def batch(point, *args):
-        out = jax.vmap(point)(*args)
-        return (jnp.sum(out[0]),) + tuple(out[1:])
+    def batch(point):
+        def run(*args):
+            out = over_points(point, chunk)(*args)
+            return (jnp.sum(out[0]),) + tuple(out[1:])
+        return run
+
+    def total(point):
+        return lambda *args: jnp.sum(over_points(point, chunk)(*args))
 
     def sym_grad(r, z):
         prof = profiles_jet(z[0]**2 + z[1]**2)
@@ -158,8 +192,6 @@ def engines(leaves):
         out = chart_leaf(*(z[k] for k in range(16)), *prof)
         return out[0], jnp.stack(out[1:17]), jnp.stack(out[17:])
 
-    vg3 = jax.value_and_grad(density_3d, argnums=1)
-
     def ad_hess(r, z):
         return value_grad_hess(lambda zz: density_3d(r, zz))(z)
 
@@ -168,21 +200,21 @@ def engines(leaves):
 
     return {
         "energy_3d_grad": {
-            "primal": lambda r, z: jnp.sum(jax.vmap(density_3d)(r, z)),
-            "jax-ad": lambda r, z: batch(vg3, r, z),
-            "fortsym-jax": lambda r, z: batch(sym_grad, r, z),
+            "primal": total(density_3d),
+            "jax-ad": batch(jax.value_and_grad(density_3d, argnums=1)),
+            "fortsym-jax": batch(sym_grad),
         },
         "energy_3d_hess": {
-            "primal": lambda r, z: jnp.sum(jax.vmap(density_3d)(r, z)),
-            "jax-ad": lambda r, z: batch(ad_hess, r, z),
-            "jax-ad-fwd": lambda r, z: batch(ad_hess_fwd, r, z),
-            "fortsym-jax": lambda r, z: batch(sym_hess, r, z),
+            "primal": total(density_3d),
+            "jax-ad": batch(ad_hess),
+            "jax-ad-fwd": batch(ad_hess_fwd),
+            "fortsym-jax": batch(sym_hess),
         },
         "chart_hess": {
-            "primal": lambda z: jnp.sum(jax.vmap(density_chart)(z)),
-            "jax-ad": lambda z: batch(value_grad_hess(density_chart), z),
-            "jax-ad-fwd": lambda z: batch(value_grad_hess_fwd(density_chart), z),
-            "fortsym-jax": lambda z: batch(sym_chart, z),
+            "primal": total(density_chart),
+            "jax-ad": batch(value_grad_hess(density_chart)),
+            "jax-ad-fwd": batch(value_grad_hess_fwd(density_chart)),
+            "fortsym-jax": batch(sym_chart),
         },
     }
 
@@ -201,53 +233,46 @@ def upper(h):
     return np.asarray(h)[:, rows, cols]
 
 
-def check(ref, compiled, inputs):
+def check(ref, kernel, engine, out, chunk):
+    """Rows (kernel, comparison, chunk, error) of one engine at the reference size."""
+    value_tol, tol = TOL
     rows = []
 
-    def add(kernel, what, err, tol):
-        rows.append((kernel, what, err))
-        print(f"{kernel} {what} {err:.3e}")
-        if not err <= tol:
-            raise SystemExit(f"MISMATCH {kernel} {what}")
+    def add(what, err, limit):
+        rows.append((kernel, what, chunk, err))
+        print(f"{kernel} {what} chunk {chunk} {err:.3e}")
+        if not err <= limit:
+            raise SystemExit(f"MISMATCH {kernel} {what} chunk {chunk}")
 
-    y_ref, g_ref = ref["grad"]
-    for engine in ("jax-ad", "fortsym-jax"):
-        y, g = compiled["energy_3d_grad"][engine](*inputs["energy_3d_grad"])
-        add("energy_3d_grad", f"value {engine} vs fortsym", abs(float(y) - y_ref)/abs(y_ref), 1e-13)
-        add("energy_3d_grad", f"{engine} vs fortsym", rel(g, g_ref), 1e-12)
-    y_ref, g_ref, h_ref = ref["hess"]
-    for engine in ("jax-ad", "jax-ad-fwd", "fortsym-jax"):
-        y, g, h = compiled["energy_3d_hess"][engine](*inputs["energy_3d_hess"])
-        add("energy_3d_hess", f"gradient {engine} vs fortsym", rel(g, g_ref), 1e-12)
-        h = upper(h) if engine.startswith("jax-ad") else np.asarray(h)
-        add("energy_3d_hess", f"{engine} vs fortsym", rel(h, h_ref), 1e-12)
-    y_ref, g_ref, h_ref = ref["chart"]
-    for engine in ("jax-ad", "jax-ad-fwd", "fortsym-jax"):
-        y, g, h = compiled["chart_hess"][engine](*inputs["chart_hess"])
-        add("chart_hess", f"value {engine} vs fortsym", abs(float(y) - y_ref)/abs(y_ref), 1e-12)
-        add("chart_hess", f"gradient {engine} vs fortsym", rel(g, g_ref), 1e-12)
-        h = upper(h) if engine.startswith("jax-ad") else np.asarray(h)
-        add("chart_hess", f"{engine} vs fortsym", rel(h, h_ref), 1e-12)
-    for kernel, args in inputs.items():
-        y = compiled[kernel]["primal"](*args)
-        ref_y = {"energy_3d_grad": ref["grad"][0], "energy_3d_hess": ref["hess"][0],
-                 "chart_hess": ref["chart"][0]}[kernel]
-        add(kernel, "value primal vs fortsym", abs(float(y) - ref_y)/abs(ref_y), 1e-12)
+    key = {"energy_3d_grad": "grad", "energy_3d_hess": "hess", "chart_hess": "chart"}[kernel]
+    expected = ref[key]
+    y = out if engine == "primal" else out[0]
+    add(f"value {engine} vs fortsym", abs(float(y) - expected[0])/abs(expected[0]), value_tol)
+    if engine == "primal":
+        return rows
+    if kernel == "energy_3d_grad":
+        add(f"{engine} vs fortsym", rel(out[1], expected[1]), tol)
+        return rows
+    add(f"gradient {engine} vs fortsym", rel(out[1], expected[1]), tol)
+    h = upper(out[2]) if engine.startswith("jax-ad") else np.asarray(out[2])
+    add(f"{engine} vs fortsym", rel(h, expected[2]), tol)
     return rows
 
 
-def time_kernel(n, fns, args):
-    """Interleaved trials of about TARGET_SECONDS each; per engine the times
-    and the process CPU time over wall time of all trials."""
-    reps, times, cpu = {}, {e: [] for e in fns}, {e: [0.0, 0.0] for e in fns}
+def time_kernel(n, fns, args, trials):
+    """Interleaved trials of about TARGET_SECONDS each; per engine the reps,
+    median and best ns per point, the process CPU time over wall time, and
+    the seconds of one call."""
+    reps, times, cpu, call = {}, {e: [] for e in fns}, {e: [0.0, 0.0] for e in fns}, {}
     for e, f in fns.items():
-        for _ in range(3):
-            jax.block_until_ready(f(*args))
+        jax.block_until_ready(f(*args))
         t0 = time.perf_counter()
-        for _ in range(3):
+        jax.block_until_ready(f(*args))
+        call[e] = time.perf_counter() - t0
+        reps[e] = max(1, int(TARGET_SECONDS/max(call[e], 1e-7)))
+        for _ in range(min(reps[e], 3)):
             jax.block_until_ready(f(*args))
-        reps[e] = max(3, int(TARGET_SECONDS/max((time.perf_counter() - t0)/3, 1e-7)))
-    for _ in range(N_TRIALS):
+    for _ in range(trials):
         for e, f in fns.items():
             c0, t0 = time.process_time(), time.perf_counter()
             out = None
@@ -258,12 +283,17 @@ def time_kernel(n, fns, args):
             times[e].append(t)
             cpu[e][0] += time.process_time() - c0
             cpu[e][1] += t
-    rows = []
+    rows = {}
     for e in fns:
         s = sorted(times[e])
-        rows.append((e, reps[e], 1e9*s[len(s)//2]/(reps[e]*n), 1e9*s[0]/(reps[e]*n),
-                     cpu[e][0]/cpu[e][1]))
+        rows[e] = (reps[e], 1e9*s[len(s)//2]/(reps[e]*n), 1e9*s[0]/(reps[e]*n),
+                   cpu[e][0]/cpu[e][1], call[e])
     return rows
+
+
+def out_of_memory(err):
+    text = str(err)
+    return "RESOURCE_EXHAUSTED" in text or "Out of memory" in text or "out of memory" in text
 
 
 def git_commit(path="."):
@@ -274,48 +304,138 @@ def git_commit(path="."):
         return ""
 
 
-def cpu_model():
+def read_text(path):
     try:
-        return subprocess.run(["sysctl", "-n", "machdep.cpu.brand_string"], check=True,
-                              capture_output=True, text=True).stdout.strip()
-    except (OSError, subprocess.CalledProcessError):
-        return platform.processor()
+        with open(path) as f:
+            return f.read().strip()
+    except OSError:
+        return ""
 
 
-def main():
-    ref = read_reference(ARGS.reference)
-    n = ref["n"]
+def cpu_model():
+    if sys.platform == "darwin":
+        try:
+            return subprocess.run(["sysctl", "-n", "machdep.cpu.brand_string"], check=True,
+                                  capture_output=True, text=True).stdout.strip()
+        except (OSError, subprocess.CalledProcessError):
+            pass
+    for line in read_text("/proc/cpuinfo").splitlines():
+        if line.startswith("model name"):
+            return line.split(":", 1)[1].strip()
+    return platform.processor()
+
+
+def host_state():
+    """Load, affinity and frequency scaling, recorded before and after the runs."""
+    state = {"loadavg": list(os.getloadavg())}
+    if hasattr(os, "sched_getaffinity"):
+        state["affinity"] = sorted(os.sched_getaffinity(0))
+    cpufreq = "/sys/devices/system/cpu/cpu0/cpufreq/"
+    for name in ("scaling_governor", "scaling_cur_freq", "scaling_max_freq"):
+        if read_text(cpufreq + name):
+            state[name] = read_text(cpufreq + name)
+    return state
+
+
+def tiled(ref, n):
+    """Inputs of a batch of n points that repeats the reference points."""
+    idx = np.arange(n) % ref["n"]
     # Points along the leading axis, each point's unknowns contiguous; the
     # transposed layout of the Fortran harness is slower here for every
     # engine but the primal.
-    r, z8, z16 = (jnp.asarray(ref[k]) for k in ("r", "z8", "z16"))
-    inputs = {"energy_3d_grad": (r, z8), "energy_3d_hess": (r, z8), "chart_hess": (z16,)}
-    compiled, compile_seconds = {}, {}
-    for kernel, fns in engines(ARGS.leaves).items():
-        compiled[kernel] = {}
-        for engine, f in fns.items():
-            t0 = time.perf_counter()
-            compiled[kernel][engine] = jax.jit(f).lower(*inputs[kernel]).compile()
-            compile_seconds[(kernel, engine)] = time.perf_counter() - t0
-    checks = check(ref, compiled, inputs)
+    r, z8, z16 = (jnp.asarray(ref[k][idx].astype(DTYPE)) for k in ("r", "z8", "z16"))
+    return {"energy_3d_grad": (r, z8), "energy_3d_hess": (r, z8), "chart_hess": (z16,)}
+
+
+def main():
+    state_before = host_state()
+    ref = read_reference(ARGS.reference)
+    leaves = tuple(load_leaf(ARGS.leaves, name) for name in
+                   ("flux_map_energy_3d_gradient", "flux_map_energy_3d",
+                    "flux_map_energy_chart"))
+    sizes = sorted({int(s) for s in ARGS.sizes})
+    kernels = list(engines(leaves, 0))
+    rows, checks, stopped = [], [], set()
+    # The reference size is checked first, also when it is not timed.
+    for n in sorted(set(sizes) | {N_REF}):
+        inputs = tiled(ref, n)
+        timed = n in sizes
+        for chunk in sorted(set(ARGS.chunks)):
+            if chunk and (chunk >= n or n % chunk):
+                continue
+            fns = engines(leaves, chunk)
+            for kernel in kernels:
+                compiled, seconds = {}, {}
+                for engine, f in fns[kernel].items():
+                    if (kernel, engine) in stopped:
+                        continue
+                    try:
+                        t0 = time.perf_counter()
+                        compiled[engine] = jax.jit(f).lower(*inputs[kernel]).compile()
+                        seconds[engine] = time.perf_counter() - t0
+                        if n == N_REF:
+                            out = compiled[engine](*inputs[kernel])
+                            checks += check(ref, kernel, engine, out, chunk)
+                    except Exception as err:  # noqa: BLE001
+                        if not out_of_memory(err):
+                            raise
+                        print(f"{kernel} {engine} n={n} chunk {chunk}: out of memory")
+                        compiled.pop(engine, None)
+                        stopped.add((kernel, engine))
+                if not timed or not compiled:
+                    continue
+                try:
+                    timing = time_kernel(n, compiled, inputs[kernel], ARGS.trials)
+                except Exception as err:  # noqa: BLE001
+                    if not out_of_memory(err):
+                        raise
+                    print(f"{kernel} n={n} chunk {chunk}: out of memory while timing")
+                    stopped.update((kernel, e) for e in compiled)
+                    continue
+                for e, (reps, med, best, ratio, call) in timing.items():
+                    rows.append({"kernel": kernel, "engine": e, "n": n, "chunk": chunk,
+                                 "reps": reps, "median": med, "best": best,
+                                 "compile": seconds[e], "cpu_per_wall": ratio})
+                    print(f"{kernel} {e} n={n} chunk {chunk}: {best:10.3f} / {med:10.3f} "
+                          f"ns/point, compile {seconds[e]:.2f} s, cpu/wall {ratio:.2f}")
+                    if call > ARGS.max_call_seconds:
+                        stopped.add((kernel, e))
+    state_after = host_state()
 
     tag = ARGS.tag
     os.makedirs("results", exist_ok=True)
     with open(f"results/milca_cemv_jax_check{tag}.csv", "w") as f:
-        f.write("kernel,comparison,max_rel_error\n")
-        for kernel, what, err in checks:
-            f.write(f"{kernel},{what},{err:.3e}\n")
+        f.write("kernel,comparison,chunk,max_rel_error\n")
+        for kernel, what, chunk, err in checks:
+            f.write(f"{kernel},{what},{chunk},{err:.3e}\n")
+    header = ("kernel,engine,dtype,n_points,chunk,trials,reps,ns_per_point_median,"
+              "ns_per_point_min,compile_seconds,cpu_per_wall")
+
+    def line(row):
+        return (f"{row['kernel']},{row['engine']},{ARGS.dtype},{row['n']},{row['chunk']},"
+                f"{ARGS.trials},{row['reps']},{row['median']:.5e},{row['best']:.5e},"
+                f"{row['compile']:.3f},{row['cpu_per_wall']:.2f}")
+
+    with open(f"results/milca_cemv_jax_sweep{tag}.csv", "w") as f:
+        f.write(header + "\n")
+        for row in rows:
+            f.write(line(row) + "\n")
+    best = {}
+    for row in rows:
+        key = (row["kernel"], row["engine"], row["n"])
+        if key not in best or row["best"] < best[key]["best"]:
+            best[key] = row
     with open(f"results/milca_cemv_jax{tag}.csv", "w") as f:
-        f.write("kernel,engine,n_points,trials,reps,ns_per_point_median,ns_per_point_min,"
-                "compile_seconds,cpu_per_wall\n")
-        for kernel, fns in compiled.items():
-            for e, reps, med, best, ratio in time_kernel(n, fns, inputs[kernel]):
-                f.write(f"{kernel},{e},{n},{N_TRIALS},{reps},{med:.5e},{best:.5e},"
-                        f"{compile_seconds[(kernel, e)]:.3f},{ratio:.2f}\n")
-                print(f"{kernel} {e} {best:10.2f} / {med:10.2f} ns/point, "
-                      f"compile {compile_seconds[(kernel, e)]:.2f} s, cpu/wall {ratio:.2f}")
+        f.write(header + ",vs_primal\n")
+        for (kernel, engine, n), row in best.items():
+            primal = best.get((kernel, "primal", n))
+            ratio = row["best"]/primal["best"] if primal else float("nan")
+            f.write(line(row) + f",{ratio:.2f}\n")
+            print(f"{kernel} {engine} n={n}: best chunk {row['chunk']}, {row['best']:.3f} "
+                  f"ns/point, {ratio:.1f} x primal")
+    device = jax.devices()[0]
     meta = {
-        "schema_version": "milca-cemv-jax-v1",
+        "schema_version": "milca-cemv-jax-v2",
         "created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "bench_commit": git_commit(),
         "python": sys.version.split()[0],
@@ -324,22 +444,30 @@ def main():
         "numpy": np.__version__,
         "backend": jax.default_backend(),
         "devices": [str(d) for d in jax.devices()],
+        "device_kind": device.device_kind,
+        "dtype": ARGS.dtype,
         "x64": bool(jax.config.jax_enable_x64),
         "threads": ARGS.threads,
         "xla_flags": os.environ.get("XLA_FLAGS", ""),
         "host": {"cpu_model": cpu_model(), "system": platform.platform(),
-                 "logical_cpus": os.cpu_count()},
-        "protocol": {"n_points": n, "trials": N_TRIALS, "target_seconds": TARGET_SECONDS,
-                     "warmup_calls": 6, "clock": "time.perf_counter",
+                 "logical_cpus": os.cpu_count(), "before": state_before,
+                 "after": state_after},
+        "protocol": {"reference_points": N_REF, "sizes": sizes, "chunks": ARGS.chunks,
+                     "trials": ARGS.trials, "target_seconds": TARGET_SECONDS,
+                     "max_call_seconds": ARGS.max_call_seconds,
+                     "warmup_calls": "2 plus up to 3", "clock": "time.perf_counter",
                      "sync": "jax.block_until_ready on the last call of a trial",
-                     "compile": "jax.jit(f).lower(args).compile(), timed separately"},
+                     "compile": "jax.jit(f).lower(args).compile(), timed separately",
+                     "best": "per engine and size, the chunk with the smallest minimum"},
+        "stopped": sorted(f"{k} {e}" for k, e in stopped),
         "reference": ARGS.reference,
         "leaves": ARGS.leaves,
     }
     with open(f"results/milca_cemv_jax{tag}.json", "w") as f:
         json.dump(meta, f, indent=2, sort_keys=True)
         f.write("\n")
-    print(f"wrote results/milca_cemv_jax{tag}.csv, _check{tag}.csv and .json")
+    print(f"wrote results/milca_cemv_jax{tag}.csv, _sweep{tag}.csv, _check{tag}.csv "
+          "and .json")
 
 
 if __name__ == "__main__":
