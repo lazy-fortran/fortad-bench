@@ -5,7 +5,7 @@ author = "krystophny"
 license = "MIT"
 
 [dependencies]
-fortplot = { git = "https://github.com/lazy-fortran/fortplot.git", rev = "f8f55942c67211cc9da866d1b4fc022b92a6be99" }
+fortplot = { git = "https://github.com/lazy-fortran/fortplot.git", rev = "676ef2ab31ac24376250150c3496bfe7a8fe1416" }
 
 [build]
 auto-examples = false
