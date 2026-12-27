@@ -1,5 +1,4 @@
 program tapenade_set01_v02_harness
-  use tapenade_set01_v02_case, only: top_v02
   use tapenade_set01_v02_hand, only: hand_jvp
   use v02_forward_mod, only: top_v02_forward
   use v02_reverse_mod, only: top_v02_reverse_o1

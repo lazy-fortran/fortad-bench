@@ -6,8 +6,8 @@ program bench_tapenade_set01_tranche_l
     use lh022_forward_ad, only: lh022_jvp_generated => lh022_jvp
     use lh028_forward_ad, only: lh028_jvp_generated => lh028_jvp
     use tapenade_set01_tranche_l_hand, only: lh017_jvp_hand => lh017_jvp, &
-        lh022_jvp_hand => lh022_jvp, lh022_primal, lh022_vjp, &
-        lh028_jvp_hand => lh028_jvp, lh028_primal, lh028_vjp
+        lh022_jvp_hand => lh022_jvp, lh022_vjp, &
+        lh028_jvp_hand => lh028_jvp, lh028_vjp
     implicit none
 
     logical :: ok

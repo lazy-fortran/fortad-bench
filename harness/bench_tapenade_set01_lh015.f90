@@ -1,5 +1,4 @@
 program bench_tapenade_set01_lh015
-    use, intrinsic :: iso_fortran_env, only: real64
     use tapenade_set01_lh015_hand, only: dp, set01_lh015_hand, &
         set01_lh015_safe_primal
     implicit none
