@@ -5,7 +5,7 @@ program plot_fortnum
     !! is like for like. fortad's gradient-only variant is drawn alongside,
     !! since a caller that already has the value can have it.
     use, intrinsic :: iso_fortran_env, only: dp => real64
-    use fortplot, only: figure, bar, xlabel, ylabel, title, savefig, legend, &
+    use fortplot, only: figure, bar, ylabel, title, savefig, legend, &
                         set_xticks
     implicit none
 

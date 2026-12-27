@@ -1,6 +1,6 @@
 program tapenade_set01_lh070_harness
   use tapenade_set01_lh070_case, only: set01_lh070
-  use tapenade_set01_lh070_hand, only: hand_value, hand_jvp
+  use tapenade_set01_lh070_hand, only: hand_jvp
   use lh070_forward_mod, only: lh070_forward
   use lh070_reverse_y_mod, only: lh070_reverse_y
   implicit none

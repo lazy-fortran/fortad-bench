@@ -7,7 +7,7 @@ program plot_suite
     !! that difference credits Tapenade with a forward loop it does not run,
     !! so with-primal and gradient-only engines are drawn separately.
     use, intrinsic :: iso_fortran_env, only: dp => real64
-    use fortplot, only: figure, bar, xlabel, ylabel, title, savefig, legend, &
+    use fortplot, only: figure, bar, ylabel, title, savefig, legend, &
                         set_xticks
     implicit none
 
