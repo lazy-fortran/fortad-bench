@@ -98,7 +98,7 @@ upstream_seconds=$(awk -v a="$upstream_start" -v b="$upstream_stop" \
 forward_start=$(date +%s.%N)
 (
     cd "$fortad_repo"
-    fo exec --no-build fortad --mode forward --indep a,b,c \
+    fo run fortad --mode forward --indep a,b,c \
         --proc set01_lh068_split --name lh068_jvp --module lh068_forward_ad \
         --output "$out/lh068_forward.f90" "$case_dir/lh068.f90"
 ) >"$out/forward.stdout" 2>"$out/forward.stderr"
@@ -109,7 +109,7 @@ forward_seconds=$(awk -v a="$forward_start" -v b="$forward_stop" \
 reverse_c3_start=$(date +%s.%N)
 (
     cd "$fortad_repo"
-    fo exec --no-build fortad --mode reverse --indep a,b,c --dep c3 \
+    fo run fortad --mode reverse --indep a,b,c --dep c3 \
         --proc set01_lh068_split --name lh068_vjp_c3 \
         --module lh068_reverse_c3_ad --output "$out/lh068_reverse_c3.f90" \
         "$case_dir/lh068.f90"
@@ -121,7 +121,7 @@ reverse_c3_seconds=$(awk -v a="$reverse_c3_start" -v b="$reverse_c3_stop" \
 reverse_c7_start=$(date +%s.%N)
 (
     cd "$fortad_repo"
-    fo exec --no-build fortad --mode reverse --indep a,b,c --dep c7 \
+    fo run fortad --mode reverse --indep a,b,c --dep c7 \
         --proc set01_lh068_split --name lh068_vjp_c7 \
         --module lh068_reverse_c7_ad --output "$out/lh068_reverse_c7.f90" \
         "$case_dir/lh068.f90"
@@ -193,7 +193,7 @@ os_name=$(awk -F= '$1 == "PRETTY_NAME" {gsub(/"/, "", $2); print $2}' \
     printf 'branch_margin: conv(3)=-0.35 and conv(7)=1.0 at the oracle point\n'
     printf 'tapenade_result: stored upstream d/b references inspected; '
     printf 'current Tapenade executable not rerun\n'
-    printf 'transform_method: date +%%s.%%N around one fo exec --no-build '
+    printf 'transform_method: date +%%s.%%N around one fo run '
     printf 'call per generated mode; engine setup timed separately\n'
     printf 'runtime_method: Fortran system_clock over 1000000 repetitions '
     printf 'of one JVP and two VJPs; /usr/bin/time %%e and %%M wrap executable\n'

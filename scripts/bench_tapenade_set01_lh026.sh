@@ -113,7 +113,7 @@ test "$(cat "$out/tapenade/forward/lh026_d.f.status")" = 0
 test "$(cat "$out/tapenade/reverse/lh026_b.f.status")" = 1
 grep -Fq 'INTEGER*4' "$out/tapenade/reverse/lh026_b.f.o.stderr"
 
-fortad_exec() { (cd "$fortad_repo" && fo exec --no-build fortad "$@"); }
+fortad_exec() { (cd "$fortad_repo" && fo run fortad "$@"); }
 fortad_exec jvp a,b --proc set01_lh026 --name lh026_jvp \
     --module lh026_forward_ad --output "$out/lh026_forward.f90" \
     "$case_dir/lh026.f90" >"$out/lh026-forward.stdout" \

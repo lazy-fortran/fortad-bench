@@ -135,7 +135,7 @@ for spec in \
     independent=$2
     procedure=$3
     dependent=$4
-    (cd "$fortad_repo" && fo exec --no-build fortad jvp "$independent" \
+    (cd "$fortad_repo" && fo run fortad jvp "$independent" \
         --proc "$procedure" --name "${case_id}_jvp" \
         --module "${case_id}_forward_ad" --output "$out/${case_id}_forward.f90" \
         "$case_dir/${case_id}.f90") >"$out/${case_id}-forward.stdout" \
@@ -155,7 +155,7 @@ for spec in \
     independent=$2
     procedure=$3
     dependent=$4
-    (cd "$fortad_repo" && fo exec --no-build fortad vjp "$independent" \
+    (cd "$fortad_repo" && fo run fortad vjp "$independent" \
         --dep "$dependent" --proc "$procedure" --name "${case_id}_vjp" \
         --module "${case_id}_reverse_ad" --output "$out/${case_id}_reverse.f90" \
         "$case_dir/${case_id}.f90") >"$out/${case_id}-reverse.stdout" \

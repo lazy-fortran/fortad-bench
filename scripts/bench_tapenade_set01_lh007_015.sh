@@ -142,14 +142,14 @@ for case_id in lh012 lh013 lh014; do
         output="$case_out/fortad_${mode}.f90"
         set +e
         if test "$mode" = forward; then
-            (cd "$fortad_repo" && fo exec --no-build fortad --mode forward \
+            (cd "$fortad_repo" && fo run fortad --mode forward \
                 --indep "${indep[$case_id]}" --proc test \
                 --name "${case_id}_jvp" --module "${case_id}_jvp_ad" \
                 --output "$output" "$upstream_dir/program.f") \
                 >"$case_out/fortad_${mode}.stdout" \
                 2>"$case_out/fortad_${mode}.stderr"
         else
-            (cd "$fortad_repo" && fo exec --no-build fortad --mode reverse \
+            (cd "$fortad_repo" && fo run fortad --mode reverse \
                 --indep "${indep[$case_id]}" --dep "${dep[$case_id]}" \
                 --proc test --name "${case_id}_vjp" \
                 --module "${case_id}_vjp_ad" --output "$output" \

@@ -55,7 +55,7 @@ transform_capture() {
     local case_id=$1 mode=$2 output=$3
     shift 3
     set +e
-    (cd "$fortad_repo" && fo exec --no-build fortad "$mode" "$@" --output "$output" \
+    (cd "$fortad_repo" && fo run fortad "$mode" "$@" --output "$output" \
         "$case_dir/$case_id.f90") >"$output.stdout" 2>"$output.stderr"
     local status=$?
     set -e

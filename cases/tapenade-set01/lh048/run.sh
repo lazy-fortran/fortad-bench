@@ -80,7 +80,7 @@ test "$fresh_p_status" -eq 0
 test "$fresh_d_status" -eq 0
 test "$fresh_b_status" -eq 0
 
-fortad_exec() { (cd "$fortad_source" && fo exec --no-build fortad "$@"); }
+fortad_exec() { (cd "$fortad_source" && fo run fortad "$@"); }
 set +e
 fortad_exec --mode forward --indep u,z,t --proc adj13bis --name lh048_exact_jvp \
     --module lh048_exact_jvp_mod --output "$out/exact/forward.f90" "$source_dir/program.f" \

@@ -98,7 +98,7 @@ upstream_seconds=$(awk -v a="$upstream_start" -v b="$upstream_stop" \
 bd06_forward_start=$(date +%s.%N)
 (
     cd "$fortad_repo"
-    fo exec --no-build fortad --mode forward --indep a,b --proc toto \
+    fo run fortad --mode forward --indep a,b --proc toto \
         --name toto_jvp --module toto_ad --output "$out/bd06_jvp.f90" \
         "$tapenade_repo/nonRegressions/set01/bd06/program.f"
 ) >"$out/bd06_forward.stdout" 2>"$out/bd06_forward.stderr"
@@ -109,7 +109,7 @@ bd06_forward_seconds=$(awk -v a="$bd06_forward_start" \
 set +e
 (
     cd "$fortad_repo"
-    fo exec --no-build fortad --mode reverse --indep a,b --dep a \
+    fo run fortad --mode reverse --indep a,b --dep a \
         --proc toto --name toto_vjp --module toto_reverse_ad \
         --output "$out/bd06_vjp.f90" \
         "$tapenade_repo/nonRegressions/set01/bd06/program.f"
@@ -131,7 +131,7 @@ fi
 lh057_forward_start=$(date +%s.%N)
 (
     cd "$fortad_repo"
-    fo exec --no-build fortad --mode forward --indep a,b,c \
+    fo run fortad --mode forward --indep a,b,c \
         --proc set01_lh057_split --name lh057_forward_a_out \
         --module lh057_forward_a_out_ad --output "$out/lh057_forward.f90" \
         "$case_dir/lh057_tranche_b.f90"
@@ -143,11 +143,11 @@ lh057_forward_seconds=$(awk -v a="$lh057_forward_start" \
 lh057_reverse_start=$(date +%s.%N)
 (
     cd "$fortad_repo"
-    fo exec --no-build fortad --mode reverse --indep a,b,c --dep a_out \
+    fo run fortad --mode reverse --indep a,b,c --dep a_out \
         --proc set01_lh057_split --name lh057_reverse_a_out \
         --module lh057_reverse_a_out_ad --output "$out/lh057_reverse_a.f90" \
         "$case_dir/lh057_tranche_b.f90"
-    fo exec --no-build fortad --mode reverse --indep a,b,c --dep c_out \
+    fo run fortad --mode reverse --indep a,b,c --dep c_out \
         --proc set01_lh057_split --name lh057_reverse_c_out \
         --module lh057_reverse_c_out_ad --output "$out/lh057_reverse_c.f90" \
         "$case_dir/lh057_tranche_b.f90"

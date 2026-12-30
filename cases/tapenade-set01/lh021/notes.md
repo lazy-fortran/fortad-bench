@@ -30,7 +30,7 @@ TAPENADE_REPO=upstream/tapenade \
 The reproducible record is
 [`result.txt`](result.txt).
 
-The case runner uses `fo exec --no-build` for the FortAD refusal probe.  In the
+The case runner uses `fo run` for the FortAD refusal probe.  In the
 current shared checkout, a direct `fo build` gate was also attempted and failed
 before compilation at the pre-existing `run_all_products` implicit-interface
 diagnostic; that unrelated worktree state is not changed or folded into this

@@ -98,7 +98,7 @@ test -s "$out/tapenade/reverse/g_b_b.f90"
 forward_start=$(date +%s.%N)
 (
     cd "$fortad_repo"
-    fo exec --no-build fortad --mode forward --indep u \
+    fo run fortad --mode forward --indep u \
         --proc v420 --name v420_jvp --module v420_forward_ad \
         --output "$out/v420_forward.f90" "$case_dir/v420.f90"
 ) >"$out/forward.stdout" 2>"$out/forward.stderr"
@@ -109,7 +109,7 @@ forward_seconds=$(awk -v a="$forward_start" -v b="$forward_stop" \
 reverse_start=$(date +%s.%N)
 (
     cd "$fortad_repo"
-    fo exec --no-build fortad --mode reverse --indep u --dep v \
+    fo run fortad --mode reverse --indep u --dep v \
         --proc v420 --name v420_vjp --module v420_reverse_ad \
         --output "$out/v420_reverse.f90" "$case_dir/v420.f90"
 ) >"$out/reverse.stdout" 2>"$out/reverse.stderr"

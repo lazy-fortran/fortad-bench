@@ -121,7 +121,7 @@ for case_id in lh074 lh080 lh082; do
 done
 
 fortad_exec() {
-    (cd "$fortad_repo" && fo exec --no-build fortad "$@")
+    (cd "$fortad_repo" && fo run fortad "$@")
 }
 
 for case_id in lh074 lh080 lh082; do

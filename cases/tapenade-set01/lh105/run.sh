@@ -50,7 +50,7 @@ run_status() {
 status() { cat "$out/$1.status"; }
 
 fortad_exec() {
-    (cd "$fortad_repo" && fo exec --no-build --cwd "$out/fortad" fortad "$@")
+    (cd "$out/fortad" && "$fortad_repo/build/fo/bin/fortad" "$@")
 }
 
 mkdir -p "$out/fresh/parser" "$out/fresh/forward" "$out/fresh/reverse" "$out/fortad"

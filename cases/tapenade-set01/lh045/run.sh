@@ -74,7 +74,7 @@ test "$fresh_d_status" -eq 0
 test "$fresh_b_status" -ne 0
 grep -Fq 'INTEGER*4' "$out/tapenade/reverse.o.stderr"
 
-fortad_exec() { (cd "$fortad_source" && fo exec --no-build fortad "$@"); }
+fortad_exec() { (cd "$fortad_source" && fo run fortad "$@"); }
 set +e
 fortad_exec --mode forward --indep x,y --proc s1 --name lh045_exact_jvp \
     --module lh045_exact_jvp_mod --output "$out/exact/forward.f90" "$source_dir/program.f" \

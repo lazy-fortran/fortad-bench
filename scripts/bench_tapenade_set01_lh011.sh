@@ -130,13 +130,13 @@ run_fortad_refusal() {
     local status
     set +e
     if test "$mode" = forward; then
-        (cd "$fortad_repo" && fo exec --no-build fortad --mode forward \
+        (cd "$fortad_repo" && fo run fortad --mode forward \
             --indep a --proc s1 --name lh011_jvp --module lh011_forward_ad \
             --output "$output" "$source") \
             >"$out/fortad-forward.stdout" \
             2>"$out/fortad-forward.stderr"
     else
-        (cd "$fortad_repo" && fo exec --no-build fortad --mode reverse \
+        (cd "$fortad_repo" && fo run fortad --mode reverse \
             --indep a --dep a --proc s1 --name lh011_vjp \
             --module lh011_reverse_ad --output "$output" "$source") \
             >"$out/fortad-reverse.stdout" \

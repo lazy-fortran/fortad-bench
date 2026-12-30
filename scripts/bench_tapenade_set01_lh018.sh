@@ -69,7 +69,7 @@ for generated in "$out/tapenade/parser/lh018_p.f" "$out/tapenade/forward/lh018_d
     test "$(cat "$generated.status")" = 0
 done
 
-fortad_exec() { (cd "$fortad_repo" && fo exec --no-build fortad "$@"); }
+fortad_exec() { (cd "$fortad_repo" && fo run fortad "$@"); }
 fortad_start=$(date +%s.%N)
 fortad_exec jvp b,c --proc set01_lh018 --name lh018_jvp --module lh018_forward_ad --output "$out/lh018_forward.f90" "$case_dir/lh018.f90" >"$out/lh018-forward.stdout" 2>"$out/lh018-forward.stderr"
 fortad_exec vjp b,c --dep a_out --proc set01_lh018 --name lh018_vjp --module lh018_reverse_ad --output "$out/lh018_reverse.f90" "$case_dir/lh018.f90" >"$out/lh018-reverse.stdout" 2>"$out/lh018-reverse.stderr"

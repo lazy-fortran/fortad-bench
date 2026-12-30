@@ -39,7 +39,7 @@ class Lh026EvidenceTests(unittest.TestCase):
         self.assertTrue(RUNNER.stat().st_mode & stat.S_IXUSR)
         text = RUNNER.read_text(encoding="utf-8")
         self.assertIn("-std=f2018 -pedantic-errors -ffixed-line-length-none", text)
-        self.assertIn("fo exec --no-build fortad", text)
+        self.assertIn("fo run fortad", text)
         self.assertIn("DIFFSIZES.f", text)
         self.assertNotIn("docs/corpora", text)
         self.assertNotIn("ROADMAP.md", text)

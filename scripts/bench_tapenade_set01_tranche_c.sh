@@ -91,7 +91,7 @@ upstream_seconds=$(awk -v a="$upstream_start" -v b="$upstream_stop" \
 forward_start=$(date +%s.%N)
 (
     cd "$fortad_repo"
-    fo exec --no-build fortad --mode forward --indep t,u \
+    fo run fortad --mode forward --indep t,u \
         --proc set01_lh058 --name lh058_jvp --module lh058_forward_ad \
         --output "$out/lh058_forward.f90" "$case_dir/lh058.f90"
 ) >"$out/forward.stdout" 2>"$out/forward.stderr"
@@ -102,7 +102,7 @@ forward_seconds=$(awk -v a="$forward_start" -v b="$forward_stop" \
 reverse_start=$(date +%s.%N)
 (
     cd "$fortad_repo"
-    fo exec --no-build fortad --mode reverse --indep t,u --dep e \
+    fo run fortad --mode reverse --indep t,u --dep e \
         --proc set01_lh058 --name lh058_vjp --module lh058_reverse_ad \
         --output "$out/lh058_reverse.f90" "$case_dir/lh058.f90"
 ) >"$out/reverse.stdout" 2>"$out/reverse.stderr"
@@ -165,7 +165,7 @@ os_name=$(awk -F= '$1 == "PRETTY_NAME" {gsub(/"/, "", $2); print $2}' \
     printf 'nonzero-norm values, and JVP/VJP adjoint identity\n'
     printf 'tapenade_result: stored upstream d/b references inspected; '
     printf 'current Tapenade executable not rerun\n'
-    printf 'transform_method: date +%%s.%%N around one fo exec --no-build '
+    printf 'transform_method: date +%%s.%%N around one fo run '
     printf 'call per mode; engine setup timed separately\n'
     printf 'runtime_method: Fortran system_clock over 1000000 repetitions '
     printf 'of both derivatives; /usr/bin/time %%e and %%M wrap executable\n'

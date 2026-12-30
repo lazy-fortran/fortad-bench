@@ -95,7 +95,7 @@ for case_id in lh017 lh022 lh028; do
 done
 
 fortad_exec() {
-    (cd "$fortad_repo" && fo exec --no-build fortad "$@")
+    (cd "$fortad_repo" && fo run fortad "$@")
 }
 
 fortad_exec jvp a1,a2 --proc set01_lh017 --name lh017_jvp \

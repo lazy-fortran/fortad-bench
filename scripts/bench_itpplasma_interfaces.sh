@@ -42,7 +42,7 @@ run_refusal() {
     set +e
     (
         cd "$fortad_repo"
-        fo exec --no-build fortad --mode forward --indep x \
+        fo run fortad --mode forward --indep x \
             --proc "$proc" --name "${proc}_jvp" --module "$module" \
             --output "$output" "$case_dir/primal.f90"
     ) >"$case_out/transform.stdout" 2>"$case_out/transform.stderr"
@@ -60,7 +60,7 @@ run_refusal generic-rank cases/itpplasma/generic_dispatch \
 optional_transform_start=$(date +%s.%N)
 (
     cd "$fortad_repo"
-    fo exec --no-build fortad --mode forward --indep x \
+    fo run fortad --mode forward --indep x \
         --proc evaluate_optional --name evaluate_optional_jvp \
         --module optional_keyword_ad \
         --output "$suite_out/optional/generated_jvp.f90" \
@@ -74,7 +74,7 @@ optional_transform_seconds=$(awk -v a="$optional_transform_start" \
 complex_transform_start=$(date +%s.%N)
 (
     cd "$fortad_repo"
-    fo exec --no-build fortad --mode forward --indep zr,zi \
+    fo run fortad --mode forward --indep zr,zi \
         --proc evaluate_complex --name evaluate_complex_jvp \
         --module complex_real_jacobian_ad \
         --output "$suite_out/complex/generated_jvp.f90" \

@@ -69,7 +69,7 @@ for generated in "$out/tapenade/parser/lh150_p_p.f" "$out/tapenade/forward/lh150
     test "$(cat "$generated.status")" = 0
 done
 
-fortad_exec() { (cd "$fortad_repo" && fo exec --no-build fortad "$@"); }
+fortad_exec() { (cd "$fortad_repo" && fo run fortad "$@"); }
 fortad_start=$(date +%s.%N)
 fortad_exec jvp x --proc set02_lh150 --name set02_lh150_jvp --module lh150_forward_ad --output "$out/lh150_forward.f90" "$case_dir/lh150.f90" >"$out/lh150-forward.stdout" 2>"$out/lh150-forward.stderr"
 fortad_exec vjp x --dep y --proc set02_lh150 --name set02_lh150_vjp --module lh150_reverse_ad --output "$out/lh150_reverse.f90" "$case_dir/lh150.f90" >"$out/lh150-reverse.stdout" 2>"$out/lh150-reverse.stderr"

@@ -85,13 +85,13 @@ for mode_spec in "parser -p p" "forward -d d" "reverse -b b"; do
 done
 
 run_capture fortad-parser bash -c \
-    "cd '$fortad_repo' && fo exec --no-build fortad check --proc s --output '$out/fortad/parser.f90' '$source_dir/program.f90'"
+    "cd '$fortad_repo' && fo run fortad check --proc s --output '$out/fortad/parser.f90' '$source_dir/program.f90'"
 test "$(cat "$out/fortad-parser.status")" -eq 0
 test -s "$out/fortad/parser.f90"
 run_capture fortad-forward bash -c \
-    "cd '$fortad_repo' && fo exec --no-build fortad --mode forward --indep mb1 --proc s --name v067_jvp --module tapenade_set05_v067_forward --output '$out/fortad/forward.f90' '$source_dir/program.f90'"
+    "cd '$fortad_repo' && fo run fortad --mode forward --indep mb1 --proc s --name v067_jvp --module tapenade_set05_v067_forward --output '$out/fortad/forward.f90' '$source_dir/program.f90'"
 run_capture fortad-reverse bash -c \
-    "cd '$fortad_repo' && fo exec --no-build fortad --mode reverse --indep mb1 --dep mb1 --proc s --name v067_vjp --module tapenade_set05_v067_reverse --output '$out/fortad/reverse.f90' '$source_dir/program.f90'"
+    "cd '$fortad_repo' && fo run fortad --mode reverse --indep mb1 --dep mb1 --proc s --name v067_vjp --module tapenade_set05_v067_reverse --output '$out/fortad/reverse.f90' '$source_dir/program.f90'"
 test "$(cat "$out/fortad-forward.status")" -ne 0
 test "$(cat "$out/fortad-reverse.status")" -ne 0
 grep -Fq "fortad: no derivative rule for the call to 'func'" "$out/fortad-forward.stderr"

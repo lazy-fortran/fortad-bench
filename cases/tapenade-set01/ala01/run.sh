@@ -93,11 +93,11 @@ diff -I '^C  Tapenade ' "$source_dir/program_b.f" \
 # Exact FortAD parser, forward, and reverse CLI probes. All three hit the
 # same source boundary and must not leave derivative output behind.
 run_status fortad-check bash -c \
-    "cd '$fortad_repo' && fo exec --no-build fortad check --proc root --output '$out/fortad/check.f90' '$source_dir/program.f'"
+    "cd '$fortad_repo' && fo run fortad check --proc root --output '$out/fortad/check.f90' '$source_dir/program.f'"
 run_status fortad-forward bash -c \
-    "cd '$fortad_repo' && fo exec --no-build fortad --mode forward --indep x,initial --dep y --proc root --name ala01_forward --module ala01_forward_mod --output '$out/fortad/forward.f90' '$source_dir/program.f'"
+    "cd '$fortad_repo' && fo run fortad --mode forward --indep x,initial --dep y --proc root --name ala01_forward --module ala01_forward_mod --output '$out/fortad/forward.f90' '$source_dir/program.f'"
 run_status fortad-reverse bash -c \
-    "cd '$fortad_repo' && fo exec --no-build fortad --mode reverse --indep x,initial --dep y --proc root --name ala01_reverse --module ala01_reverse_mod --output '$out/fortad/reverse.f90' '$source_dir/program.f'"
+    "cd '$fortad_repo' && fo run fortad --mode reverse --indep x,initial --dep y --proc root --name ala01_reverse --module ala01_reverse_mod --output '$out/fortad/reverse.f90' '$source_dir/program.f'"
 for mode in check forward reverse; do
     test "$(status "fortad-$mode")" -ne 0
     grep -Fq 'fortad: unsupported statement at line 39' \

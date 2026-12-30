@@ -57,7 +57,7 @@ compile_with_dependency "$tapenade_parser" "$out/tapenade-parser.o" "$out/mod/ta
 compile_with_dependency "$tapenade_forward" "$out/tapenade-forward.o" "$out/mod/tapenade-forward" "$out/mod/exact"
 compile_with_dependency "$tapenade_reverse" "$out/tapenade-reverse.o" "$out/mod/tapenade-reverse" "$out/mod/exact"
 
-fortad_exec() { (cd "$fortad_repo" && fo exec --no-build fortad "$@"); }
+fortad_exec() { (cd "$fortad_repo" && fo run fortad "$@"); }
 fortad_exec --mode forward --indep t,u --proc func --name v060_jvp \
     --module tapenade_set05_v060_forward --output "$out/fortad/forward/v060_forward.f90" \
     "$case_dir/v060.f90"

@@ -72,7 +72,7 @@ for generated in "$out/tapenade/parser/v234_p_p.f90" "$out/tapenade/forward/v234
     test "$(cat "$generated.status")" = 0
 done
 
-fortad_exec() { (cd "$fortad_repo" && fo exec --no-build fortad "$@"); }
+fortad_exec() { (cd "$fortad_repo" && fo run fortad "$@"); }
 fortad_start=$(date +%s.%N)
 fortad_exec jvp t --proc set06_v234 --name v234_jvp --module v234_forward_ad --output "$out/v234_forward.f90" "$case_dir/v234.f90" >"$out/v234-forward.stdout" 2>"$out/v234-forward.stderr"
 fortad_exec vjp t --dep f --proc set06_v234 --name v234_vjp --module v234_reverse_ad --output "$out/v234_reverse.f90" "$case_dir/v234.f90" >"$out/v234-reverse.stdout" 2>"$out/v234-reverse.stderr"

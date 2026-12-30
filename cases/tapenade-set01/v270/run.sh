@@ -95,7 +95,7 @@ fortad_exec() {
     local label=$1
     shift
     local status=0
-    (cd "$fortad_repo" && fo exec --no-build fortad "$@") \
+    (cd "$fortad_repo" && fo run fortad "$@") \
         >"$out/$label.stdout" 2>"$out/$label.stderr" || status=$?
     printf '%s\n' "$status" >"$out/$label.status"
 }

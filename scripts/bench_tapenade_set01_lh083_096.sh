@@ -108,7 +108,7 @@ for case_id in lh085 lh092; do
 done
 
 fortad_exec() {
-    (cd "$fortad_repo" && fo exec --no-build fortad "$@")
+    (cd "$fortad_repo" && fo run fortad "$@")
 }
 
 fortad_start=$(date +%s.%N)

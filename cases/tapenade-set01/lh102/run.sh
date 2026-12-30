@@ -65,7 +65,7 @@ for mode in parser forward reverse; do
     compile_status "tap-$mode-legacy" fixed legacy "$generated"
 done
 
-fortad_run() { (cd "$fortad_repo" && fo exec --no-build fortad "$@"); }
+fortad_run() { (cd "$fortad_repo" && fo run fortad "$@"); }
 fortad_run check --proc testprotect --output "$out/fortad/check.f90" "$source_dir/program.f" >"$out/fortad/check.log" 2>&1
 fortad_run --mode forward --indep xx,vv1,vv2,vv3 --proc testprotect --name lh102_jvp --module lh102_jvp_mod --output "$out/fortad/jvp.f90" "$source_dir/program.f" >"$out/fortad/jvp.log" 2>&1
 fortad_run --mode reverse --indep xx,vv1,vv2,vv3 --dep yy --proc testprotect --name lh102_vjp --module lh102_vjp_mod --output "$out/fortad/vjp.f90" "$source_dir/program.f" >"$out/fortad/vjp.log" 2>&1

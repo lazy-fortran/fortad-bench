@@ -57,7 +57,7 @@ setup_seconds=$(awk -v a="$setup_start" -v b="$setup_stop" \
 forward_start=$(date +%s.%N)
 (
     cd "$fortad_repo"
-    fo exec --no-build fortad --mode forward --indep 'a,b,c,d' \
+    fo run fortad --mode forward --indep 'a,b,c,d' \
         --proc set01_lh088 --name set01_lh088_jvp \
         --module set01_lh088_ad --output "$out/lh088_jvp.f90" \
         "$case_dir/lh088.f90"
@@ -69,7 +69,7 @@ forward_seconds=$(awk -v a="$forward_start" -v b="$forward_stop" \
 reverse_start=$(date +%s.%N)
 (
     cd "$fortad_repo"
-    fo exec --no-build fortad --mode reverse --indep 'a,b,c,d' \
+    fo run fortad --mode reverse --indep 'a,b,c,d' \
         --dep total --proc set01_lh088 --name set01_lh088_vjp \
         --module set01_lh088_reverse_ad --output "$out/lh088_vjp.f90" \
         "$case_dir/lh088.f90"
@@ -108,7 +108,7 @@ grep -Fq 'oracle_status: pass' "$out/run.txt"
 set +e
 (
     cd "$fortad_repo"
-    fo exec --no-build fortad --mode reverse --indep 'a,b' --dep a \
+    fo run fortad --mode reverse --indep 'a,b' --dep a \
         --proc set01_lh066_refusal --name set01_lh066_refusal_vjp \
         --module set01_lh066_refusal_reverse_ad \
         --output "$out/lh066_refusal_vjp.f90" \
@@ -173,7 +173,7 @@ os_name=$(awk -F= '$1 == "PRETTY_NAME" {gsub(/"/, "", $2); print $2}' \
     printf 'case: lh066\n'
     printf 'upstream_source: nonRegressions/set01/lh066/program.f\n'
     printf 'fortad_commit: %s\n' "$fortad_commit"
-    printf 'attempted_command: fo exec --no-build fortad --mode reverse --indep a,b --dep a --proc set01_lh066_refusal\n'
+    printf 'attempted_command: fo run fortad --mode reverse --indep a,b --dep a --proc set01_lh066_refusal\n'
     printf 'transform_exit_status: %s\n' "$refusal_transform_status"
     printf 'generated_source_compile_exit_status: %s\n' "$refusal_compile_status"
     printf 'oracle: gfortran -std=f2018 -pedantic-errors rejects duplicate a_b dummy\n'

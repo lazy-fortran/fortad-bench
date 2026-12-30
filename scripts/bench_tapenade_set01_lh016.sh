@@ -85,13 +85,13 @@ for mode in forward reverse; do
     output="$out/exact-$mode.f90"
     set +e
     if test "$mode" = forward; then
-        (cd "$fortad_repo" && fo exec --no-build fortad --mode forward \
+        (cd "$fortad_repo" && fo run fortad --mode forward \
             --indep in --proc ctest --name ctest_jvp \
             --module exact_lh016_forward_ad --output "$output" \
             "$upstream_dir/program.f") \
             >"$out/exact-$mode.stdout" 2>"$out/exact-$mode.stderr"
     else
-        (cd "$fortad_repo" && fo exec --no-build fortad --mode reverse \
+        (cd "$fortad_repo" && fo run fortad --mode reverse \
             --indep in --dep out --proc ctest --name ctest_vjp \
             --module exact_lh016_reverse_ad --output "$output" \
             "$upstream_dir/program.f") \
@@ -105,7 +105,7 @@ for mode in forward reverse; do
 done
 
 forward_start=$(date +%s.%N)
-(cd "$fortad_repo" && fo exec --no-build fortad --mode forward \
+(cd "$fortad_repo" && fo run fortad --mode forward \
     --indep input --proc set01_lh016 --name lh016_jvp \
     --module lh016_forward_ad --output "$out/lh016_forward.f90" \
     "$case_dir/lh016.f90") >"$out/forward.stdout" 2>"$out/forward.stderr"
@@ -116,7 +116,7 @@ forward_seconds=$(awk -v a="$forward_start" -v b="$forward_stop" \
 expected_reverse='fortad: reverse mode: active complex adjoints are not supported for this expression; the bounded real-coordinate projection path only accepts real(z) or dble(z)'
 reverse_start=$(date +%s.%N)
 set +e
-(cd "$fortad_repo" && fo exec --no-build fortad --mode reverse \
+(cd "$fortad_repo" && fo run fortad --mode reverse \
     --indep input --dep output --proc set01_lh016 --name lh016_vjp \
     --module lh016_reverse_ad --output "$out/lh016_reverse.f90" \
     "$case_dir/lh016.f90") >"$out/reverse.stdout" 2>"$out/reverse.stderr"

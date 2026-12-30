@@ -161,12 +161,12 @@ for mode in forward reverse; do
     (
         cd "$fortad_repo"
         if test "$mode" = forward; then
-            fo exec --no-build fortad --mode forward --indep r \
+            fo run fortad --mode forward --indep r \
                 --proc testmemsize --name testmemsize_jvp \
                 --module testmemsize_forward_ad --output "$output" \
                 "$upstream_fortran"
         else
-            fo exec --no-build fortad --mode reverse --indep r --dep r \
+            fo run fortad --mode reverse --indep r --dep r \
                 --proc testmemsize --name testmemsize_vjp \
                 --module testmemsize_reverse_ad --output "$output" \
                 "$upstream_fortran"

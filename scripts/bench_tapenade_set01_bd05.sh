@@ -69,7 +69,7 @@ for generated in "$out/tapenade/parser/bd05_p_p.f" "$out/tapenade/forward/bd05_d
     test "$(cat "$generated.status")" = 0
 done
 
-fortad_exec() { (cd "$fortad_repo" && fo exec --no-build fortad "$@"); }
+fortad_exec() { (cd "$fortad_repo" && fo run fortad "$@"); }
 fortad_start=$(date +%s.%N)
 fortad_exec jvp a_in,b_in,c_in --proc set01_bd05 --name bd05_jvp --module bd05_forward --output "$out/bd05_forward.f90" "$case_dir/bd05.f90" >"$out/fortad-forward.stdout" 2>"$out/fortad-forward.stderr"
 fortad_exec vjp a_in,b_in,c_in --dep c_out --proc set01_bd05 --name bd05_vjp --module bd05_reverse --output "$out/bd05_reverse.f90" "$case_dir/bd05.f90" >"$out/fortad-reverse.stdout" 2>"$out/fortad-reverse.stderr"

@@ -88,7 +88,7 @@ for i in "${!case_ids[@]}"; do
     id=${case_ids[$i]}
     (
         cd "$fortad_repo"
-        fo exec --no-build fortad --mode forward \
+        fo run fortad --mode forward \
             --indep "${independent[$i]}" --proc "set01_$id" \
             --name "set01_${id}_jvp" --module "set01_${id}_ad" \
             --output "$out/${id}_jvp.f90" "$case_dir/$id.f90"
@@ -103,7 +103,7 @@ for i in "${!case_ids[@]}"; do
     id=${case_ids[$i]}
     (
         cd "$fortad_repo"
-        fo exec --no-build fortad --mode reverse \
+        fo run fortad --mode reverse \
             --indep "${independent[$i]}" --proc "set01_$id" \
             --name "set01_${id}_vjp" --module "set01_${id}_reverse_ad" \
             --output "$out/${id}_vjp.f90" "$case_dir/$id.f90"
@@ -210,7 +210,7 @@ os_name=$(awk -F= '$1 == "PRETTY_NAME" {gsub(/"/, "", $2); print $2}' \
     printf 'Tapenade executable not rerun\n'
     printf 'oracle: hand JVP/VJP, four-step central differences, fixed values, '
     printf 'and JVP/VJP adjoint identity\n'
-    printf 'transform_method: date +%%s.%%N around three fo exec --no-build '
+    printf 'transform_method: date +%%s.%%N around three fo run '
     printf 'calls per mode; engine setup timed separately\n'
     printf 'runtime_method: Fortran system_clock over 1000000 repetitions of '
     printf 'all six derivatives; /usr/bin/time %%e and %%M wrap the executable\n'

@@ -113,7 +113,7 @@ fortad_probe() {
     local log=$3
     local status
     set +e
-    (cd "$fortad_repo" && fo exec --no-build fortad --mode "$mode" \
+    (cd "$fortad_repo" && fo run fortad --mode "$mode" \
         --indep s1 --dep PHIS --proc phi --name "lh075_exact_$mode" \
         --module "lh075_exact_${mode}_mod" --output "$output" \
         "$source_dir/program.f") >"$log" 2>&1

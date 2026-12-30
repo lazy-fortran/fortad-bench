@@ -80,7 +80,7 @@ for i in "${!ids[@]}"; do
     done
 done
 
-fortad_exec() { (cd "$fortad_repo" && fo exec --no-build fortad "$@"); }
+fortad_exec() { (cd "$fortad_repo" && fo run fortad "$@"); }
 fortad_start=$(date +%s.%N)
 fortad_exec jvp t --dep f --proc set05_v150 --name v150_jvp --module v150_forward_ad \
     --output "$out/v150_forward.f90" "$root/cases/tapenade-set05/v150.f90" \

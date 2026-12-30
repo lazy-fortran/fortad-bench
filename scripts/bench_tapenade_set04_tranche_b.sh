@@ -91,7 +91,7 @@ for case_id in lh128 lh151 lh152; do
     done
 done
 
-fortad_exec() { (cd "$fortad_repo" && fo exec --no-build fortad "$@"); }
+fortad_exec() { (cd "$fortad_repo" && fo run fortad "$@"); }
 
 for case_id in lh128 lh151 lh152; do
     source="$case_dir/$case_id/program.f90"

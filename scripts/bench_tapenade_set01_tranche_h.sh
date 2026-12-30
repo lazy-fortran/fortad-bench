@@ -94,7 +94,7 @@ upstream_seconds=$(awk -v a="$upstream_start" -v b="$upstream_stop" \
 forward_start=$(date +%s.%N)
 (
     cd "$fortad_repo"
-    fo exec --no-build fortad --mode forward --indep y_initial,z_initial \
+    fo run fortad --mode forward --indep y_initial,z_initial \
         --proc set01_lh004 --name lh004_jvp --module lh004_forward_ad \
         --output "$out/lh004_forward.f90" "$case_dir/lh004.f90"
 ) >"$out/forward.stdout" 2>"$out/forward.stderr"
@@ -106,7 +106,7 @@ reverse_start=$(date +%s.%N)
 set +e
 (
     cd "$fortad_repo"
-    fo exec --no-build fortad --mode reverse --indep y_initial,z_initial \
+    fo run fortad --mode reverse --indep y_initial,z_initial \
         --dep x1_final --proc set01_lh004 --name lh004_vjp \
         --module lh004_reverse_ad --output "$out/lh004_reverse.f90" \
         "$case_dir/lh004.f90"
@@ -174,7 +174,7 @@ os_name=$(awk -F= '$1 == "PRETTY_NAME" {gsub(/"/, "", $2); print $2}' \
     printf '%s\n' 'four-step central differences, and adjoint identity'
     printf 'reverse_refusal_oracle: exact FortAD diagnostic and nonzero transform '
     printf '%s\n' 'status; no generated reverse source is counted as support'
-    printf 'transform_method: date +%%s.%%N around one fo exec --no-build call '
+    printf 'transform_method: date +%%s.%%N around one fo run call '
     printf '%s\n' 'per mode; engine setup timed separately'
     printf 'runtime_method: Fortran system_clock over 1000000 primal calls; '
     printf '%s\n' '/usr/bin/time %e and %M wrap executable'

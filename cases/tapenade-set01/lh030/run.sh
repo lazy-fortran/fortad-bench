@@ -131,7 +131,7 @@ probe_exact_refusal() {
         mode_args+=(--dep o)
     fi
     set +e
-    (cd "$fortad_repo" && fo exec --no-build fortad "${mode_args[@]}" \
+    (cd "$fortad_repo" && fo run fortad "${mode_args[@]}" \
         "$source_dir/program.f") >"$out/fortad-exact-$mode.log" 2>&1
     local status=$?
     set -e
@@ -150,11 +150,11 @@ fortad_exact_seconds=$(awk -v a="$fortad_exact_start" -v b="$fortad_exact_stop" 
     'BEGIN {printf "%.6f", b-a}')
 
 fortad_start=$(date +%s.%N)
-(cd "$fortad_repo" && fo exec --no-build fortad --mode forward \
+(cd "$fortad_repo" && fo run fortad --mode forward \
     --indep i1,i2 --proc set01_lh030 --name lh030_forward \
     --module lh030_forward_ad --output "$out/port/lh030_forward.f90" \
     "$case_dir/port.f90") >"$out/fortad-port-forward.log" 2>&1
-(cd "$fortad_repo" && fo exec --no-build fortad --mode reverse \
+(cd "$fortad_repo" && fo run fortad --mode reverse \
     --indep i1,i2 --dep o --proc set01_lh030 --name lh030_reverse \
     --module lh030_reverse_ad --output "$out/port/lh030_reverse.f90" \
     "$case_dir/port.f90") >"$out/fortad-port-reverse.log" 2>&1

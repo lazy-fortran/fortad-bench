@@ -96,7 +96,7 @@ for mode_spec in "parser -p p" "tangent -d d" "reverse -b b"; do
 done
 
 fortad_exec() {
-    (cd "$fortad_repo" && fo exec --no-build fortad "$@")
+    (cd "$fortad_repo" && fo run fortad "$@")
 }
 
 mkdir -p "$out/fortad"
