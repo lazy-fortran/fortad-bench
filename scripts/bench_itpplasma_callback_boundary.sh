@@ -50,7 +50,7 @@ rm -f "$suite_out/refusal/generated_jvp.f90"
 set +e
 (
     cd "$fortad_repo"
-    fo exec --no-build fortad --mode forward --indep x \
+    fo run fortad --mode forward --indep x \
         --proc evaluate_dynamic --name evaluate_dynamic_jvp \
         --module dynamic_callback_ad \
         --output "$suite_out/refusal/generated_jvp.f90" \
@@ -78,7 +78,7 @@ fi
 transform_start=$(date +%s.%N)
 (
     cd "$fortad_repo"
-    fo exec --no-build fortad --mode forward --indep x \
+    fo run fortad --mode forward --indep x \
         --proc evaluate_callback --name evaluate_callback_jvp \
         --module callback_select_type_ad \
         --output "$suite_out/positive/generated_jvp.f90" \

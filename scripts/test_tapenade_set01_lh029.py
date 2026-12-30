@@ -83,7 +83,7 @@ class Lh029EvidenceTests(unittest.TestCase):
         self.assertTrue(RUNNER.stat().st_mode & stat.S_IXUSR)
         text = RUNNER.read_text(encoding="utf-8")
         self.assertIn("DIFFSIZES.f", text)
-        self.assertIn("fo exec --no-build fortad", text)
+        self.assertIn("fo run fortad", text)
         self.assertNotIn("docs/corpora", text)
         self.assertNotIn("ROADMAP.md", text)
         self.assertNotIn("README.md", text)

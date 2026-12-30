@@ -106,7 +106,7 @@ grep -Fq 'Nonstandard type declaration INTEGER*4' \
 grep -Fq 'Symbol' "$out/tapenade/reverse.o.stderr"
 
 fortad_exec() {
-    (cd "$fortad_repo" && fo exec --no-build fortad "$@")
+    (cd "$fortad_repo" && fo run fortad "$@")
 }
 
 printf '%s\n' '--- FortAD exact-source boundary ---'

@@ -53,7 +53,7 @@ run_case() {
     transform_start=$(date +%s.%N)
     (
         cd "$fortad_repo"
-        fo exec --no-build fortad --mode forward --indep x \
+        fo run fortad --mode forward --indep x \
             --proc "$primal_proc" --name "$generated_proc" \
             --module "$generated_module" \
             --output "$case_out/generated_jvp.f90" "$case_dir/primal.f90"
@@ -127,7 +127,7 @@ run_refusal() {
     set +e
     (
         cd "$fortad_repo"
-        fo exec --no-build fortad --mode forward --indep x \
+        fo run fortad --mode forward --indep x \
             --proc "$primal_proc" --name "$generated_proc" \
             --module "$generated_module" --output "$output" \
             "$case_dir/primal.f90"
@@ -190,7 +190,7 @@ os_name=$(awk -F= '$1 == "PRETTY_NAME" {gsub(/"/, "", $2); print $2}' \
     printf 'fortad_setup_seconds_cached_or_incremental: %s\n' "$setup_seconds"
     printf 'shared_harness_compile_and_link_seconds: %s\n' "$link_seconds"
     cat "$suite_out/runtime_metrics.txt"
-    printf 'transform_method: date +%%s.%%N around fo exec --no-build; engine '
+    printf 'transform_method: date +%%s.%%N around fo run; engine '
     printf 'setup is timed separately\n'
     printf 'runtime_method: Fortran system_clock over 10000000 dispatches per '
     printf 'case and implementation; /usr/bin/time %%e and %%M wrap the suite\n'

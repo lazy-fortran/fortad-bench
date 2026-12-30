@@ -114,13 +114,13 @@ for message in "$out/tapenade/parser/lh007_p_p.msg" \
 done
 fortad_exact_start=$(date +%s.%N)
 set +e
-(cd "$fortad_repo" && fo exec --no-build fortad --mode forward \
+(cd "$fortad_repo" && fo run fortad --mode forward \
     --indep z,t --proc adj3 --name lh007_exact_jvp \
     --module lh007_exact_forward --output "$out/lh007_exact_forward.f90" \
     "$upstream_dir/program.f") >"$out/exact-forward.stdout" \
     2>"$out/exact-forward.stderr"
 exact_forward_status=$?
-(cd "$fortad_repo" && fo exec --no-build fortad --mode reverse \
+(cd "$fortad_repo" && fo run fortad --mode reverse \
     --indep z,t --dep t --proc adj3 --name lh007_exact_vjp \
     --module lh007_exact_reverse --output "$out/lh007_exact_reverse.f90" \
     "$upstream_dir/program.f") >"$out/exact-reverse.stdout" \
@@ -140,12 +140,12 @@ test ! -e "$out/lh007_exact_forward.f90"
 test ! -e "$out/lh007_exact_reverse.f90"
 
 fortad_port_start=$(date +%s.%N)
-(cd "$fortad_repo" && fo exec --no-build fortad jvp \
+(cd "$fortad_repo" && fo run fortad jvp \
     z,t,x5,x8,x10,y,u,v --proc set01_lh007 --name lh007_jvp \
     --module lh007_forward --output "$out/lh007_forward.f90" \
     "$case_dir/lh007.f90") >"$out/port-forward.stdout" \
     2>"$out/port-forward.stderr"
-(cd "$fortad_repo" && fo exec --no-build fortad vjp \
+(cd "$fortad_repo" && fo run fortad vjp \
     z,t,x5,x8,x10,y,u,v --dep t_out --proc set01_lh007 \
     --name lh007_vjp --module lh007_reverse --output "$out/lh007_reverse.f90" \
     "$case_dir/lh007.f90") >"$out/port-reverse.stdout" \

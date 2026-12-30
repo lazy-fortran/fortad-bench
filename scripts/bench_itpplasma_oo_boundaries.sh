@@ -79,7 +79,7 @@ run_refusal() {
     set +e
     (
         cd "$fortad_repo"
-        fo exec --no-build fortad --mode forward --indep x \
+        fo run fortad --mode forward --indep x \
             --proc "$proc" --name "${proc}_jvp" --module "$module" \
             --output "$output" "$source"
     ) >"$case_out/transform.stdout" 2>"$case_out/transform.stderr"

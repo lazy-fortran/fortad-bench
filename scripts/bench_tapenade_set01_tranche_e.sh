@@ -97,7 +97,7 @@ upstream_seconds=$(awk -v a="$upstream_start" -v b="$upstream_stop" \
 forward_start=$(date +%s.%N)
 (
     cd "$fortad_repo"
-    fo exec --no-build fortad --mode forward --indep i1,i2,i3 \
+    fo run fortad --mode forward --indep i1,i2,i3 \
         --proc set01_lh001 --name lh001_jvp --module lh001_forward_ad \
         --output "$out/lh001_forward.f90" "$case_dir/lh001.f90"
 ) >"$out/forward.stdout" 2>"$out/forward.stderr"
@@ -108,7 +108,7 @@ forward_seconds=$(awk -v a="$forward_start" -v b="$forward_stop" \
 reverse_start=$(date +%s.%N)
 (
     cd "$fortad_repo"
-    fo exec --no-build fortad --mode reverse --indep i1,i2,i3 --dep o1 \
+    fo run fortad --mode reverse --indep i1,i2,i3 --dep o1 \
         --proc set01_lh001 --name lh001_vjp --module lh001_reverse_ad \
         --output "$out/lh001_reverse.f90" "$case_dir/lh001.f90"
 ) >"$out/reverse.stdout" 2>"$out/reverse.stderr"
@@ -172,7 +172,7 @@ os_name=$(awk -F= '$1 == "PRETTY_NAME" {gsub(/"/, "", $2); print $2}' \
     printf '%s\n' 'and the JVP/VJP adjoint identity at i1=4, i2=1, i3=2'
     printf 'tapenade_result: stored upstream d/b references inspected; '
     printf '%s\n' 'current Tapenade executable not rerun'
-    printf 'transform_method: date +%%s.%%N around one fo exec --no-build '
+    printf 'transform_method: date +%%s.%%N around one fo run '
     printf '%s\n' 'call per generated mode; engine setup timed separately'
     printf 'runtime_method: Fortran system_clock over 1000000 repetitions '
     printf '%s\n' 'of one JVP and one VJP; /usr/bin/time %e and %M wrap executable'

@@ -119,7 +119,7 @@ probe_exact_refusal() {
         mode_args=(--mode reverse --indep a,x,lambda --dep y)
     fi
     set +e
-    (cd "$fortad_repo" && fo exec --no-build fortad "${mode_args[@]}" \
+    (cd "$fortad_repo" && fo run fortad "${mode_args[@]}" \
         --proc funeval --name "lh025_exact_${mode}" \
         --module "lh025_exact_${mode}_ad" --output "$output" \
         "$upstream_dir/program.f") >"$out/fortad-exact-$mode.stdout" \
@@ -140,12 +140,12 @@ fortad_exact_seconds=$(awk -v a="$fortad_exact_start" -v b="$fortad_exact_stop" 
     'BEGIN {printf "%.6f", b-a}')
 
 fortad_start=$(date +%s.%N)
-(cd "$fortad_repo" && fo exec --no-build fortad --mode forward \
+(cd "$fortad_repo" && fo run fortad --mode forward \
     --indep a,x,lambda --proc set01_lh025 --name lh025_jvp \
     --module lh025_forward_ad --output "$out/lh025_forward.f90" \
     "$case_dir/lh025.f90") >"$out/fortad-forward.stdout" \
     2>"$out/fortad-forward.stderr"
-(cd "$fortad_repo" && fo exec --no-build fortad --mode reverse \
+(cd "$fortad_repo" && fo run fortad --mode reverse \
     --indep a,x,lambda --dep y --proc set01_lh025 --name lh025_vjp \
     --module lh025_reverse_ad --output "$out/lh025_reverse.f90" \
     "$case_dir/lh025.f90") >"$out/fortad-reverse.stdout" \

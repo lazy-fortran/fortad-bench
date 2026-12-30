@@ -37,7 +37,7 @@ setup_seconds=$(awk -v a="$setup_start" -v b="$setup_stop" \
 forward_transform_start=$(date +%s.%N)
 (
     cd "$fortad_repo"
-    fo exec --no-build fortad --mode forward --indep x \
+    fo run fortad --mode forward --indep x \
         --proc field_response --name field_response_jvp \
         --module polymorphic_select_type_ad \
         --output "$out/generated_jvp.f90" "$case_dir/primal.f90"
@@ -50,7 +50,7 @@ forward_transform_seconds=$(awk -v a="$forward_transform_start" \
 reverse_transform_start=$(date +%s.%N)
 (
     cd "$fortad_repo"
-    fo exec --no-build fortad --mode reverse --indep x \
+    fo run fortad --mode reverse --indep x \
         --proc field_response --name field_response_vjp \
         --module polymorphic_select_type_reverse_ad \
         --output "$out/generated_vjp.f90" "$case_dir/primal.f90"
@@ -157,7 +157,7 @@ os_name=$(awk -F= '$1 == "PRETTY_NAME" {gsub(/"/, "", $2); print $2}' \
     sed "s#$root/##g" "$out/generated_jvp_optimization.txt"
     printf 'vjp_optimization_diagnostic:\n'
     sed "s#$root/##g" "$out/generated_vjp_optimization.txt"
-    printf 'transform_method: date +%%s.%%N around fo exec --no-build; engine '
+    printf 'transform_method: date +%%s.%%N around fo run; engine '
     printf 'setup is timed separately\n'
     printf 'runtime_method: Fortran system_clock over 10000000 dispatches per '
     printf 'implementation; /usr/bin/time %%e and %%M wrap the executable\n'

@@ -57,12 +57,12 @@ upstream_stop=$(date +%s.%N)
 upstream_seconds=$(awk -v a="$upstream_start" -v b="$upstream_stop" 'BEGIN {printf "%.6f", b-a}')
 
 forward_start=$(date +%s.%N)
-(cd "$fortad_repo" && fo exec --no-build fortad --mode forward --indep y --proc set01_lh008 --name lh008_jvp --module lh008_forward_ad --output "$out/lh008_forward.f90" "$case_dir/lh008.f90") >"$out/fortad-forward.stdout" 2>"$out/fortad-forward.stderr"
+(cd "$fortad_repo" && fo run fortad --mode forward --indep y --proc set01_lh008 --name lh008_jvp --module lh008_forward_ad --output "$out/lh008_forward.f90" "$case_dir/lh008.f90") >"$out/fortad-forward.stdout" 2>"$out/fortad-forward.stderr"
 forward_stop=$(date +%s.%N)
 forward_seconds=$(awk -v a="$forward_start" -v b="$forward_stop" 'BEGIN {printf "%.6f", b-a}')
 
 reverse_start=$(date +%s.%N)
-(cd "$fortad_repo" && fo exec --no-build fortad --mode reverse --indep y --dep objective --proc set01_lh008 --name lh008_vjp --module lh008_reverse_ad --output "$out/lh008_reverse.f90" "$case_dir/lh008.f90") >"$out/fortad-reverse.stdout" 2>"$out/fortad-reverse.stderr"
+(cd "$fortad_repo" && fo run fortad --mode reverse --indep y --dep objective --proc set01_lh008 --name lh008_vjp --module lh008_reverse_ad --output "$out/lh008_reverse.f90" "$case_dir/lh008.f90") >"$out/fortad-reverse.stdout" 2>"$out/fortad-reverse.stderr"
 reverse_stop=$(date +%s.%N)
 reverse_seconds=$(awk -v a="$reverse_start" -v b="$reverse_stop" 'BEGIN {printf "%.6f", b-a}')
 

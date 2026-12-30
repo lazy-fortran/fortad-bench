@@ -102,7 +102,7 @@ tapenade_compile_seconds=$(awk -v a="$tapenade_compile_start" \
     -v b="$tapenade_compile_stop" 'BEGIN {printf "%.6f", b-a}')
 
 forward_start=$(date +%s.%N)
-(cd "$fortad_repo" && fo exec --no-build fortad --mode forward --indep x \
+(cd "$fortad_repo" && fo run fortad --mode forward --indep x \
     --proc set01_lh010 --name lh010_jvp --module lh010_forward_ad \
     --output "$out/lh010_forward.f90" "$case_dir/lh010.f90") \
     >"$out/forward.stdout" 2>"$out/forward.stderr"
@@ -111,7 +111,7 @@ forward_seconds=$(awk -v a="$forward_start" -v b="$forward_stop" \
     'BEGIN {printf "%.6f", b-a}')
 
 reverse_start=$(date +%s.%N)
-(cd "$fortad_repo" && fo exec --no-build fortad --mode reverse --indep x \
+(cd "$fortad_repo" && fo run fortad --mode reverse --indep x \
     --dep total --proc set01_lh010 --name lh010_vjp \
     --module lh010_reverse_ad --output "$out/lh010_reverse.f90" \
     "$case_dir/lh010.f90") >"$out/reverse.stdout" 2>"$out/reverse.stderr"

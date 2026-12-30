@@ -81,7 +81,7 @@ refusal_start=$(date +%s.%N)
 for spec in "lh033 absorbN data resu 5" "lh040 f t f 4"; do
     read -r case_id proc indep dep line <<<"$spec"
     for mode in forward reverse; do
-        if (cd "$fortad_repo" && fo exec --no-build fortad --mode "$mode" \
+        if (cd "$fortad_repo" && fo run fortad --mode "$mode" \
             --indep "$indep" --dep "$dep" --proc "$proc" \
             --name "${case_id}_${mode}_refusal" \
             --module "${case_id}_${mode}_refusal_mod" \
@@ -101,12 +101,12 @@ refusal_seconds=$(awk -v a="$refusal_start" -v b="$refusal_stop" \
     'BEGIN {printf "%.6f", b-a}')
 
 fortad_start=$(date +%s.%N)
-(cd "$fortad_repo" && fo exec --no-build fortad --mode forward \
+(cd "$fortad_repo" && fo run fortad --mode forward \
     --indep i1,i2,i3 --proc set01_lh039 --name lh039_jvp \
     --module lh039_jvp_mod --output "$out/lh039_forward.f90" \
     "$case_dir/lh039.f90") >"$out/fortad-lh039-forward.stdout" \
     2>"$out/fortad-lh039-forward.stderr"
-(cd "$fortad_repo" && fo exec --no-build fortad --mode reverse \
+(cd "$fortad_repo" && fo run fortad --mode reverse \
     --indep i1,i2,i3 --dep o1 --proc set01_lh039 --name lh039_vjp \
     --module lh039_vjp_mod --output "$out/lh039_reverse.f90" \
     "$case_dir/lh039.f90") >"$out/fortad-lh039-reverse.stdout" \

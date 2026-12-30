@@ -82,7 +82,7 @@ run_fortad_case() {
     for mode in forward reverse; do
         local generated="$case_out/${mode}.f90"
         set +e
-        (cd "$fortad_repo" && fo exec --no-build fortad --mode "$mode" \
+        (cd "$fortad_repo" && fo run fortad --mode "$mode" \
             --indep "$indep" --dep "$dep" --proc "$proc" \
             --name "set12_${id}_${mode}" --module "set12_${id}_${mode}_ad" \
             --output "$generated" "$source") \

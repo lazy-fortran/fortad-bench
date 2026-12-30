@@ -27,7 +27,7 @@ for mode in parser forward reverse; do
   test -s "$generated"
   compile "$generated" "$out/$mode.o" "$out/mod/$mode"
 done
-fortad_exec() { (cd "$fortad_repo" && fo exec --no-build fortad "$@"); }
+fortad_exec() { (cd "$fortad_repo" && fo run fortad "$@"); }
 fortad_exec jvp x --proc f_vector --name f_vector_jvp --module tapenade_set05_v054_forward_ad --output "$out/fortad-forward.f90" "$root/cases/tapenade-set05/v054.f90"
 fortad_exec vjp x --dep y --proc f_vector --name f_vector_vjp --module tapenade_set05_v054_reverse_ad --output "$out/fortad-reverse.f90" "$root/cases/tapenade-set05/v054.f90"
 compile "$out/fortad-forward.f90" "$out/fortad-forward.o" "$out/mod/fortad-forward"

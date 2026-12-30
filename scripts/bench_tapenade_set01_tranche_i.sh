@@ -68,7 +68,7 @@ upstream_stop=$(date +%s.%N)
 upstream_seconds=$(awk -v a="$upstream_start" -v b="$upstream_stop" 'BEGIN {printf "%.6f", b-a}')
 
 forward_start=$(date +%s.%N)
-(cd "$fortad_repo" && fo exec --no-build fortad --mode forward \
+(cd "$fortad_repo" && fo run fortad --mode forward \
     --indep 'x%v,y%v' --proc set01_lh019 --name lh019_jvp \
     --module lh019_forward_ad --output "$out/lh019_forward.raw.f90" \
     "$case_dir/lh019.f90") >"$out/forward.stdout" 2>"$out/forward.stderr"
@@ -76,7 +76,7 @@ forward_stop=$(date +%s.%N)
 forward_seconds=$(awk -v a="$forward_start" -v b="$forward_stop" 'BEGIN {printf "%.6f", b-a}')
 
 reverse_start=$(date +%s.%N)
-(cd "$fortad_repo" && fo exec --no-build fortad --mode reverse \
+(cd "$fortad_repo" && fo run fortad --mode reverse \
     --indep 'x%v,y%v' --dep output --proc set01_lh019 --name lh019_vjp \
     --module lh019_reverse_ad --output "$out/lh019_reverse.raw.f90" \
     "$case_dir/lh019.f90") >"$out/reverse.stdout" 2>"$out/reverse.stderr"
@@ -144,7 +144,7 @@ os_name=$(awk -F= '$1 == "PRETTY_NAME" {gsub(/"/, "", $2); print $2}' /etc/os-re
     printf '%s\n' 'n=6 product and n=3 pass-through branches, plus the adjoint identity'
     printf 'tapenade_result: stored AATypes/program_aad/program_aab references '
     printf '%s\n' 'compile; current Tapenade executable not rerun'
-    printf 'transform_method: date +%%s.%%N around one fo exec --no-build call per mode\n'
+    printf 'transform_method: date +%%s.%%N around one fo run call per mode\n'
     printf 'runtime_method: system_clock over 500000 JVP/VJP pairs; /usr/bin/time wraps executable\n'
     printf 'source_sha256:\n'
     (cd "$root" && sha256sum cases/tapenade-set01/lh019.f90 \

@@ -72,7 +72,7 @@ compile_capture() {
 }
 
 fortad_exec() {
-    (cd "$fortad_repo" && fo exec --no-build fortad "$@")
+    (cd "$fortad_repo" && fo run fortad "$@")
 }
 
 build_start=$(date +%s.%N)

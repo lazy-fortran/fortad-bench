@@ -109,14 +109,14 @@ grep -Fq 'Two main PROGRAMs' "$out/strict-fresh-parser.stderr"
 grep -Fq 'DIFFSIZES.inc' "$out/strict-fresh-reverse.stderr"
 
 run_capture fortad-parser bash -c \
-    "cd '$fortad_repo' && fo exec --no-build fortad check --proc MOFDER_GEAR \
+    "cd '$fortad_repo' && fo run fortad check --proc MOFDER_GEAR \
      --output '$out/fortad/parser.f90' '$source_dir/program.f'"
 run_capture fortad-forward bash -c \
-    "cd '$fortad_repo' && fo exec --no-build fortad --mode forward --indep Y \
+    "cd '$fortad_repo' && fo run fortad --mode forward --indep Y \
      --dep YDOT --proc MOFDER_GEAR --name b04_jvp --module b04_jvp_mod \
      --output '$out/fortad/forward.f90' '$source_dir/program.f'"
 run_capture fortad-reverse bash -c \
-    "cd '$fortad_repo' && fo exec --no-build fortad --mode reverse --indep Y \
+    "cd '$fortad_repo' && fo run fortad --mode reverse --indep Y \
      --dep YDOT --proc MOFDER_GEAR --name b04_vjp --module b04_vjp_mod \
      --output '$out/fortad/reverse.f90' '$source_dir/program.f'"
 for mode in parser forward reverse; do

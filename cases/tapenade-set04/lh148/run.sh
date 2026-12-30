@@ -81,7 +81,7 @@ compile_strict "$tapenade_forward" "$out/tapenade-forward.o" "$out/mod/tapenade-
 compile_strict "$tapenade_reverse" "$out/tapenade-reverse.o" "$out/mod/tapenade-reverse"
 
 fortad_exec() {
-    (cd "$fortad_repo" && fo exec --no-build fortad "$@")
+    (cd "$fortad_repo" && fo run fortad "$@")
 }
 
 fortad_exec --mode forward --indep a,b,c --proc toto --name lh148_jvp \

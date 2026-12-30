@@ -136,7 +136,7 @@ for status in "$tapenade_parser_status" "$tapenade_forward_status" \
 done
 
 fortad_exec() {
-    (cd "$fortad_repo" && FO_JOBS=1 fo exec --no-build fortad "$@")
+    (cd "$fortad_repo" && FO_JOBS=1 fo run fortad "$@")
 }
 
 probe_exact() {

@@ -73,7 +73,7 @@ for generated in "$out/tapenade/parser/v052_p_p.f90" \
     test "$(cat "$generated.status")" = 0
 done
 
-fortad_exec() { (cd "$fortad_repo" && fo exec --no-build fortad "$@"); }
+fortad_exec() { (cd "$fortad_repo" && fo run fortad "$@"); }
 fortad_start=$(date +%s.%N)
 fortad_exec jvp x --proc set05_v052 --name set05_v052_jvp \
     --module tapenade_set05_v052_forward_ad --output "$out/forward.f90" \

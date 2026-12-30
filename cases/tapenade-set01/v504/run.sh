@@ -65,7 +65,7 @@ compile_source() {
 }
 
 fortad_run() {
-    (cd "$fortad_repo" && fo exec --no-build fortad "$@")
+    (cd "$fortad_repo" && fo run fortad "$@")
 }
 
 # Contract 1: exact source and stored tangent preserve their strict refusal.

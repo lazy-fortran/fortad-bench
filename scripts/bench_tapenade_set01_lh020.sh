@@ -88,7 +88,7 @@ for generated in "$out/tapenade/parser/lh020_p.f" \
         "$out/tapenade-$base.status" strict
 done
 
-fortad_exec() { (cd "$fortad_repo" && fo exec --no-build fortad "$@"); }
+fortad_exec() { (cd "$fortad_repo" && fo run fortad "$@"); }
 fortad_start=$(date +%s.%N)
 fortad_exec jvp x,y --dep x1_out --proc set01_lh020 --name lh020_jvp \
     --module lh020_forward_ad --output "$out/lh020_forward.f90" \

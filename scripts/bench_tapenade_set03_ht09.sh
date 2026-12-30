@@ -70,7 +70,7 @@ for generated in "$out/tapenade/parser/ht09_p.f90" "$out/tapenade/forward/ht09_d
     test "$(cat "$generated.status")" = 0
 done
 
-fortad_exec() { (cd "$fortad_repo" && fo exec --no-build fortad "$@"); }
+fortad_exec() { (cd "$fortad_repo" && fo run fortad "$@"); }
 fortad_start=$(date +%s.%N)
 fortad_exec jvp x --proc fofo --name ht09_jvp --module fofo_jvp_mod --output "$out/ht09_forward.f90" "$case_dir/ht09.f90" >"$out/ht09-forward.stdout" 2>"$out/ht09-forward.stderr"
 fortad_exec vjp x --dep y --proc fofo --name ht09_vjp --module fofo_vjp_mod --output "$out/ht09_reverse.f90" "$case_dir/ht09.f90" >"$out/ht09-reverse.stdout" 2>"$out/ht09-reverse.stderr"

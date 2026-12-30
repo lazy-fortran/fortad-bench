@@ -115,12 +115,12 @@ run_fortad() {
     local output="$out/set01_lh015_${mode}.f90"
     set +e
     if test "$mode" = forward; then
-        (cd "$fortad_repo" && fo exec --no-build fortad --mode forward \
+        (cd "$fortad_repo" && fo run fortad --mode forward \
             --indep p --proc s2 --name set01_lh015_jvp \
             --module set01_lh015_jvp_ad --output "$output" "$source") \
             >"$out/fortad-$mode.stdout" 2>"$out/fortad-$mode.stderr"
     else
-        (cd "$fortad_repo" && fo exec --no-build fortad --mode reverse \
+        (cd "$fortad_repo" && fo run fortad --mode reverse \
             --indep p --dep T1 --proc s2 --name set01_lh015_vjp \
             --module set01_lh015_vjp_ad --output "$output" "$source") \
             >"$out/fortad-$mode.stdout" 2>"$out/fortad-$mode.stderr"

@@ -70,7 +70,7 @@ refusal="$out/fortad-refusal.f90"
 set +e
 (
     cd "$fortad_repo"
-    fo exec --no-build fortad --mode forward --indep x \
+    fo run fortad --mode forward --indep x \
         --proc evaluate_deferred --name evaluate_deferred_jvp \
         --module f03typf01_refusal_ad --output "$refusal" \
         "$port_dir/primal.f90"

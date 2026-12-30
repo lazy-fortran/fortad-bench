@@ -66,7 +66,7 @@ compile_source() {
 }
 
 fortad_run() {
-    (cd "$fortad_repo" && fo exec --no-build fortad "$@")
+    (cd "$fortad_repo" && fo run fortad "$@")
 }
 
 # Contract test 1: compile every exact source and stored reference strictly.

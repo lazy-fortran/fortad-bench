@@ -100,11 +100,11 @@ fortad_probe() {
     local status
     set +e
     if test "$mode" = forward; then
-        (cd "$fortad_repo" && fo exec --no-build fortad --mode forward \
+        (cd "$fortad_repo" && fo run fortad --mode forward \
             --indep x,y --proc s1 --name lh021_jvp --module lh021_jvp_mod \
             --output "$output" "$source_dir/program.f") >"$log" 2>&1
     else
-        (cd "$fortad_repo" && fo exec --no-build fortad --mode reverse \
+        (cd "$fortad_repo" && fo run fortad --mode reverse \
             --indep x,y --dep z --proc s1 --name lh021_vjp --module lh021_vjp_mod \
             --output "$output" "$source_dir/program.f") >"$log" 2>&1
     fi

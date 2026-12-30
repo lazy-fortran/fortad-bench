@@ -115,7 +115,7 @@ generated_compile_seconds=$(awk -v a="$generated_compile_start" \
 
 fortad_start=$(date +%s.%N)
 set +e
-(cd "$fortad_repo" && fo exec --no-build fortad --mode forward \
+(cd "$fortad_repo" && fo run fortad --mode forward \
     --indep t,td --proc validity_domain_real8 --name validity_domain_real8_d \
     --module validity_domain_forward_ad --output "$out/fortad-forward.f90" \
     "$upstream_source") >"$out/fortad.stdout" 2>"$out/fortad.stderr"
