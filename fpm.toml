@@ -5,7 +5,7 @@ author = "krystophny"
 license = "MIT"
 
 [dependencies]
-fortplot = { git = "https://github.com/lazy-fortran/fortplot.git", rev = "29464c018da27b18f87b6c5fa1c83b3ebcda33a3" }
+fortplot = { git = "https://github.com/lazy-fortran/fortplot.git", rev = "55912effe13bb09374dfd606b49c41dbe7f7c3cf" }
 
 [build]
 auto-examples = false
@@ -14,3 +14,6 @@ auto-examples = false
 implicit-external = false
 implicit-typing = false
 source-form = "free"
+
+[extra.fo]
+raise-pins = true
